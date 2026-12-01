@@ -177,15 +177,145 @@ class PipelineTests(unittest.TestCase):
         statuses = {p["status"] for p in picks}
         self.assertTrue(statuses)  # runs without error
 
+    def test_thresholds(self):
+        cfg = dict(self.cfg, max_complexity=1.5)
+        picks = fi.run(cfg, FakeGitHub(self.routes), seen_urls=set())
+        self.assertTrue(all(p["complexity"] <= 1.5 for p in picks))
+        cfg = dict(self.cfg, min_score=101)
+        self.assertEqual(fi.run(cfg, FakeGitHub(self.routes), seen_urls=set()), [])
+
+    def test_watchlist_skips_star_filter(self):
+        cfg = dict(self.cfg, repos=["tiny/spam"], per_repo_limit=10)
+        picks = fi.run(cfg, FakeGitHub(self.routes), seen_urls=set())
+        self.assertIn("https://github.com/tiny/spam/issues/4", [p["issue"]["html_url"] for p in picks])
+
+    def test_require_contributing(self):
+        routes = dict(self.routes)
+        routes["/repos/acme/widget/community/profile"] = {"health_percentage": 50, "files": {}}
+        cfg = dict(self.cfg, require_contributing=True)
+        self.assertEqual(fi.run(cfg, FakeGitHub(routes), seen_urls=set()), [])
+
     def test_empty_render(self):
         md = fi.render_markdown([], self.cfg, NOW)
         self.assertIn("No matching issues", md)
 
 
+class QueryTests(unittest.TestCase):
+    def cfg(self, **kw):
+        return dict(fi.DEFAULTS, **kw)
+
+    def test_language_queries(self):
+        qs = fi.build_queries(self.cfg(languages=["go", "rust"], labels=["a", "b"]), "2026-01-01")
+        self.assertEqual(len(qs), 4)
+        self.assertIn('label:"a"', qs[0][1])
+        self.assertIn("language:go", qs[0][1])
+        self.assertIn("-linked:pr", qs[0][1])
+
+    def test_repo_watchlist_overrides_languages(self):
+        qs = fi.build_queries(self.cfg(repos=["pallets/flask"], languages=["go"], labels=["x"]), "d")
+        self.assertEqual(len(qs), 1)
+        self.assertIn("repo:pallets/flask", qs[0][1])
+        self.assertNotIn("language:", qs[0][1])
+
+    def test_orgs_and_keywords(self):
+        qs = fi.build_queries(self.cfg(orgs=["vercel"], languages=["typescript"], labels=["x"],
+                                       keywords=["cli", "dark mode"]), "d")
+        q = qs[0][1]
+        self.assertIn("org:vercel", q)
+        self.assertIn("language:typescript", q)
+        self.assertIn('cli "dark mode" in:title,body', q)
+
+    def test_no_labels_means_any(self):
+        qs = fi.build_queries(self.cfg(languages=["go"], labels=[]), "d")
+        self.assertNotIn("label:", qs[0][1])
+
+
+class FilterSortTests(unittest.TestCase):
+    def test_label_filter(self):
+        cfg = dict(fi.DEFAULTS, require_labels_any=["bug"])
+        self.assertTrue(fi.label_filter(make_issue(1, labels=["good first issue", "Bug"]), cfg))
+        self.assertFalse(fi.label_filter(make_issue(1, labels=["good first issue"]), cfg))
+        self.assertFalse(fi.label_filter(make_issue(1, labels=["bug", "wontfix"]), cfg))
+
+    def test_weights_change_ranking(self):
+        easy_low = (2, 1, 2, 5)   # impact, complexity, priority, health
+        hard_high = (9, 4, 2, 5)
+        imp = {"impact": 1, "ease": 0, "priority": 0, "health": 0}
+        ease = {"impact": 0, "ease": 1, "priority": 0, "health": 0}
+        self.assertGreater(fi.overall(*hard_high, 1, imp), fi.overall(*easy_low, 1, imp))
+        self.assertGreater(fi.overall(*easy_low, 1, ease), fi.overall(*hard_high, 1, ease))
+        self.assertEqual(fi.overall(*easy_low, 1), fi.overall(*easy_low, 1, fi.DEFAULTS["weights"]))
+
+    def test_sort_modes(self):
+        a = {"score": 50, "impact": 9, "complexity": 4, "priority": 1, "issue": {"created_at": iso(20)}}
+        b = {"score": 70, "impact": 3, "complexity": 1, "priority": 8, "issue": {"created_at": iso(1)}}
+        order = lambda mode: [x["score"] for x in sorted([a, b], key=fi.sort_key({"sort": mode}))]
+        self.assertEqual(order("score"), [70, 50])
+        self.assertEqual(order("impact"), [50, 70])
+        self.assertEqual(order("easiest"), [70, 50])
+        self.assertEqual(order("newest"), [70, 50])
+        self.assertEqual(order("priority"), [70, 50])
+
+
+class OutputTests(unittest.TestCase):
+    rec = {"score": 80, "title": "Fix, the | thing", "url": "https://github.com/a/b/issues/1", "repo": "a/b",
+           "stars": 1234, "language": "Python", "impact": 6, "complexity": 2, "complexity_label": "Easy",
+           "effort_estimate": "1–3 hours", "priority_label": "Low", "repo_health": 8, "status": "open",
+           "labels": ["bug", "good first issue"], "contributing_url": None, "created_at": "x"}
+
+    def test_csv(self):
+        out = fi.render_csv([self.rec])
+        self.assertTrue(out.startswith("score,title,url"))
+        self.assertIn('"Fix, the | thing"', out)
+        self.assertIn("bug; good first issue", out)
+
+    def test_digest_respects_limit(self):
+        text = fi.render_digest([self.rec] * 50, NOW)
+        self.assertLessEqual(len(text), 2000)
+        self.assertIn("more", text)
+
+    def test_notify_payloads(self):
+        sent = []
+
+        class Resp:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+
+        orig = fi.urllib.request.urlopen
+        fi.urllib.request.urlopen = lambda req, timeout=0: sent.append(json.loads(req.data)) or Resp()
+        try:
+            fi.notify("https://discord.com/api/webhooks/1/x", [self.rec], NOW, log=lambda *_: None)
+            fi.notify("https://hooks.slack.com/services/x", [self.rec], NOW, log=lambda *_: None)
+            fi.notify("https://example.com/hook", [self.rec], NOW, log=lambda *_: None)
+        finally:
+            fi.urllib.request.urlopen = orig
+        self.assertIn("content", sent[0])
+        self.assertIn("text", sent[1])
+        self.assertEqual(sent[2]["picks"][0]["repo"], "a/b")
+
+
 class ConfigTests(unittest.TestCase):
     def test_example_config_is_valid(self):
         data = json.loads((ROOT / "scout.example.json").read_text(encoding="utf-8"))
-        self.assertTrue(set(data) <= set(fi.DEFAULTS), set(data) - set(fi.DEFAULTS))
+        keys = {k for k in data if not k.startswith("_") and k != "preset"}
+        self.assertEqual(keys, set(fi.DEFAULTS), "scout.example.json should list every option")
+
+    def test_presets_only_use_known_keys(self):
+        for name, p in fi.PRESETS.items():
+            self.assertTrue(set(p) <= set(fi.DEFAULTS), name)
+
+    def test_precedence(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({"preset": "beginner", "sort": "impact"}, f)
+        a = fi.build_parser().parse_args(["--config", f.name])
+        cfg = fi.resolve_config(a)
+        self.assertEqual(cfg["max_complexity"], 2.5, "preset from file applies")
+        self.assertEqual(cfg["sort"], "impact", "file keys beat the file's preset")
+        a = fi.build_parser().parse_args(["--config", f.name, "--preset", "advanced", "--top", "3"])
+        cfg = fi.resolve_config(a)
+        self.assertEqual(cfg["sort"], "impact")
+        self.assertEqual(cfg["min_stars"], 2000, "--preset beats file")
+        self.assertEqual(cfg["top"], 3, "flags beat everything")
 
     def test_load_config_overrides(self):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:

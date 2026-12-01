@@ -61,7 +61,82 @@ DEFAULTS: dict = {
     "include_claimed": False,
     # Cap on repos looked up per run (each costs API calls).
     "max_repos": 80,
+
+    # ---- Where to look -------------------------------------------------------
+    # Only search inside these GitHub orgs/users (e.g. ["microsoft", "vercel"]).
+    "orgs": [],
+    # Watchlist: only these repos ("owner/name"). Overrides languages/orgs.
+    "repos": [],
+    # Words that must appear in the issue title/body (e.g. ["cli", "test"]).
+    "keywords": [],
+
+    # ---- Label filters -------------------------------------------------------
+    # Drop issues carrying any of these labels.
+    "exclude_labels": ["wontfix", "invalid", "duplicate", "question", "blocked",
+                       "on hold", "on-hold", "needs triage", "needs-triage", "stale",
+                       "needs discussion", "waiting for feedback", "awaiting response"],
+    # If set, keep only issues that ALSO carry one of these (e.g. ["bug"]).
+    "require_labels_any": [],
+
+    # ---- Quality thresholds --------------------------------------------------
+    # Skip very large repos (0 = no limit). Huge repos = more competition.
+    "max_stars": 0,
+    # 1 (trivial) … 5 (hard). Hide anything harder than this.
+    "max_complexity": 5,
+    # 0 … 10. Hide anything with lower impact.
+    "min_impact": 0,
+    # 0 … 100. Hide anything with a lower overall score.
+    "min_score": 0,
+    # Only repos that have a CONTRIBUTING guide.
+    "require_contributing": False,
+    # A "can I work on this?" older than this many days counts as stale.
+    "stale_claim_days": 14,
+
+    # ---- Ranking & output ----------------------------------------------------
+    # score | impact | easiest | newest | priority
+    "sort": "score",
+    # Max picks from the same repo.
+    "per_repo_limit": 2,
+    # How much each factor counts in the overall score (auto-normalised).
+    "weights": {"impact": 0.35, "ease": 0.25, "priority": 0.15, "health": 0.25},
+    # Discord/Slack/any webhook to post picks to. Prefer the SCOUT_WEBHOOK_URL
+    # env var / secret so the URL isn't committed.
+    "webhook_url": "",
 }
+
+# One-word profiles. Applied on top of defaults; your own settings still win.
+PRESETS: dict[str, dict] = {
+    "beginner": {
+        "labels": ["good first issue", "first-timers-only", "documentation"],
+        "max_complexity": 2.5, "require_contributing": True, "sort": "easiest",
+    },
+    "intermediate": {
+        "labels": ["good first issue", "help wanted"],
+        "max_complexity": 3.5, "min_impact": 4, "min_stars": 1000,
+    },
+    "advanced": {
+        "labels": ["help wanted", "bug", "enhancement"], "max_comments": 8,
+        "min_stars": 2000, "min_impact": 5, "sort": "impact",
+    },
+    "docs": {
+        "labels": ["documentation", "docs", "good first issue"],
+        "require_labels_any": ["documentation", "docs", "typo"], "max_complexity": 2.5,
+    },
+    "bugs": {
+        "labels": ["good first issue", "help wanted"],
+        "require_labels_any": ["bug", "type: bug", "kind/bug", "regression", "crash"],
+    },
+    "quick-wins": {
+        "days": 14, "max_complexity": 2, "sort": "easiest", "top": 5,
+    },
+    "high-impact": {
+        "min_stars": 5000, "min_impact": 6, "sort": "impact",
+    },
+    "hacktoberfest": {
+        "labels": ["hacktoberfest", "good first issue"], "days": 45,
+    },
+}
+SORTS = ("score", "impact", "easiest", "newest", "priority")
 
 # --------------------------------------------------------------------------- #
 # Label / text vocab used by the scoring model (all lowercase).
@@ -338,14 +413,22 @@ def score_health(repo: dict, community: dict | None, now: datetime) -> tuple[flo
     return clamp(round(score, 1), 0, 10), why
 
 
+def normalise_weights(w: dict | None) -> dict:
+    base = dict(DEFAULTS["weights"])
+    base.update({k: float(v) for k, v in (w or {}).items() if k in base})
+    total = sum(max(0.0, v) for v in base.values()) or 1.0
+    return {k: max(0.0, v) / total for k, v in base.items()}
+
+
 def overall(impact: float, complexity: float, priority: float, health: float,
-            availability: float) -> int:
+            availability: float, weights: dict | None = None) -> int:
+    w = normalise_weights(weights)
     ease = 10 - (complexity - 1) * 2.5  # complexity 1→10, 5→0
-    raw = 0.35 * impact + 0.25 * ease + 0.15 * priority + 0.25 * health
+    raw = w["impact"] * impact + w["ease"] * ease + w["priority"] * priority + w["health"] * health
     return int(round(clamp(raw * 10 * availability, 0, 100)))
 
 
-def claim_status(comments: list[dict], now: datetime) -> tuple[str, str]:
+def claim_status(comments: list[dict], now: datetime, stale_days: int = 14) -> tuple[str, str]:
     """Returns (status, note). status ∈ open | stale-claim | claimed | has-pr."""
     latest_claim = None
     for c in comments:
@@ -358,7 +441,7 @@ def claim_status(comments: list[dict], now: datetime) -> tuple[str, str]:
         return "open", "nobody has claimed it"
     age = days_ago(latest_claim.get("created_at"), now)
     who = latest_claim["user"]["login"]
-    if age > 14:
+    if age > stale_days:
         return "stale-claim", f"@{who} asked {int(age)}d ago with no PR — politely ask if it's still taken"
     return "claimed", f"@{who} asked to work on it {int(age)}d ago"
 
@@ -383,33 +466,81 @@ def estimate_effort(c: float) -> str:
 # --------------------------------------------------------------------------- #
 # Pipeline
 # --------------------------------------------------------------------------- #
+def build_queries(cfg: dict, since: str) -> list[tuple[str, str]]:
+    """Returns [(log_tag, github_search_query)] for the configured scope."""
+    base = (f'is:issue is:open no:assignee archived:false -linked:pr '
+            f'comments:<={cfg["max_comments"]} created:>={since}')
+    kw = " ".join(f'"{k}"' if " " in k else k for k in cfg.get("keywords") or [])
+    if kw:
+        base += f" {kw} in:title,body"
+    labels = cfg["labels"] or [None]
+    out = []
+    if cfg.get("repos"):  # watchlist mode
+        scopes = [(r, f"repo:{r}") for r in cfg["repos"]]
+    elif cfg.get("orgs"):
+        langs = cfg["languages"] or [None]
+        scopes = [(f"{o}" + (f"/{l}" if l else ""), f"org:{o}" + (f" language:{l}" if l else ""))
+                  for o in cfg["orgs"] for l in langs]
+    else:
+        scopes = [(l, f"language:{l}") for l in cfg["languages"]] or [("any", "")]
+    for tag, scope in scopes:
+        for label in labels:
+            lab = f'label:"{label}" ' if label else ""
+            out.append((f"{tag} · {label or 'any label'}", f"{lab}{base} {scope}".strip()))
+    return out
+
+
 def search_issues(gh: GitHub, cfg: dict, now: datetime) -> list[dict]:
     since = (now - timedelta(days=cfg["days"])).strftime("%Y-%m-%d")
     pause = 2.2 if gh.token else 6.5  # stay under search limits (30/min auth, 10/min anon)
     seen, results = set(), []
-    for lang in cfg["languages"]:
-        for label in cfg["labels"]:
-            q = (f'label:"{label}" is:issue is:open no:assignee archived:false -linked:pr '
-                 f'comments:<={cfg["max_comments"]} created:>={since} language:{lang}')
-            gh.log(f"🔎 {lang:<12} · {label}")
-            try:
-                data = gh.get("/search/issues", {"q": q, "per_page": 100, "sort": "created",
-                                                 "order": "desc"})
-            except RateLimited as e:
-                gh.log(f"! {e}; using what we have")
-                return results
-            for it in (data or {}).get("items", []):
-                if "pull_request" in it or it["html_url"] in seen:
-                    continue
-                seen.add(it["html_url"])
-                it["_language"] = lang
-                results.append(it)
-            time.sleep(pause)
+    for tag, q in build_queries(cfg, since):
+        gh.log(f"🔎 {tag}")
+        try:
+            params = {"q": q, "per_page": 100, "sort": "created", "order": "desc"}
+            data = gh.get("/search/issues", params)
+            if data is None and " org:" in f" {q}":  # personal account, not an org
+                params["q"] = q.replace("org:", "user:", 1)
+                data = gh.get("/search/issues", params)
+        except RateLimited as e:
+            gh.log(f"! {e}; using what we have")
+            return results
+        for it in (data or {}).get("items", []):
+            if "pull_request" in it or it["html_url"] in seen:
+                continue
+            seen.add(it["html_url"])
+            it["_language"] = tag.split(" ·")[0]
+            results.append(it)
+        time.sleep(pause)
     return results
+
+
+def label_filter(issue: dict, cfg: dict) -> bool:
+    """True if the issue passes exclude_labels / require_labels_any."""
+    names = set(label_names(issue))
+    if names & {l.lower() for l in cfg.get("exclude_labels") or []}:
+        return False
+    req = {l.lower() for l in cfg.get("require_labels_any") or []}
+    return not req or bool(names & req)
+
+
+def sort_key(cfg: dict):
+    mode = cfg.get("sort", "score")
+    if mode == "impact":
+        return lambda s: (-s["impact"], -s["score"])
+    if mode == "easiest":
+        return lambda s: (s["complexity"], -s["score"])
+    if mode == "priority":
+        return lambda s: (-s["priority"], -s["score"])
+    if mode == "newest":
+        return lambda s: (-(parse_time(s["issue"].get("created_at")) or datetime.min.replace(
+            tzinfo=timezone.utc)).timestamp(), -s["score"])
+    return lambda s: -s["score"]
 
 
 def run(cfg: dict, gh: GitHub, seen_urls: set[str]) -> list[dict]:
     now = datetime.now(timezone.utc)
+    weights = cfg.get("weights")
     issues = search_issues(gh, cfg, now)
     gh.log(f"• {len(issues)} candidate issues found")
 
@@ -417,7 +548,8 @@ def run(cfg: dict, gh: GitHub, seen_urls: set[str]) -> list[dict]:
     excl_owners = {o.lower() for o in cfg["exclude_owners"]}
     issues = [i for i in issues if i["html_url"] not in seen_urls
               and repo_full_name(i).lower() not in excl_repos
-              and repo_full_name(i).split("/")[0].lower() not in excl_owners]
+              and repo_full_name(i).split("/")[0].lower() not in excl_owners
+              and label_filter(i, cfg)]
 
     # Look up each repo once. Repos with more candidate issues first.
     by_repo: dict[str, list[dict]] = {}
@@ -425,6 +557,7 @@ def run(cfg: dict, gh: GitHub, seen_urls: set[str]) -> list[dict]:
         by_repo.setdefault(repo_full_name(i), []).append(i)
     repo_names = sorted(by_repo, key=lambda r: -len(by_repo[r]))[: cfg["max_repos"]]
 
+    watchlist = bool(cfg.get("repos"))
     repos, keep = {}, []
     for name in repo_names:
         try:
@@ -432,32 +565,36 @@ def run(cfg: dict, gh: GitHub, seen_urls: set[str]) -> list[dict]:
         except RateLimited:
             gh.log("! Core API rate limit reached — set GITHUB_TOKEN for fuller results")
             break
-        if not repo or repo.get("archived") or repo.get("fork") or repo.get("disabled"):
+        if not repo or repo.get("archived") or repo.get("disabled"):
             continue
-        if repo.get("stargazers_count", 0) < cfg["min_stars"]:
-            continue
-        if days_ago(repo.get("pushed_at"), now) > cfg["max_repo_idle_days"]:
-            continue
-        if cfg["topics"] and not set(t.lower() for t in cfg["topics"]) & set(repo.get("topics", [])):
+        stars = repo.get("stargazers_count", 0)
+        if not watchlist:  # you chose watchlist repos yourself — don't second-guess them
+            if repo.get("fork") or stars < cfg["min_stars"]:
+                continue
+            if cfg.get("max_stars") and stars > cfg["max_stars"]:
+                continue
+            if days_ago(repo.get("pushed_at"), now) > cfg["max_repo_idle_days"]:
+                continue
+        if cfg["topics"] and not {t.lower() for t in cfg["topics"]} & set(repo.get("topics", [])):
             continue
         repos[name] = repo
         keep.extend(by_repo[name])
-    gh.log(f"• {len(keep)} issues in {len(repos)} healthy repos (≥{cfg['min_stars']}★)")
+    gh.log(f"• {len(keep)} issues in {len(repos)} healthy repos")
 
     community: dict[str, dict | None] = {}
     scored = []
     for issue in keep:
-        name = repo_full_name(issue)
-        repo = repos[name]
+        repo = repos[repo_full_name(issue)]
         cx, cx_why = score_complexity(issue)
         im, im_why = score_impact(issue, repo)
         pr, pr_why = score_priority(issue, now)
-        # Provisional health without community profile (fetched lazily below).
+        if cx > cfg["max_complexity"] or im < cfg["min_impact"]:
+            continue
         scored.append({"issue": issue, "repo": repo, "complexity": cx, "impact": im,
                        "priority": pr, "why": im_why + pr_why + cx_why})
 
     # Rank provisionally, then spend API calls only on the most promising.
-    scored.sort(key=lambda s: -overall(s["impact"], s["complexity"], s["priority"], 5, 1))
+    scored.sort(key=lambda s: -overall(s["impact"], s["complexity"], s["priority"], 5, 1, weights))
     shortlist = scored[: max(cfg["top"] * 3, 15)]
     final = []
     for s in shortlist:
@@ -471,22 +608,27 @@ def run(cfg: dict, gh: GitHub, seen_urls: set[str]) -> list[dict]:
         except RateLimited:
             gh.log("! Rate limit reached while checking comments — stopping early")
             break
-        status, note = claim_status(comments, now)
+        contributing = (((community[name] or {}).get("files") or {}).get("contributing") or {}).get("html_url")
+        if cfg["require_contributing"] and not contributing:
+            continue
+        status, note = claim_status(comments, now, cfg["stale_claim_days"])
         if status in ("claimed", "has-pr") and not cfg["include_claimed"]:
             continue
         he, he_why = score_health(s["repo"], community[name], now)
-        s.update(health=he, status=status, status_note=note,
-                 score=overall(s["impact"], s["complexity"], s["priority"], he, AVAILABILITY[status]),
-                 contributing=(((community[name] or {}).get("files") or {}).get("contributing") or {}).get("html_url"),
+        s.update(health=he, status=status, status_note=note, contributing=contributing,
+                 score=overall(s["impact"], s["complexity"], s["priority"], he,
+                               AVAILABILITY[status], weights),
                  why=s["why"] + he_why)
+        if s["score"] < cfg["min_score"]:
+            continue
         final.append(s)
 
-    final.sort(key=lambda s: -s["score"])
-    # Variety: at most 2 issues from the same repo.
+    final.sort(key=sort_key(cfg))
+    # Variety: limit issues from the same repo.
     per_repo, picked = {}, []
     for s in final:
         n = repo_full_name(s["issue"])
-        if per_repo.get(n, 0) >= 2:
+        if per_repo.get(n, 0) >= cfg["per_repo_limit"]:
             continue
         per_repo[n] = per_repo.get(n, 0) + 1
         picked.append(s)
@@ -526,13 +668,30 @@ def to_record(s: dict) -> dict:
     }
 
 
+def describe_scope(cfg: dict) -> str:
+    if cfg.get("repos"):
+        where = f"watchlist: **{', '.join(cfg['repos'])}**"
+    elif cfg.get("orgs"):
+        where = f"orgs: **{', '.join(cfg['orgs'])}**"
+        if cfg["languages"]:
+            where += f" · languages: {', '.join(cfg['languages'])}"
+    else:
+        where = f"languages: **{', '.join(cfg['languages']) or 'any'}**"
+    bits = [where, f"labels: {', '.join(cfg['labels']) or 'any'}"]
+    if cfg.get("preset"):
+        bits.insert(0, f"preset: **{cfg['preset']}**")
+    if cfg.get("keywords"):
+        bits.append(f"keywords: {', '.join(cfg['keywords'])}")
+    stars = f"≥ {cfg['min_stars']}★" + (f" and ≤ {cfg['max_stars']}★" if cfg.get("max_stars") else "")
+    bits += [f"repos {stars}", f"opened in last {cfg['days']} days", f"sorted by {cfg['sort']}"]
+    return " · ".join(bits)
+
+
 def render_markdown(records: list[dict], cfg: dict, when: datetime) -> str:
-    out = [f"# 🎯 Open-source issue picks — {when:%Y-%m-%d}", ""]
-    out.append(f"Languages: **{', '.join(cfg['languages'])}** · labels: {', '.join(cfg['labels'])} · "
-               f"repos ≥ {cfg['min_stars']}★ · opened in last {cfg['days']} days")
-    out.append("")
+    out = [f"# 🎯 Open-source issue picks — {when:%Y-%m-%d}", "", describe_scope(cfg), ""]
     if not records:
-        out.append("_No matching issues today. Try more languages, a lower `min_stars`, or more `days`._")
+        out.append("_No matching issues today. Try more languages or labels, a lower `min_stars`, "
+                   "more `days`, or a looser preset._")
         return "\n".join(out) + "\n"
     out += ["| # | Score | Issue | Repo | Impact | Complexity | Priority | Health |",
             "|---|---|---|---|---|---|---|---|"]
@@ -561,9 +720,70 @@ def render_markdown(records: list[dict], cfg: dict, when: datetime) -> str:
             "",
         ]
     out += ["---",
-            "Next step: pick one, ask Claude _“help me contribute to #N”_ (with the oss-issue-scout skill), "
+            "Next step: pick one and ask Claude _“help me contribute to #N”_ (with the oss-issue-scout skill), "
             "or follow `skills/oss-issue-scout/references/contribution-playbook.md`."]
     return "\n".join(out) + "\n"
+
+
+CSV_FIELDS = ["score", "title", "url", "repo", "stars", "language", "impact", "complexity",
+              "complexity_label", "effort_estimate", "priority_label", "repo_health", "status",
+              "labels", "contributing_url", "created_at"]
+
+
+def render_csv(records: list[dict]) -> str:
+    import csv
+    import io
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=CSV_FIELDS, extrasaction="ignore", lineterminator="\n")
+    w.writeheader()
+    for r in records:
+        w.writerow({**r, "labels": "; ".join(r["labels"])})
+    return buf.getvalue()
+
+
+def render_digest(records: list[dict], when: datetime, limit: int = 1900) -> str:
+    """Short plain-text summary for chat webhooks (Discord limit is 2000 chars)."""
+    lines = [f"🎯 Open-source issue picks — {when:%Y-%m-%d}"]
+    if not records:
+        lines.append("No matching issues today.")
+    for n, r in enumerate(records, 1):
+        line = (f"{n}. [{r['score']}] {r['title'][:80]} — {r['repo']} ({r['stars']:,}★) · "
+                f"{r['complexity_label']} · impact {r['impact']}/10\n   <{r['url']}>")
+        if sum(len(x) + 1 for x in lines) + len(line) > limit:
+            lines.append(f"…and {len(records) - n + 1} more")
+            break
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def notify(url: str, records: list[dict], when: datetime, log=print) -> bool:
+    """Post picks to a Discord, Slack or generic JSON webhook."""
+    text = render_digest(records, when)
+    if "discord.com/api/webhooks" in url or "discordapp.com/api/webhooks" in url:
+        payload = {"content": text, "flags": 4}  # 4 = suppress link embeds
+    elif "hooks.slack.com" in url:
+        payload = {"text": text}
+    else:
+        payload = {"text": text, "date": f"{when:%Y-%m-%d}", "picks": records}
+    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="POST",
+                                 headers={"Content-Type": "application/json", "User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=20):
+            log("• webhook notified")
+            return True
+    except (urllib.error.URLError, OSError) as e:
+        log(f"! webhook failed: {e}")
+        return False
+
+
+def apply_preset(cfg: dict, name: str | None) -> dict:
+    if not name:
+        return cfg
+    if name not in PRESETS:
+        sys.exit(f"Unknown preset '{name}'. Choose from: {', '.join(PRESETS)}")
+    cfg.update(PRESETS[name])
+    cfg["preset"] = name
+    return cfg
 
 
 def load_config(path: str | None) -> dict:
@@ -573,9 +793,11 @@ def load_config(path: str | None) -> dict:
         if p and Path(p).is_file():
             with open(p, encoding="utf-8") as f:
                 user = json.load(f)
-            unknown = set(user) - set(DEFAULTS)
+            unknown = {k for k in user if k not in DEFAULTS and k != "preset"
+                       and not k.startswith(("_", "$"))}
             if unknown:
                 print(f"! ignoring unknown config keys: {', '.join(sorted(unknown))}", file=sys.stderr)
+            apply_preset(cfg, user.get("preset") or None)  # preset first, your keys win
             cfg.update({k: v for k, v in user.items() if k in DEFAULTS})
             print(f"• config: {p}", file=sys.stderr)
             break
@@ -584,37 +806,96 @@ def load_config(path: str | None) -> dict:
     return cfg
 
 
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Find simple, unclaimed, impactful open-source issues.")
-    ap.add_argument("--config", help="JSON profile (default: scout.local.json or scout.json)")
-    ap.add_argument("--languages", help="comma-separated, e.g. python,typescript")
-    ap.add_argument("--labels", help='comma-separated, e.g. "good first issue,documentation"')
-    ap.add_argument("--topics", help="comma-separated repo topics to require")
-    ap.add_argument("--days", type=int)
-    ap.add_argument("--min-stars", type=int)
-    ap.add_argument("--top", type=int)
-    ap.add_argument("--include-claimed", action="store_true")
-    ap.add_argument("--seen-file", help="JSON file of issue URLs already shown; new picks are appended "
-                                        "so daily runs never repeat an issue")
-    ap.add_argument("--out-dir", help="write <date>.md and <date>.json here")
-    ap.add_argument("--format", choices=["md", "json"], default="md", help="stdout format")
-    ap.add_argument("--quiet", action="store_true")
-    a = ap.parse_args(argv)
+def _csv_list(s: str) -> list[str]:
+    return [x.strip() for x in s.split(",") if x.strip()]
 
+
+def _weights(s: str) -> dict:
+    out = {}
+    for part in _csv_list(s):
+        k, _, v = part.partition("=")
+        if k.strip() not in DEFAULTS["weights"] or not v:
+            raise argparse.ArgumentTypeError("use e.g. impact=0.5,ease=0.3,priority=0.1,health=0.1")
+        out[k.strip()] = float(v)
+    return out
+
+
+def build_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(
+        description="Find simple, unclaimed, impactful open-source issues.",
+        epilog="Presets: " + ", ".join(PRESETS) + ".  Settings precedence: defaults < scout.json "
+               "(+ its preset) < --preset < other flags.")
+    g = ap.add_argument_group("profile")
+    g.add_argument("--config", help="JSON profile (default: scout.local.json, then scout.json)")
+    g.add_argument("--preset", help=f"one of: {', '.join(PRESETS)}")
+    g.add_argument("--list-presets", action="store_true", help="show presets and exit")
+    g.add_argument("--print-config", action="store_true", help="show the final settings and exit")
+
+    g = ap.add_argument_group("where to look")
+    g.add_argument("--languages", type=_csv_list, help="e.g. python,typescript")
+    g.add_argument("--orgs", type=_csv_list, help="only these orgs/users, e.g. microsoft,vercel")
+    g.add_argument("--repos", type=_csv_list, help="watchlist, e.g. pallets/flask,fastapi/fastapi")
+    g.add_argument("--topics", type=_csv_list, help="repo topics to require, e.g. cli,ai")
+    g.add_argument("--keywords", type=_csv_list, help="words in issue title/body, e.g. test,docs")
+    g.add_argument("--days", type=int, help="only issues opened in the last N days")
+
+    g = ap.add_argument_group("filters")
+    g.add_argument("--labels", type=_csv_list, help='e.g. "good first issue,documentation"')
+    g.add_argument("--exclude-labels", type=_csv_list)
+    g.add_argument("--require-labels", type=_csv_list, dest="require_labels_any",
+                   help="keep only issues that also have one of these, e.g. bug")
+    g.add_argument("--min-stars", type=int)
+    g.add_argument("--max-stars", type=int, help="0 = no limit")
+    g.add_argument("--max-complexity", type=float, help="1 (trivial) … 5 (hard)")
+    g.add_argument("--min-impact", type=float, help="0 … 10")
+    g.add_argument("--min-score", type=int, help="0 … 100")
+    g.add_argument("--require-contributing", action="store_true", default=None)
+    g.add_argument("--include-claimed", action="store_true", default=None)
+
+    g = ap.add_argument_group("ranking & output")
+    g.add_argument("--sort", choices=SORTS)
+    g.add_argument("--weights", type=_weights, help="e.g. impact=0.5,ease=0.3,priority=0.1,health=0.1")
+    g.add_argument("--top", type=int, help="number of picks")
+    g.add_argument("--per-repo", type=int, dest="per_repo_limit", help="max picks per repo")
+    g.add_argument("--format", choices=["md", "json", "csv"], default="md", help="stdout format")
+    g.add_argument("--out-dir", help="also write <date>.md/.json/.csv and latest.md here")
+    g.add_argument("--seen-file", help="remember shown issues so later runs never repeat them")
+    g.add_argument("--notify", metavar="WEBHOOK_URL",
+                   help="post picks to Discord/Slack/any webhook (or set SCOUT_WEBHOOK_URL)")
+    g.add_argument("--quiet", action="store_true", help="no progress messages")
+    return ap
+
+
+CLI_KEYS = ("languages", "orgs", "repos", "topics", "keywords", "days", "labels", "exclude_labels",
+            "require_labels_any", "min_stars", "max_stars", "max_complexity", "min_impact",
+            "min_score", "require_contributing", "include_claimed", "sort", "weights", "top",
+            "per_repo_limit")
+
+
+def resolve_config(a: argparse.Namespace) -> dict:
     cfg = load_config(a.config)
-    if a.languages:
-        cfg["languages"] = [x.strip() for x in a.languages.split(",") if x.strip()]
-    if a.labels:
-        cfg["labels"] = [x.strip() for x in a.labels.split(",") if x.strip()]
-    if a.topics:
-        cfg["topics"] = [x.strip() for x in a.topics.split(",") if x.strip()]
-    for key in ("days", "top"):
-        if getattr(a, key) is not None:
-            cfg[key] = getattr(a, key)
-    if a.min_stars is not None:
-        cfg["min_stars"] = a.min_stars
-    if a.include_claimed:
-        cfg["include_claimed"] = True
+    apply_preset(cfg, a.preset)
+    for key in CLI_KEYS:
+        val = getattr(a, key, None)
+        if val is not None:
+            cfg[key] = val
+    if cfg["sort"] not in SORTS:
+        sys.exit(f"Unknown sort '{cfg['sort']}'. Choose from: {', '.join(SORTS)}")
+    return cfg
+
+
+def main(argv: list[str] | None = None) -> int:
+    a = build_parser().parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")
+    if a.list_presets:
+        for name, p in PRESETS.items():
+            print(f"{name:<14} {json.dumps(p)}")
+        return 0
+    cfg = resolve_config(a)
+    if a.print_config:
+        shown = dict(cfg, webhook_url="(set)" if cfg.get("webhook_url") else "")
+        print(json.dumps(shown, indent=2))
+        return 0
 
     token = find_token()
     gh = GitHub(token, verbose=not a.quiet)
@@ -638,15 +919,24 @@ def main(argv: list[str] | None = None) -> int:
         d.mkdir(parents=True, exist_ok=True)
         (d / f"{now:%Y-%m-%d}.md").write_text(md, encoding="utf-8")
         (d / f"{now:%Y-%m-%d}.json").write_text(json.dumps(records, indent=2), encoding="utf-8")
+        (d / f"{now:%Y-%m-%d}.csv").write_text(render_csv(records), encoding="utf-8")
         (d / "latest.md").write_text(md, encoding="utf-8")
-        gh.log(f"• wrote {d / f'{now:%Y-%m-%d}.md'}")
+        gh.log(f"• wrote {d / f'{now:%Y-%m-%d}.md'} (+ .json, .csv)")
     if a.seen_file:
         seen.update(r["url"] for r in records)
         Path(a.seen_file).parent.mkdir(parents=True, exist_ok=True)
         Path(a.seen_file).write_text(json.dumps(sorted(seen), indent=0), encoding="utf-8")
 
-    sys.stdout.reconfigure(encoding="utf-8")
-    print(json.dumps(records, indent=2) if a.format == "json" else md)
+    webhook = a.notify or os.environ.get("SCOUT_WEBHOOK_URL") or cfg.get("webhook_url")
+    if webhook:
+        notify(webhook, records, now, log=gh.log)
+
+    if a.format == "json":
+        print(json.dumps(records, indent=2))
+    elif a.format == "csv":
+        print(render_csv(records), end="")
+    else:
+        print(md)
     gh.log(f"• done — {len(records)} picks, {gh.calls} API calls")
     return 0
 

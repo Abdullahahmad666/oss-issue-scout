@@ -1,14 +1,39 @@
 {
+  "_comment": "Every option with its default. Copy what you need into scout.json (or scout.local.json, which git ignores).",
+
+  "preset": "",
+
   "languages": ["python", "typescript", "javascript"],
-  "labels": ["good first issue", "help wanted"],
+  "orgs": [],
+  "repos": [],
+  "topics": [],
+  "keywords": [],
   "days": 30,
+
+  "labels": ["good first issue", "help wanted"],
+  "exclude_labels": ["wontfix", "invalid", "duplicate", "question", "blocked", "on hold", "on-hold",
+                     "needs triage", "needs-triage", "stale", "needs discussion",
+                     "waiting for feedback", "awaiting response"],
+  "require_labels_any": [],
+
   "min_stars": 300,
+  "max_stars": 0,
   "max_comments": 5,
   "max_repo_idle_days": 60,
-  "top": 10,
-  "topics": [],
+  "max_complexity": 5,
+  "min_impact": 0,
+  "min_score": 0,
+  "require_contributing": false,
+  "include_claimed": false,
+  "stale_claim_days": 14,
   "exclude_repos": [],
   "exclude_owners": [],
-  "include_claimed": false,
-  "max_repos": 80
+
+  "sort": "score",
+  "weights": {"impact": 0.35, "ease": 0.25, "priority": 0.15, "health": 0.25},
+  "top": 10,
+  "per_repo_limit": 2,
+  "max_repos": 80,
+
+  "webhook_url": ""
 }
