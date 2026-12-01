@@ -43,7 +43,10 @@ ${c.b("Commands")}
                          find --orgs vercel --sort impact --format csv
                        Run "find --help" for every option.
   presets              List the built-in presets
-  init                 Create a scout.json profile in the current folder
+  init                 Answer a few questions to create your scout.json profile
+    --yes                  …skip the questions and use the defaults
+    --file <name>          …write to another file (e.g. scout.local.json)
+    --force                …overwrite an existing file
   package              Build oss-issue-scout-skill.zip (to upload to the Claude app)
   doctor               Check Python, GitHub token and where the skill is installed
   help                 Show this help
@@ -138,21 +141,156 @@ function runFinder(args) {
   return r.status === null ? 1 : r.status;
 }
 
-function init() {
-  const dest = path.join(process.cwd(), "scout.json");
-  if (fs.existsSync(dest)) {
-    console.log(c.y("scout.json already exists here — edit it, or delete it and run init again."));
+// ---------------------------------------------------------------------------
+// Interactive profile builder: pick a number, several numbers, or type your own
+// ---------------------------------------------------------------------------
+const QUESTIONS = [
+  { key: "languages", q: "Which languages can you work in?", multi: true,
+    options: ["Python", "JavaScript", "TypeScript", "Go", "Rust", "Java"], def: [1, 3] },
+  { key: "level", q: "How much open-source experience do you have?",
+    options: ["This is my first PR", "A few PRs merged", "Comfortable, many PRs", "I maintain projects"], def: [1] },
+  { key: "time", q: "How much time do you have for one issue?",
+    options: ["Under an hour", "An evening (2–4 h)", "A weekend", "A week or more"], def: [2] },
+  { key: "kind", q: "What kind of work do you want?", multi: true,
+    options: ["Anything", "Docs & typos", "Tests", "Bug fixes", "Features / DX"], def: [1] },
+  { key: "where", q: "Where should I look?",
+    options: ["Any active project", "Specific repos", "Companies / orgs", "Topics (AI, web, CLI…)"], def: [1],
+    follow: { 2: "Repos (owner/name, comma-separated): ", 3: "Orgs (comma-separated): ", 4: "Topics (comma-separated, e.g. machine-learning,cli): " } },
+  { key: "size", q: "Project size?",
+    options: ["Any (300★+)", "Small–medium (300–5k★, less competition)", "Big names (5k★+)", "Avoid mega-repos (≤ 20k★)"], def: [1] },
+  { key: "sort", q: "What matters most in ranking?",
+    options: ["Balanced", "Easiest first", "Biggest impact", "Newest issues"], def: [1] },
+  { key: "top", q: "How many picks per run?", options: ["3", "5", "10", "15"], def: [3] },
+];
+
+// Line reader that works both when a person types and when answers are piped in
+// (rl.question drops lines that arrive before it is called).
+function lineReader() {
+  const rl = require("readline").createInterface({ input: process.stdin, terminal: process.stdin.isTTY });
+  const queue = [];
+  const waiting = [];
+  let closed = false;
+  rl.on("line", (line) => (waiting.length ? waiting.shift()(line) : queue.push(line)));
+  rl.on("close", () => { closed = true; while (waiting.length) waiting.shift()(""); });
+  return {
+    ask(text) {
+      process.stdout.write(text);
+      if (queue.length) { const l = queue.shift(); if (!process.stdin.isTTY) process.stdout.write(l + "\n"); return Promise.resolve(l.trim()); }
+      if (closed) { process.stdout.write("\n"); return Promise.resolve(""); }
+      return new Promise((resolve) => waiting.push((l) => { if (!process.stdin.isTTY) process.stdout.write(l + "\n"); resolve((l || "").trim()); }));
+    },
+    close() { rl.close(); },
+  };
+}
+
+function splitList(s) {
+  return s.split(",").map((x) => x.trim()).filter(Boolean);
+}
+
+async function interview(useDefaults) {
+  const answers = {};
+  const rl = useDefaults ? null : lineReader();
+  if (rl) console.log(c.d("Type a number (or several, like 1,3), your own answer, or press Enter for the default.\n"));
+  for (const item of QUESTIONS) {
+    let picked = item.def.map((n) => item.options[n - 1]);
+    let custom = null;
+    if (rl) {
+      console.log(c.b(item.q) + (item.multi ? c.d("  (pick one or more)") : ""));
+      item.options.forEach((o, i) => console.log(`  ${i + 1}) ${o}${item.def.includes(i + 1) ? c.d("  ← default") : ""}`));
+      const a = await rl.ask("> ");
+      const nums = a.split(/[\s,]+/).filter(Boolean);
+      if (a && nums.every((n) => /^\d+$/.test(n) && +n >= 1 && +n <= item.options.length)) {
+        picked = (item.multi ? nums : nums.slice(0, 1)).map((n) => item.options[+n - 1]);
+      } else if (a) {
+        custom = a; // typed their own answer
+        picked = [];
+      }
+      if (item.follow && !custom) {
+        const idx = item.options.indexOf(picked[0]) + 1;
+        if (item.follow[idx]) custom = await rl.ask("  " + item.follow[idx]);
+      }
+      console.log("");
+    }
+    answers[item.key] = { picked, custom };
+  }
+  if (rl) rl.close();
+  return answers;
+}
+
+function toProfile(ans) {
+  const p = {};
+  const has = (key, label) => ans[key].picked.some((x) => x.startsWith(label));
+  // languages
+  const langs = ans.languages.picked.map((x) => x.toLowerCase());
+  if (ans.languages.custom) langs.push(...splitList(ans.languages.custom.toLowerCase()));
+  p.languages = [...new Set(langs)];
+  // level → preset
+  const level = ["This is my first PR", "A few PRs merged", "Comfortable, many PRs", "I maintain projects"];
+  const presetFor = ["beginner", "intermediate", "advanced", "high-impact"];
+  const li = level.indexOf(ans.level.picked[0]);
+  p.preset = li >= 0 ? presetFor[li] : "beginner";
+  // time → complexity
+  if (has("time", "Under an hour")) { p.max_complexity = 2; p.days = 14; }
+  else if (has("time", "An evening")) p.max_complexity = 2.5;
+  else if (has("time", "A weekend")) p.max_complexity = 3.5;
+  else if (has("time", "A week")) p.max_complexity = 5;
+  // kind of work
+  if (!has("kind", "Anything") && !has("kind", "Features")) {
+    const req = [];
+    if (has("kind", "Docs")) req.push("documentation", "docs", "typo");
+    if (has("kind", "Bug")) req.push("bug", "type: bug", "kind/bug", "regression", "crash");
+    if (req.length) p.require_labels_any = req;
+    if (has("kind", "Tests") && !req.length) p.keywords = ["test"];
+  }
+  if (ans.kind.custom) p.keywords = splitList(ans.kind.custom);
+  // where
+  const w = ans.where;
+  if (w.custom) {
+    if (has("where", "Specific repos") || /\w\/\w/.test(w.custom)) p.repos = splitList(w.custom);
+    else if (has("where", "Companies")) p.orgs = splitList(w.custom);
+    else p.topics = splitList(w.custom.toLowerCase());
+  }
+  // size
+  if (has("size", "Small")) { p.min_stars = 300; p.max_stars = 5000; }
+  else if (has("size", "Big")) p.min_stars = 5000;
+  else if (has("size", "Avoid")) p.max_stars = 20000;
+  // ranking
+  const sorts = { "Balanced": "score", "Easiest first": "easiest", "Biggest impact": "impact", "Newest issues": "newest" };
+  if (ans.sort.picked[0]) p.sort = sorts[ans.sort.picked[0]];
+  // picks
+  const top = parseInt(ans.top.custom || ans.top.picked[0], 10);
+  p.top = Number.isFinite(top) && top > 0 ? top : 10;
+  return p;
+}
+
+function summarize(p) {
+  const parts = [`preset ${p.preset}`];
+  if (p.repos) parts.push("repos " + p.repos.join(", "));
+  if (p.orgs) parts.push("orgs " + p.orgs.join(", "));
+  if (p.languages.length) parts.push(p.languages.join(", "));
+  if (p.topics) parts.push("topics " + p.topics.join(", "));
+  if (p.max_complexity) parts.push(`complexity ≤ ${p.max_complexity}`);
+  if (p.require_labels_any) parts.push("only " + p.require_labels_any.slice(0, 3).join("/"));
+  if (p.sort) parts.push(`sort ${p.sort}`);
+  parts.push(`top ${p.top}`);
+  return parts.join(" · ");
+}
+
+async function init(args) {
+  const useDefaults = args.includes("--yes") || args.includes("-y");
+  const fi = args.indexOf("--file");
+  const dest = path.resolve(fi >= 0 && args[fi + 1] ? args[fi + 1] : "scout.json");
+  if (fs.existsSync(dest) && !args.includes("--force")) {
+    console.log(c.y(`${path.basename(dest)} already exists. Run with --force to overwrite it, or --file <name> to write elsewhere.`));
     return 0;
   }
-  const profile = {
-    _comment: "Your oss-issue-scout profile. Every option: " + REPO + "/blob/main/scout.example.json",
-    preset: "beginner",
-    languages: ["python", "typescript"],
-    top: 10,
-  };
-  fs.writeFileSync(dest, JSON.stringify(profile, null, 2) + "\n");
-  console.log(c.g(`✔ Created ${dest}`));
-  console.log(`Edit it, then run: ${c.b("npx github:Abdullahahmad666/oss-issue-scout find")}`);
+  console.log(c.b("\nLet's set up your oss-issue-scout profile.\n"));
+  const profile = toProfile(await interview(useDefaults));
+  const out = { _summary: summarize(profile), ...profile };
+  fs.writeFileSync(dest, JSON.stringify(out, null, 2) + "\n");
+  console.log(c.g(`✔ Saved ${dest}`));
+  console.log(`  ${out._summary}`);
+  console.log(`\nRun: ${c.b("npx github:Abdullahahmad666/oss-issue-scout find" + (path.basename(dest) === "scout.json" ? "" : ` --config ${path.basename(dest)}`))}`);
   return 0;
 }
 
@@ -197,7 +335,7 @@ function main(argv) {
     case "uninstall": case "remove": return uninstall(parseFlags(rest));
     case "find": case "run": return runFinder(rest);
     case "presets": return runFinder(["--list-presets"]);
-    case "init": return init();
+    case "init": return init(rest);
     case "package": case "zip": return packageZip();
     case "doctor": return doctor();
     case "-v": case "--version": case "version": console.log(VERSION); return 0;
@@ -209,4 +347,4 @@ function main(argv) {
   }
 }
 
-process.exitCode = main(process.argv.slice(2));
+Promise.resolve(main(process.argv.slice(2))).then((code) => { process.exitCode = code; });

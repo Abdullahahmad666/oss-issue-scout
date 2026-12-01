@@ -102,17 +102,27 @@ Just ask in plain words:
 >
 > *"Help me contribute to pick #2."*
 
+**It asks before it acts.** At every step Claude asks a short question with ready-made choices you can click. You can always **type your own answer** instead, and it works only to what you chose:
+
+```
+Which languages can you work in?        [Python] [JavaScript/TypeScript] [Go] [Rust]  or type: "Kotlin"
+How much open-source experience?        [First PR (Recommended)] [A few PRs] [Comfortable] [Maintainer]
+How much time for one issue?            [Under an hour] [An evening] [A weekend] [A week+]
+What kind of work?                      [Docs & typos] [Tests] [Bug fixes] [Features / DX]
+```
+Then, optionally: where to look (any project, your own repo list, orgs, topics), project size, ranking style, how many picks. It also asks whether to save your answers so it doesn't ask next time, and whether you want picks on a schedule. The full question bank is in [`references/intake-questions.md`](skills/oss-issue-scout/references/intake-questions.md).
+
 What Claude does:
 
-1. **Profile**: asks your stack, experience level and available time (once).
-2. **Scout**: runs the finder with the right preset and flags for you.
+1. **Interview**: asks the questions above, or reuses your saved profile if you confirm it.
+2. **Scout**: turns your answers into the right preset and flags and runs the finder.
 3. **Shortlist**: shows a ranked table and recommends its **top 3 for your level**, saying honestly which are warm-ups and which are portfolio pieces.
-4. **Contribution brief**: once you pick one, it reads the whole issue thread, `CONTRIBUTING.md`, the PR template and the CI config. Then it tells you **what to change, where, how to test, and the project's rules**.
-5. **Claim**: drafts a specific, polite "I'd like to work on this" comment.
-6. **Build**: walks you through fork → branch → fix → tests → commit in the project's style.
-7. **PR and review**: drafts the PR description (`Fixes #N`), helps you answer review comments, and suggests what to take on next.
+4. **Contribution brief**: once you pick one, it reads the whole issue thread, `CONTRIBUTING.md`, the PR template and the CI config. Then it tells you **what to change, where, how to test, and the project's rules**, and asks: *go with this plan · explain the code first · pick another*.
+5. **Claim**: drafts a specific, polite "I'd like to work on this" comment, then asks: *I'll post it · post it for me · edit first · skip*.
+6. **Build**: asks your OS and how hands-on you want it (*guide me step by step · write the fix and I'll review · just hints*), then walks you through fork → branch → fix → tests → commit in the project's style.
+7. **PR and review**: drafts the PR description (`Fixes #N`), helps you answer review comments, and asks what you want to do next.
 
-> Claude never posts comments, opens PRs or pushes anything without your explicit OK.
+> Claude never posts comments, opens PRs or pushes anything unless you chose that option, every single time.
 
 ---
 
@@ -196,7 +206,14 @@ Use a preset with `--preset beginner`, or set `"preset": "beginner"` in `scout.j
 
 ## ⚙️ Configuration
 
-Put your defaults in **`scout.json`** (use `scout.local.json` for personal settings that git ignores). Run `npx github:Abdullahahmad666/oss-issue-scout init` to create one. Only list what you want to change:
+Put your defaults in **`scout.json`** (use `scout.local.json` for personal settings that git ignores).
+
+The easiest way to create one is to **answer a few questions**. For each one, type a number, several numbers (`1,3`), or your own answer:
+```bash
+npx github:Abdullahahmad666/oss-issue-scout init                          # writes scout.json
+npx github:Abdullahahmad666/oss-issue-scout init --file scout.local.json   # private profile
+```
+Or save the settings of any search with `--save-profile scout.local.json`. Or write it by hand, listing only what you want to change:
 
 ```json
 {
@@ -317,12 +334,12 @@ oss-issue-scout/
 ├── skills/oss-issue-scout/          ← the skill (what every installer copies)
 │   ├── SKILL.md                     ← the workflow Claude follows
 │   ├── scripts/find_issues.py       ← finder + scoring (Python standard library only)
-│   ├── references/                  ← scoring model · contribution playbook · growth strategy
+│   ├── references/                  ← intake questions · scoring · contribution playbook · growth
 │   └── templates/                   ← claim comment · PR description · contribution brief
 ├── .claude-plugin/                  ← Claude Code plugin + marketplace manifests
 ├── cli/oss-issue-scout.js           ← npx installer / runner (no dependencies)
 ├── .github/workflows/               ← daily scout · tests · release
-├── tests/test_scout.py              ← 33 offline tests (fake GitHub client)
+├── tests/test_scout.py              ← 34 offline tests (fake GitHub client)
 ├── docs/scheduling.md
 ├── scout.json                       ← your profile
 └── scout.example.json               ← every option

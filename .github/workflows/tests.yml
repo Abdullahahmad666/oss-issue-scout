@@ -48,6 +48,12 @@ jobs:
           test -f "$RUNNER_TEMP/skills/oss-issue-scout/scripts/find_issues.py"
           node cli/oss-issue-scout.js presets
           node cli/oss-issue-scout.js uninstall --dir "$RUNNER_TEMP/skills"
+      - name: Interactive init (piped answers) produces a profile the finder accepts
+        shell: bash
+        run: |
+          printf '1,4\n2\n3\n4\n2\nfastapi/fastapi\n4\n3\n2\n' | node cli/oss-issue-scout.js init --file "$RUNNER_TEMP/p.json"
+          python skills/oss-issue-scout/scripts/find_issues.py --config "$RUNNER_TEMP/p.json" --print-config > "$RUNNER_TEMP/cfg.json"
+          python -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['repos']==['fastapi/fastapi'] and d['languages']==['python','go'] and d['preset']=='intermediate', d" "$RUNNER_TEMP/cfg.json"
       - name: Package contents
         shell: bash
         run: npm pack --dry-run

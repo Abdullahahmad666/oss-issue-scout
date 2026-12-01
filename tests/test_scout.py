@@ -304,6 +304,19 @@ class ConfigTests(unittest.TestCase):
         for name, p in fi.PRESETS.items():
             self.assertTrue(set(p) <= set(fi.DEFAULTS), name)
 
+    def test_save_profile_round_trip(self):
+        d = tempfile.mkdtemp()
+        a = fi.build_parser().parse_args(["--config", str(ROOT / "scout.example.json"), "--preset", "docs",
+                                          "--languages", "go", "--top", "4"])
+        cfg = fi.resolve_config(a)
+        saved = fi.save_profile(cfg, f"{d}/p.json")
+        self.assertEqual(saved["preset"], "docs")
+        self.assertNotIn("require_labels_any", saved, "values that come from the preset aren't duplicated")
+        self.assertIn("go", saved["_summary"])
+        again = fi.resolve_config(fi.build_parser().parse_args(["--config", f"{d}/p.json"]))
+        for k in ("languages", "top", "require_labels_any", "max_complexity", "preset"):
+            self.assertEqual(again[k], cfg[k], k)
+
     def test_precedence(self):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
             json.dump({"preset": "beginner", "sort": "impact"}, f)

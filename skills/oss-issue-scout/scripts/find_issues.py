@@ -820,6 +820,43 @@ def _weights(s: str) -> dict:
     return out
 
 
+def profile_summary(cfg: dict) -> str:
+    parts = []
+    if cfg.get("preset"):
+        parts.append(f"preset {cfg['preset']}")
+    if cfg.get("repos"):
+        parts.append("repos " + ", ".join(cfg["repos"]))
+    elif cfg.get("orgs"):
+        parts.append("orgs " + ", ".join(cfg["orgs"]))
+    if cfg.get("languages"):
+        parts.append(", ".join(cfg["languages"]))
+    if cfg.get("topics"):
+        parts.append("topics " + ", ".join(cfg["topics"]))
+    if cfg.get("max_complexity", 5) < 5:
+        parts.append(f"complexity ≤ {cfg['max_complexity']}")
+    if cfg.get("require_labels_any"):
+        parts.append("only " + "/".join(cfg["require_labels_any"]))
+    parts.append(f"sort {cfg['sort']}")
+    parts.append(f"top {cfg['top']}")
+    return " · ".join(parts)
+
+
+def save_profile(cfg: dict, path: str) -> dict:
+    """Write only what differs from defaults (+ preset) so presets stay meaningful."""
+    base = dict(DEFAULTS)
+    if cfg.get("preset"):
+        base.update(PRESETS.get(cfg["preset"], {}))
+    out = {"_summary": profile_summary(cfg)}
+    if cfg.get("preset"):
+        out["preset"] = cfg["preset"]
+    for k, v in cfg.items():
+        if k in DEFAULTS and k != "webhook_url" and v != base.get(k):
+            out[k] = v
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return out
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         description="Find simple, unclaimed, impactful open-source issues.",
@@ -830,6 +867,8 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--preset", help=f"one of: {', '.join(PRESETS)}")
     g.add_argument("--list-presets", action="store_true", help="show presets and exit")
     g.add_argument("--print-config", action="store_true", help="show the final settings and exit")
+    g.add_argument("--save-profile", metavar="FILE",
+                   help="save these settings (e.g. scout.local.json) so next runs reuse them")
 
     g = ap.add_argument_group("where to look")
     g.add_argument("--languages", type=_csv_list, help="e.g. python,typescript")
@@ -892,6 +931,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{name:<14} {json.dumps(p)}")
         return 0
     cfg = resolve_config(a)
+    if a.save_profile:
+        save_profile(cfg, a.save_profile)
+        print(f"• profile saved to {a.save_profile}", file=sys.stderr)
     if a.print_config:
         shown = dict(cfg, webhook_url="(set)" if cfg.get("webhook_url") else "")
         print(json.dumps(shown, indent=2))

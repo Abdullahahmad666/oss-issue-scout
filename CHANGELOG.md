@@ -3,6 +3,9 @@
 ## 1.1.0 — 2026-12-02
 
 ### Added
+- **Asks before it acts:** the skill now interviews the user before every stage, covering profile, scope, ranking, issue choice, plan, claim comment, setup, PR and next steps. Each question has clickable choices, and users can always type their own answer. Full question bank and answer→flag mapping in `references/intake-questions.md`. Saved profiles are reused after a one-click confirmation, and unattended runs never block on questions.
+- **Interactive `init`:** `npx … init` asks the same questions in the terminal (numbers, several numbers, or free text) and writes `scout.json`. `--yes` uses the defaults, `--file` picks another name.
+- `--save-profile FILE` saves the current settings (only what differs from defaults and the preset) with a readable `_summary`.
 - **Install anywhere:** a Claude Code plugin and marketplace (`/plugin install oss-issue-scout --marketplace Abdullahahmad666/oss-issue-scout`), `npx skills add Abdullahahmad666/oss-issue-scout`, and a zero-dependency `npx` CLI (`install`, `uninstall`, `find`, `presets`, `init`, `package`, `doctor`).
 - **Presets:** `beginner`, `quick-wins`, `intermediate`, `advanced`, `high-impact`, `docs`, `bugs`, `hacktoberfest`.
 - **Scopes:** repo watchlist (`--repos`), `--orgs`, `--keywords`, `--topics`.
