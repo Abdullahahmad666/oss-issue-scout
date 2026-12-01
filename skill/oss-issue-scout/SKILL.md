@@ -27,6 +27,10 @@ If the user doesn't answer (e.g. a scheduled run), use the profile file or the d
 
 ## Step 1 — Scout
 
+> If `scripts/`, `references/` or `templates/` aren't next to this file (e.g. only SKILL.md was installed), fetch them from the source repo:
+> `git clone --depth 1 https://github.com/Abdullahahmad666/oss-issue-scout` and use `skill/oss-issue-scout/` inside it,
+> or download single files from `https://raw.githubusercontent.com/Abdullahahmad666/oss-issue-scout/main/skill/oss-issue-scout/<path>`.
+
 Run the finder (pure standard-library Python 3.10+, no installs):
 
 ```bash
