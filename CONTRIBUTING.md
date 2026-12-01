@@ -9,7 +9,7 @@ Thanks for helping! This project helps people make their first open-source contr
 - **Bug reports:** include the command you ran and the output (remove any tokens first)
 
 ## Development
-No dependencies, just Python 3.9+.
+No dependencies, just Python 3.10+.
 
 ```bash
 git clone https://github.com/<you>/oss-issue-scout.git

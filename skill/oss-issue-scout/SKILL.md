@@ -27,7 +27,7 @@ If the user doesn't answer (e.g. a scheduled run), use the profile file or the d
 
 ## Step 1 — Scout
 
-Run the finder (pure standard-library Python 3.9+, no installs):
+Run the finder (pure standard-library Python 3.10+, no installs):
 
 ```bash
 python scripts/find_issues.py --languages python,typescript --top 10 --format json

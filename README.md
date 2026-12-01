@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/Abdullahahmad666/oss-issue-scout/actions/workflows/tests.yml/badge.svg)](https://github.com/Abdullahahmad666/oss-issue-scout/actions/workflows/tests.yml)
 [![Daily issue scout](https://github.com/Abdullahahmad666/oss-issue-scout/actions/workflows/daily-scout.yml/badge.svg)](https://github.com/Abdullahahmad666/oss-issue-scout/actions/workflows/daily-scout.yml)
-![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![License: MIT](https://img.shields.io/badge/license-MIT-yellow)
 
@@ -52,7 +52,7 @@ Full details: [`skill/oss-issue-scout/references/scoring.md`](skill/oss-issue-sc
 
 ## Quick start: run it yourself
 
-No installs needed, just Python 3.9+.
+No installs needed, just Python 3.10+.
 
 ```bash
 git clone https://github.com/Abdullahahmad666/oss-issue-scout.git
