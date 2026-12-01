@@ -7,7 +7,7 @@ on:
   pull_request:
 
 jobs:
-  test:
+  python:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -21,3 +21,33 @@ jobs:
         run: python -m py_compile skills/oss-issue-scout/scripts/find_issues.py
       - name: Unit tests (offline)
         run: python -m unittest discover tests -v
+      - name: CLI smoke test
+        run: |
+          python skills/oss-issue-scout/scripts/find_issues.py --list-presets
+          python skills/oss-issue-scout/scripts/find_issues.py --preset beginner --print-config
+
+  npx-cli:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install skill into a temp dir and check it
+        shell: bash
+        run: |
+          node cli/oss-issue-scout.js --version
+          node cli/oss-issue-scout.js install --dir "$RUNNER_TEMP/skills"
+          test -f "$RUNNER_TEMP/skills/oss-issue-scout/SKILL.md"
+          test -f "$RUNNER_TEMP/skills/oss-issue-scout/scripts/find_issues.py"
+          node cli/oss-issue-scout.js presets
+          node cli/oss-issue-scout.js uninstall --dir "$RUNNER_TEMP/skills"
+      - name: Package contents
+        shell: bash
+        run: npm pack --dry-run

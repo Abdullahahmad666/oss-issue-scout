@@ -31,13 +31,26 @@ If the user doesn't answer (e.g. a scheduled run), use the profile file or the d
 > `git clone --depth 1 https://github.com/Abdullahahmad666/oss-issue-scout` and use `skills/oss-issue-scout/` inside it,
 > or download single files from `https://raw.githubusercontent.com/Abdullahahmad666/oss-issue-scout/main/skills/oss-issue-scout/<path>`.
 
-Run the finder (pure standard-library Python 3.10+, no installs):
+Run the finder (pure standard-library Python 3.10+, no installs). Turn the user's profile into flags:
 
 ```bash
-python scripts/find_issues.py --languages python,typescript --top 10 --format json
-# options: --labels "good first issue,documentation" --topics cli,ai --days 14
-#          --min-stars 1000 --seen-file reports/seen.json --out-dir reports
+python scripts/find_issues.py --preset beginner --languages python,typescript --top 10 --format json
 ```
+
+| User says… | Use |
+|---|---|
+| first PR ever / "something easy" | `--preset beginner` (or `quick-wins` for under an hour) |
+| has some PRs | `--preset intermediate` |
+| wants portfolio-worthy work | `--preset high-impact` or `--preset advanced` |
+| only docs / only bugs | `--preset docs` / `--preset bugs` |
+| "in React/Django/…" or a specific project | `--repos facebook/react,django/django` (watchlist) or `--keywords react` |
+| a company/org they like | `--orgs vercel,microsoft` |
+| a topic (AI, CLI, devtools) | `--topics machine-learning,cli` |
+| avoid giant repos | `--max-stars 20000` |
+| "what's newest" / "biggest impact" | `--sort newest` / `--sort impact` |
+| cares mostly about ease | `--weights impact=0.2,ease=0.5,priority=0.1,health=0.2` |
+
+Other flags: `--labels`, `--exclude-labels`, `--require-labels bug`, `--min-stars`, `--max-complexity 2`, `--min-impact 5`, `--min-score 60`, `--require-contributing`, `--days 14`, `--per-repo 1`, `--seen-file reports/seen.json`, `--out-dir reports`, `--format md|json|csv`, `--notify <webhook>`. Run `--list-presets` or `--help` to see them all; `--print-config` shows the final settings.
 
 - It needs a GitHub token for good results: `GITHUB_TOKEN`/`GH_TOKEN` env var, or `gh auth login`. Without one GitHub allows only 60 calls/hour and results get thin — tell the user how to fix that.
 - Use `--seen-file` for recurring runs so the user never sees the same issue twice.
@@ -92,7 +105,8 @@ Draft the PR from the project's template if it has one, otherwise `templates/pr-
 ## Running it on a schedule
 
 Users can get fresh picks daily (or on any cadence):
-- **Claude scheduled task**: ask Claude to "run oss-issue-scout every weekday at 9am for Python + TypeScript and give me 5 picks".
-- **GitHub Actions**: the repo's `.github/workflows/daily-scout.yml` runs the finder on a cron, commits a report to `reports/` and opens a digest issue (GitHub emails you).
+- **Claude scheduled task**: ask Claude to "run oss-issue-scout every weekday at 9am for Python + TypeScript and give me 5 picks". Use `--seen-file` so each run shows only new issues.
+- **GitHub Actions**: fork the source repo; `.github/workflows/daily-scout.yml` runs on a cron, commits reports to `reports/`, opens a digest issue (GitHub emails you) and can post to Discord/Slack via a `SCOUT_WEBHOOK_URL` secret.
+- **Local**: cron / Windows Task Scheduler running the script with `--out-dir reports --seen-file reports/seen.json`.
 
 See `references/scoring.md` for exactly how Impact, Complexity, Priority and Health are calculated.

@@ -25,6 +25,10 @@ Use [crontab.guru](https://crontab.guru) to check an expression.
 
 **Optional: a personal token.** The built-in `GITHUB_TOKEN` works. If you hit search limits, create a fine-grained token with *no permissions* (public data only) and add it as the repository secret `SCOUT_TOKEN`.
 
+**Discord / Slack alerts.** Create an incoming webhook (Discord: Channel settings → Integrations → Webhooks; Slack: an *Incoming Webhooks* app). Then add its URL as a repository secret named `SCOUT_WEBHOOK_URL` (Settings → Secrets and variables → Actions). Each run posts a short digest there.
+
+**More options.** A manual run (*Run workflow*) lets you pick a preset, languages, labels, a repo watchlist, the number of picks, and whether to open a digest issue. Reports older than `KEEP_DAYS` (default 30) are deleted automatically.
+
 **Troubleshooting**
 - *"Resource not accessible by integration"*: go to Settings → Actions → General → Workflow permissions and select **Read and write permissions**.
 - *The schedule stopped*: GitHub pauses scheduled workflows after 60 days without repo activity. The daily report commits normally prevent this; if it does pause, re-enable it from the Actions tab.

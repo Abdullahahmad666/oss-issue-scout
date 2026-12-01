@@ -1,9 +1,10 @@
 name: Daily issue scout
 
-# Runs every day and:
-#  1. finds fresh, unclaimed, beginner-friendly issues (settings in scout.json)
-#  2. commits the report to reports/YYYY-MM-DD.md (+ .json)
-#  3. opens a "daily-picks" issue in this repo, so GitHub notifies you
+# Runs on a schedule (and on demand) and:
+#  1. finds fresh, unclaimed, beginner-friendly issues (settings: scout.json)
+#  2. commits reports/YYYY-MM-DD.md (+ .json, .csv) and keeps the last KEEP_DAYS
+#  3. opens a "daily-picks" issue in this repo so GitHub notifies you
+#  4. optionally posts to Discord/Slack (add a SCOUT_WEBHOOK_URL secret)
 #
 # Change the schedule below. Cron times are in UTC:
 #   "17 4 * * *"   -> 09:17 in Pakistan (UTC+5), every day
@@ -14,13 +15,28 @@ on:
     - cron: "17 4 * * *"
   workflow_dispatch:
     inputs:
+      preset:
+        description: "Preset (blank = scout.json)"
+        type: choice
+        options: ["", beginner, intermediate, advanced, docs, bugs, quick-wins, high-impact, hacktoberfest]
+        default: ""
       languages:
-        description: "Comma-separated languages (blank = use scout.json)"
+        description: "Languages, comma-separated (blank = scout.json)"
+        required: false
+      labels:
+        description: "Labels, comma-separated (blank = scout.json)"
+        required: false
+      repos:
+        description: "Watchlist repos owner/name, comma-separated (optional)"
         required: false
       top:
-        description: "How many issues to return"
+        description: "How many issues"
         required: false
         default: "10"
+      open_issue:
+        description: "Open a digest issue"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -29,6 +45,9 @@ permissions:
 concurrency:
   group: daily-scout
   cancel-in-progress: false
+
+env:
+  KEEP_DAYS: "30"   # delete reports older than this many days
 
 jobs:
   scout:
@@ -44,12 +63,30 @@ jobs:
       - name: Find issues
         env:
           GITHUB_TOKEN: ${{ secrets.SCOUT_TOKEN || secrets.GITHUB_TOKEN }}
+          SCOUT_WEBHOOK_URL: ${{ secrets.SCOUT_WEBHOOK_URL }}
+          PRESET: ${{ inputs.preset }}
           LANGS: ${{ inputs.languages }}
+          LABELS: ${{ inputs.labels }}
+          REPOS: ${{ inputs.repos }}
           TOP: ${{ inputs.top || '10' }}
         run: |
-          args=(--out-dir reports --seen-file reports/seen.json --top "$TOP")
+          args=(--out-dir reports --seen-file reports/seen.json --top "$TOP" --format json)
+          if [ -n "$PRESET" ]; then args+=(--preset "$PRESET"); fi
           if [ -n "$LANGS" ]; then args+=(--languages "$LANGS"); fi
-          python skills/oss-issue-scout/scripts/find_issues.py "${args[@]}" > /dev/null
+          if [ -n "$LABELS" ]; then args+=(--labels "$LABELS"); fi
+          if [ -n "$REPOS" ]; then args+=(--repos "$REPOS"); fi
+          python skills/oss-issue-scout/scripts/find_issues.py "${args[@]}" > /tmp/picks.json
+          echo "PICKS=$(python -c 'import json;print(len(json.load(open("/tmp/picks.json"))))')" >> "$GITHUB_ENV"
+          cat reports/latest.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Prune old reports
+        run: |
+          cutoff=$(date -u -d "-${KEEP_DAYS} days" +%Y-%m-%d)
+          for f in reports/20??-??-??.*; do
+            [ -e "$f" ] || continue
+            d=$(basename "$f" | cut -c1-10)
+            if [[ "$d" < "$cutoff" ]]; then git rm -q "$f"; fi
+          done
 
       - name: Commit report
         run: |
@@ -57,22 +94,24 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reports
           if git diff --cached --quiet; then
-            echo "No new report."
+            echo "No changes to commit."
           else
-            git commit -m "chore(reports): daily picks $(date -u +%Y-%m-%d)"
+            git commit -m "chore(reports): issue picks $(date -u +%Y-%m-%d)"
             git push
           fi
 
       - name: Open digest issue
+        if: ${{ github.event_name == 'schedule' || inputs.open_issue }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ "${PICKS:-0}" = "0" ]; then echo "No picks today — skipping the issue."; exit 0; fi
           gh label create daily-picks --color 0E8A16 --description "Daily open-source issue picks" --force
-          # Close yesterday's digest so only the latest stays open
+          # Close the previous digest so only the latest stays open
           for n in $(gh issue list --label daily-picks --state open --json number -q '.[].number'); do
             gh issue close "$n" --comment "Superseded by today's picks."
           done
           gh issue create \
-            --title "🎯 Issue picks — $(date -u +%Y-%m-%d)" \
+            --title "🎯 ${PICKS} issue picks — $(date -u +%Y-%m-%d)" \
             --body-file reports/latest.md \
             --label daily-picks

@@ -1,157 +1,344 @@
+<div align="center">
+
 # 🎯 oss-issue-scout
 
+**Find open-source issues that are simple to start, not yet claimed, and actually worth doing. Then let Claude coach you all the way to a merged PR.**
+
 [![Tests](https://github.com/Abdullahahmad666/oss-issue-scout/actions/workflows/tests.yml/badge.svg)](https://github.com/Abdullahahmad666/oss-issue-scout/actions/workflows/tests.yml)
-[![Daily issue scout](https://github.com/Abdullahahmad666/oss-issue-scout/actions/workflows/daily-scout.yml/badge.svg)](https://github.com/Abdullahahmad666/oss-issue-scout/actions/workflows/daily-scout.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
-![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
-![License: MIT](https://img.shields.io/badge/license-MIT-yellow)
+![Zero dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
+![Claude skill](https://img.shields.io/badge/Claude-skill%20%2B%20plugin-D97757)
+[![GitHub stars](https://img.shields.io/github/stars/Abdullahahmad666/oss-issue-scout?style=social)](https://github.com/Abdullahahmad666/oss-issue-scout/stargazers)
 
-**Find open-source issues that are simple to start, not yet claimed, and worth doing. Then get coached all the way to a merged PR.**
+[Install](#-install) · [Use with Claude](#-use-it-with-claude) · [Command line](#-command-line) · [Presets](#-presets) · [Configuration](#%EF%B8%8F-configuration) · [Daily picks](#-get-fresh-picks-every-day) · [Scoring](#-how-scoring-works)
 
-Most "good first issue" lists are full of issues that are already taken, sit in abandoned repos, or don't matter much. `oss-issue-scout` filters those out and ranks what's left by **Impact**, **Complexity**, **Priority** and **Repo Health**, with a plain-English reason for every pick.
-
-It comes in three parts:
-
-| Part | What it does |
-|---|---|
-| 🐍 **Finder script** | Zero-dependency Python CLI. Searches GitHub, filters, scores and writes a Markdown/JSON report |
-| 🤖 **Claude skill** | Turns Claude into a senior OSS analyst and growth coach: shortlist → contribution brief → claim comment → setup → PR → review |
-| ⏰ **Daily automation** | A GitHub Action that drops fresh picks into your repo every day and opens an issue so GitHub notifies you |
+</div>
 
 ---
 
-## What a pick looks like
+Most "good first issue" lists are full of issues that are **already taken**, sit in **abandoned repos**, or **don't matter much**. `oss-issue-scout` filters all of that out. It ranks what's left by **Impact**, **Complexity**, **Priority** and **Repo Health**, and explains in plain English why each issue is a good pick.
+
+```mermaid
+flowchart LR
+    A[GitHub search<br/>good first issue · help wanted] --> B[Filter<br/>unassigned · no PR · active repo · not claimed]
+    B --> C[Score<br/>impact · ease · priority · health]
+    C --> D[Ranked picks<br/>+ reasons]
+    D --> E[Claude coaches you<br/>brief → claim → fix → PR]
+```
+
+| | |
+|---|---|
+| 🐍 **Finder** | A Python script with no installs needed. Searches GitHub, filters, scores, and writes Markdown, JSON or CSV |
+| 🤖 **Claude skill** | Senior open-source analyst + growth coach: shortlist → contribution brief → claim comment → setup → PR → review |
+| ⏰ **Daily automation** | A GitHub Action, Claude scheduled task or cron job drops fresh picks every day, to GitHub issues, Discord or Slack |
+| 🎛️ **Fully customizable** | 8 presets, a repo watchlist, orgs, topics, keywords, label rules, thresholds, score weights, sort order |
+
+---
+
+## 📦 Install
+
+Pick **one**. All of them install the same skill.
+
+### Option 1: Claude Code plugin (recommended for Claude Code)
+Inside Claude Code:
+```
+/plugin install oss-issue-scout --marketplace Abdullahahmad666/oss-issue-scout
+```
+<details><summary>Older Claude Code versions (two steps)</summary>
 
 ```
-| # | Score | Issue                               | Repo                 | Impact | Complexity | Priority | Health |
-|---|-------|-------------------------------------|----------------------|--------|------------|----------|--------|
-| 1 | 84    | Crash when config file is empty     | acme/widget (12,400★)| 7.5/10 | Easy       | Medium   | 9.6/10 |
+/plugin marketplace add Abdullahahmad666/oss-issue-scout
+/plugin install oss-issue-scout@oss-issue-scout
+```
+</details>
 
+### Option 2: `npx skills` (Claude Code, Cursor, Codex, OpenCode and more)
+```bash
+npx skills add Abdullahahmad666/oss-issue-scout
+```
+
+### Option 3: this repo's own installer
+```bash
+npx github:Abdullahahmad666/oss-issue-scout install            # all projects  (~/.claude/skills)
+npx github:Abdullahahmad666/oss-issue-scout install --project  # this project  (./.claude/skills)
+```
+Other commands: `uninstall`, `find`, `presets`, `init`, `package`, `doctor`. Run `help` for details.
+
+### Option 4: Claude app (web / desktop)
+Download `oss-issue-scout-skill.zip` from the [latest release](https://github.com/Abdullahahmad666/oss-issue-scout/releases/latest), or build it yourself with:
+```bash
+npx github:Abdullahahmad666/oss-issue-scout package
+```
+Then upload the zip in the Claude app's skills settings.
+
+### Option 5: Manual
+```bash
+git clone https://github.com/Abdullahahmad666/oss-issue-scout.git
+cp -r oss-issue-scout/skills/oss-issue-scout ~/.claude/skills/
+```
+
+### ✅ Then give it a GitHub token (strongly recommended)
+Without a token, GitHub allows **60 API calls an hour**. With one, you get **5,000**.
+```bash
+gh auth login                    # easiest, if you use the GitHub CLI
+# or: create a token with NO scopes at https://github.com/settings/tokens and
+export GITHUB_TOKEN=ghp_xxx      # macOS/Linux
+setx GITHUB_TOKEN ghp_xxx        # Windows (then open a new terminal)
+```
+Check everything with `npx github:Abdullahahmad666/oss-issue-scout doctor`.
+
+---
+
+## 🤖 Use it with Claude
+
+Just ask in plain words:
+
+> *"Find me 5 good first issues in Python. It's my first PR."*
+>
+> *"I know React and TypeScript and have done a few PRs. Find something with real impact I can finish this weekend."*
+>
+> *"Any easy issues in fastapi/fastapi or pydantic/pydantic?"*
+>
+> *"Help me contribute to pick #2."*
+
+What Claude does:
+
+1. **Profile**: asks your stack, experience level and available time (once).
+2. **Scout**: runs the finder with the right preset and flags for you.
+3. **Shortlist**: shows a ranked table and recommends its **top 3 for your level**, saying honestly which are warm-ups and which are portfolio pieces.
+4. **Contribution brief**: once you pick one, it reads the whole issue thread, `CONTRIBUTING.md`, the PR template and the CI config. Then it tells you **what to change, where, how to test, and the project's rules**.
+5. **Claim**: drafts a specific, polite "I'd like to work on this" comment.
+6. **Build**: walks you through fork → branch → fix → tests → commit in the project's style.
+7. **PR and review**: drafts the PR description (`Fixes #N`), helps you answer review comments, and suggests what to take on next.
+
+> Claude never posts comments, opens PRs or pushes anything without your explicit OK.
+
+---
+
+## 💻 Command line
+
+```bash
+# from a clone
+python skills/oss-issue-scout/scripts/find_issues.py --preset beginner --languages python
+
+# or without cloning
+npx github:Abdullahahmad666/oss-issue-scout find --preset beginner --languages python
+```
+
+**Recipes**
+
+| I want… | Command |
+|---|---|
+| Easy issues for a first PR | `--preset beginner --languages python,typescript` |
+| Something done in under an hour | `--preset quick-wins` |
+| Issues only in projects I like | `--repos fastapi/fastapi,pydantic/pydantic,encode/httpx` |
+| Issues at a company I admire | `--orgs vercel,microsoft --languages typescript` |
+| AI/ML projects only | `--topics machine-learning,llm --languages python` |
+| Only bugs, nothing else | `--preset bugs` |
+| Docs-only warm-ups | `--preset docs` |
+| Big-name, high-impact work | `--preset high-impact --sort impact` |
+| Skip mega-repos with lots of competition | `--max-stars 20000` |
+| Only well-run projects | `--require-contributing --min-score 60` |
+| Ease matters most to me | `--weights impact=0.2,ease=0.5,priority=0.1,health=0.2` |
+| A spreadsheet | `--format csv > picks.csv` |
+| Ping my Discord | `--notify https://discord.com/api/webhooks/...` |
+| Never see the same issue twice | `--seen-file reports/seen.json` |
+
+<details>
+<summary><b>All flags</b></summary>
+
+```
+profile:          --config FILE  --preset NAME  --list-presets  --print-config
+where to look:    --languages  --orgs  --repos  --topics  --keywords  --days
+filters:          --labels  --exclude-labels  --require-labels  --min-stars  --max-stars
+                  --max-complexity  --min-impact  --min-score  --require-contributing
+                  --include-claimed
+ranking & output: --sort score|impact|easiest|newest|priority  --weights k=v,…  --top N
+                  --per-repo N  --format md|json|csv  --out-dir DIR  --seen-file FILE
+                  --notify WEBHOOK_URL  --quiet
+```
+Settings are applied in this order, and later ones win: **defaults → `scout.json` (and its preset) → `--preset` → other flags**.
+</details>
+
+### Example output
+
+```
+| # | Score | Issue                             | Repo                  | Impact | Complexity | Priority | Health |
+|---|-------|-----------------------------------|-----------------------|--------|------------|----------|--------|
+| 1 | 84    | Crash when config file is empty   | acme/widget (12,400★) | 7.5/10 | Easy       | Medium   | 9.6/10 |
+
+## 1. Crash when config file is empty
 - Impact: 7.5/10       — 12,400★ project; fixes a real problem (bug); 6 users upvoted it
 - Complexity: 2/5      — Easy, about 1–3 hours; issue points to concrete files/repro
 - Status: open         — nobody has claimed it
 - Contributing guide:  https://github.com/acme/widget/blob/main/CONTRIBUTING.md
 ```
 
-## How it decides
+---
 
-**Hard filters.** An issue is dropped if it is assigned, has a linked PR, has a busy thread, is more than 30 days old, sits in a repo under 300★, or the repo is archived or idle. Issues where someone recently commented *"can I work on this?"* are dropped too.
+## 🎚 Presets
 
-**Score (0–100).**
+| Preset | For | What it does |
+|---|---|---|
+| `beginner` | Your first PR | `good first issue` / `first-timers-only` / `documentation`, complexity ≤ 2.5, repo must have a CONTRIBUTING guide, easiest first |
+| `quick-wins` | Under an hour | Last 14 days, complexity ≤ 2, easiest first, top 5 |
+| `intermediate` | A few PRs done | ≥ 1,000★, impact ≥ 4, complexity ≤ 3.5 |
+| `advanced` | Comfortable contributors | `help wanted` / `bug` / `enhancement`, ≥ 2,000★, impact ≥ 5, sorted by impact |
+| `high-impact` | Portfolio work | ≥ 5,000★, impact ≥ 6, sorted by impact |
+| `docs` | Docs-only warm-ups | Issues labelled documentation / docs / typo |
+| `bugs` | Bug-fixing only | Beginner labels **and** a bug / regression / crash label |
+| `hacktoberfest` | October | `hacktoberfest` + `good first issue`, last 45 days |
+
+Use a preset with `--preset beginner`, or set `"preset": "beginner"` in `scout.json`. Your own settings still override it.
+
+---
+
+## ⚙️ Configuration
+
+Put your defaults in **`scout.json`** (use `scout.local.json` for personal settings that git ignores). Run `npx github:Abdullahahmad666/oss-issue-scout init` to create one. Only list what you want to change:
+
+```json
+{
+  "preset": "beginner",
+  "languages": ["python", "typescript"],
+  "topics": ["cli", "developer-tools"],
+  "max_stars": 50000,
+  "top": 8
+}
 ```
-overall = (0.35·Impact + 0.25·Ease + 0.15·Priority + 0.25·Health) × 10 × availability
+
+<details>
+<summary><b>Every option</b> (also in <a href="scout.example.json"><code>scout.example.json</code></a>)</summary>
+
+| Key | Default | Meaning |
+|---|---|---|
+| `preset` | `""` | One of the [presets](#-presets) |
+| `languages` | `["python","typescript","javascript"]` | Repo languages to search. Empty = any |
+| `orgs` | `[]` | Only these orgs/users |
+| `repos` | `[]` | Watchlist of `owner/name` repos. Overrides languages/orgs and skips the star/activity filters |
+| `topics` | `[]` | Only repos with one of these topics |
+| `keywords` | `[]` | Words that must appear in the issue title/body |
+| `days` | `30` | Only issues opened in the last N days |
+| `labels` | `["good first issue","help wanted"]` | Labels to search. Each is a separate search |
+| `exclude_labels` | `wontfix, invalid, duplicate, question, blocked, stale, needs triage…` | Drop issues with any of these |
+| `require_labels_any` | `[]` | Keep only issues that also have one of these (e.g. `["bug"]`) |
+| `min_stars` / `max_stars` | `300` / `0` | Repo star range (`0` = no max) |
+| `max_comments` | `5` | Skip busy threads |
+| `max_repo_idle_days` | `60` | Skip repos with no recent push |
+| `max_complexity` | `5` | 1 trivial … 5 hard |
+| `min_impact` | `0` | 0 … 10 |
+| `min_score` | `0` | 0 … 100 |
+| `require_contributing` | `false` | Only repos with a CONTRIBUTING guide |
+| `include_claimed` | `false` | Also show issues someone asked for recently |
+| `stale_claim_days` | `14` | After this many days, an unanswered "can I work on this?" counts as stale |
+| `exclude_repos` / `exclude_owners` | `[]` | Never show these |
+| `sort` | `"score"` | `score`, `impact`, `easiest`, `newest`, `priority` |
+| `weights` | `impact .35, ease .25, priority .15, health .25` | How much each factor counts (auto-normalized) |
+| `top` | `10` | Number of picks |
+| `per_repo_limit` | `2` | Max picks from one repo |
+| `max_repos` | `80` | Max repos looked up per run (API budget) |
+| `webhook_url` | `""` | Discord/Slack/JSON webhook. Prefer the `SCOUT_WEBHOOK_URL` env var or secret |
+</details>
+
+---
+
+## ⏰ Get fresh picks every day
+
+### GitHub Actions (built in, free)
+1. **Fork** this repo (or use it as a template).
+2. Edit **`scout.json`** with your languages and preset.
+3. Open **Actions**, enable workflows, then **Daily issue scout → Run workflow** to try it right away.
+
+Every day at **04:17 UTC** (change the `cron:` line in [`daily-scout.yml`](.github/workflows/daily-scout.yml)), the workflow:
+- commits `reports/YYYY-MM-DD.md`, `.json` and `.csv`, keeping the last 30 days
+- opens a **🎯 Issue picks** issue (GitHub emails you) and closes the previous one
+- remembers what it showed (`reports/seen.json`), so you **never see the same issue twice**
+- posts to **Discord/Slack** if you add a `SCOUT_WEBHOOK_URL` repository secret
+
+A manual run lets you pick a preset, languages, labels, a repo watchlist and the number of picks.
+
+### Claude scheduled task
+> *"Every weekday at 9am, run oss-issue-scout with the beginner preset for Python and TypeScript, show me the top 5, and write a contribution brief for the best one."*
+
+### Your own machine
+cron (macOS/Linux) or Task Scheduler (Windows). See [`docs/scheduling.md`](docs/scheduling.md).
+
+---
+
+## 🧮 How scoring works
+
+**Hard filters.** An issue is dropped if it is assigned, has a linked PR, is a busy thread, is too old, or sits in a repo that is small, archived, a fork or inactive. It is also dropped if someone recently commented *"can I work on this?"* (that detection is built in).
+
+**Score (0–100):**
 ```
-- **Impact:** repo reach (stars), the kind of fix (bug, security or a11y beats docs), user 👍s
-- **Complexity:** labels, scope clues (files and repro steps), risky keywords (refactor, concurrency)
-- **Priority:** priority labels, milestones, freshness
-- **Health:** recent pushes, CONTRIBUTING guide, code of conduct, license, GitHub community score
+overall = (w₁·Impact + w₂·Ease + w₃·Priority + w₄·Health) × 10 × availability
+```
+| Factor | Based on |
+|---|---|
+| **Impact** (0–10) | Repo reach (log of stars), kind of fix (bug/security/a11y > feature > docs), 👍 reactions |
+| **Ease** (from Complexity 1–5) | Labels, clear scope (files, repro steps), risky keywords (refactor, concurrency), description length |
+| **Priority** (0–10) | Priority labels, milestones, how new the issue is |
+| **Health** (0–10) | Recent pushes, CONTRIBUTING guide, code of conduct, license, GitHub community score |
+| **Availability** | Open 1.0 · stale claim 0.75 · claimed 0.15 · has PR 0 |
 
 Full details: [`skills/oss-issue-scout/references/scoring.md`](skills/oss-issue-scout/references/scoring.md)
 
 ---
 
-## Quick start: run it yourself
+## ❓ FAQ
 
-No installs needed, just Python 3.10+.
+<details><summary><b>I get few or no results</b></summary>
 
-```bash
-git clone https://github.com/Abdullahahmad666/oss-issue-scout.git
-cd oss-issue-scout
+Add a GitHub token (see [Install](#-then-give-it-a-github-token-strongly-recommended)). Then widen the search: more `languages` or `labels`, a lower `min_stars`, more `days`, or a looser preset.
+</details>
 
-# A token gives you 5,000 API calls/hour instead of 60. Either:
-gh auth login                       # if you use the GitHub CLI
-export GITHUB_TOKEN=ghp_xxx         # or a token with no scopes (public data only)
-# Windows PowerShell:  $env:GITHUB_TOKEN="ghp_xxx"
+<details><summary><b>"Rate limit" messages</b></summary>
 
-python skills/oss-issue-scout/scripts/find_issues.py --languages python,typescript --top 10
-```
+Without a token GitHub allows 60 calls an hour **per network**, and other apps on your connection share that budget. Run `gh auth login` or set `GITHUB_TOKEN`.
+</details>
 
-Useful flags:
+<details><summary><b>Is it safe? What does it access?</b></summary>
 
-| Flag | Example | Meaning |
-|---|---|---|
-| `--languages` | `python,go` | Repo languages you can work in |
-| `--labels` | `"good first issue,documentation"` | Labels to search |
-| `--topics` | `cli,machine-learning` | Only repos with these topics |
-| `--days` | `14` | Only issues opened in the last N days |
-| `--min-stars` | `1000` | Skip smaller repos |
-| `--top` | `5` | Number of picks |
-| `--seen-file` | `reports/seen.json` | Never show the same issue twice |
-| `--out-dir` | `reports` | Write `YYYY-MM-DD.md` / `.json` / `latest.md` |
-| `--format` | `json` | Print JSON instead of Markdown |
-| `--config` | `me.json` | Use a different profile file |
+It only **reads** public GitHub data. A token with **no scopes** is enough. Nothing is posted anywhere unless you set a webhook, or you approve an action in Claude.
+</details>
 
-Or edit **`scout.json`** once and just run the script with no flags. Copy it to `scout.local.json` for personal settings that stay out of git.
+<details><summary><b>Windows: git says "dubious ownership"</b></summary>
+
+`git config --global --add safe.directory <path-to-your-clone>`
+</details>
 
 ---
 
-## Use it as a Claude skill
-
-The skill lives in [`skills/oss-issue-scout/`](skills/oss-issue-scout). With it, Claude will:
-
-1. Ask about your stack, experience level and available time
-2. Run the finder and show a ranked shortlist with its top 3 recommendations *for your level*
-3. When you pick one, read the issue, every comment, `CONTRIBUTING.md`, the PR template and the CI config, then write you a **contribution brief** (what to change, where, how to test, the project's rules)
-4. Draft your claim comment and PR description, following the project's conventions
-5. Coach you through setup, the fix, review replies, and what to take on next
-
-**Install:**
-- **Claude Code:** copy `skills/oss-issue-scout` into `~/.claude/skills/` (personal) or `.claude/skills/` (per project)
-- **Claude app:** zip the folder and upload it as a skill in your settings
-  ```bash
-  cd skills && zip -r ../oss-issue-scout-skill.zip oss-issue-scout
-  # Windows PowerShell:
-  # Compress-Archive -Path skills\oss-issue-scout -DestinationPath oss-issue-scout-skill.zip
-  ```
-
-Then just say: *"Find me 5 good first issues in TypeScript"* or *"Help me contribute to pick #2"*.
-
----
-
-## Get fresh picks every day
-
-### Option A: GitHub Actions (built in)
-Fork or clone this repo and the [`Daily issue scout`](.github/workflows/daily-scout.yml) workflow runs every day at **04:17 UTC (09:17 in Pakistan)**. Each run:
-- commits `reports/YYYY-MM-DD.md` and `.json`
-- opens a **"🎯 Issue picks"** issue (GitHub emails you) and closes yesterday's
-- records what it has shown in `reports/seen.json`, so picks are always new
-
-Customise it by editing `scout.json` (languages, labels, stars…) and the `cron:` line in the workflow. To run it right now, open **Actions → Daily issue scout → Run workflow**.
-
-### Option B: Claude scheduled task
-Ask Claude: *"Every weekday at 9am, run oss-issue-scout for Python and TypeScript and give me 5 picks with contribution briefs for the top 2."*
-
-### Option C: cron / Task Scheduler
-See [`docs/scheduling.md`](docs/scheduling.md).
-
----
-
-## Project structure
+## 🗂 Project structure
 
 ```
 oss-issue-scout/
-├── skills/oss-issue-scout/          ← the shareable Claude skill
-│   ├── SKILL.md                    ← workflow Claude follows
-│   ├── scripts/find_issues.py      ← finder + scoring (stdlib only)
-│   ├── references/
-│   │   ├── scoring.md              ← how every score is calculated
-│   │   ├── contribution-playbook.md← fork → branch → test → PR, step by step
-│   │   └── growth-strategy.md      ← how to grow from first PR to regular contributor
-│   └── templates/                  ← claim comment, PR description, contribution brief
-├── .github/workflows/
-│   ├── daily-scout.yml             ← scheduled picks + digest issue
-│   └── tests.yml                   ← CI
-├── tests/test_scout.py             ← offline tests (fake GitHub client)
-├── reports/                        ← daily reports land here
+├── skills/oss-issue-scout/          ← the skill (what every installer copies)
+│   ├── SKILL.md                     ← the workflow Claude follows
+│   ├── scripts/find_issues.py       ← finder + scoring (Python standard library only)
+│   ├── references/                  ← scoring model · contribution playbook · growth strategy
+│   └── templates/                   ← claim comment · PR description · contribution brief
+├── .claude-plugin/                  ← Claude Code plugin + marketplace manifests
+├── cli/oss-issue-scout.js           ← npx installer / runner (no dependencies)
+├── .github/workflows/               ← daily scout · tests · release
+├── tests/test_scout.py              ← 33 offline tests (fake GitHub client)
 ├── docs/scheduling.md
-└── scout.json                      ← your search profile
+├── scout.json                       ← your profile
+└── scout.example.json               ← every option
 ```
 
-## Contributing
-Ideas, bug reports and PRs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Run the tests with:
+## 🤝 Contributing
+
+Ideas, bug reports and PRs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 ```bash
 python -m unittest discover tests -v
 ```
 
-## License
-[MIT](LICENSE) © Abdullah Ahmad
+## ⭐ Support
+
+If this helped you land your first open-source PR, **star the repo** so more people can find it, and share it with a friend who wants to start contributing.
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Abdullah Ahmad. Free to use, modify and share, including commercially.

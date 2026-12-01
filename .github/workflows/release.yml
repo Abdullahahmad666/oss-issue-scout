@@ -1,0 +1,44 @@
+name: Release
+
+# Push a tag like v1.1.0 to create a GitHub Release with the skill zip
+# attached. If an NPM_TOKEN secret exists, the package is also published to npm
+# so people can run `npx oss-issue-scout install`.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests
+        run: python -m unittest discover tests
+
+      - name: Build skill zip
+        run: node cli/oss-issue-scout.js package
+
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" oss-issue-scout-skill.zip \
+            --title "$GITHUB_REF_NAME" --generate-notes
+
+      - name: Publish to npm (only if NPM_TOKEN is set)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then echo "No NPM_TOKEN secret — skipping npm publish."; exit 0; fi
+          npm publish --access public
