@@ -1,0 +1,17 @@
+{
+  "name": "oss-issue-scout",
+  "owner": {
+    "name": "Abdullah Ahmad",
+    "url": "https://github.com/Abdullahahmad666"
+  },
+  "description": "Find simple, unclaimed, impactful open-source issues and get coached to a merged PR.",
+  "plugins": [
+    {
+      "name": "oss-issue-scout",
+      "source": "./",
+      "description": "Find fresh, unclaimed, beginner-friendly GitHub issues ranked by impact, complexity, priority and repo health, then get coached from claim to merged PR.",
+      "category": "productivity",
+      "tags": ["open-source", "github", "good-first-issue", "contributing"]
+    }
+  ]
+}

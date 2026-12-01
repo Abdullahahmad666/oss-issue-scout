@@ -1,0 +1,43 @@
+{
+  "name": "oss-issue-scout",
+  "version": "1.1.0",
+  "description": "Find simple, unclaimed, impactful open-source GitHub issues and install the oss-issue-scout Claude skill.",
+  "bin": {
+    "oss-issue-scout": "cli/oss-issue-scout.js"
+  },
+  "files": [
+    "cli/",
+    "skills/**/*.md",
+    "skills/**/*.py",
+    "scout.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "python -m unittest discover tests -v"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "open-source",
+    "good-first-issue",
+    "github",
+    "contributing",
+    "claude",
+    "claude-code",
+    "agent-skills",
+    "skill",
+    "hacktoberfest"
+  ],
+  "author": "Abdullah Ahmad (https://github.com/Abdullahahmad666)",
+  "license": "MIT",
+  "homepage": "https://github.com/Abdullahahmad666/oss-issue-scout#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Abdullahahmad666/oss-issue-scout.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Abdullahahmad666/oss-issue-scout/issues"
+  }
+}
