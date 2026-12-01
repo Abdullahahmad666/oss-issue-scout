@@ -26,8 +26,16 @@ The full question bank, with options and how each answer maps to finder flags, i
 ## Step 0 — Interview the contributor
 
 1. **Saved profile?** If `scout.local.json` or `scout.json` exists, show its `_summary` and ask: *Use it as is · Change a few things · Start over*.
-2. **Round 1 (always, in one call):** languages *(multi)* · experience level · time per issue · kind of work *(multi: docs, tests, bugs, features)*.
-3. **Round 2 (offer it; skip if they want defaults):** where to look *(any / specific repos / orgs / topics)* · project size · what matters in ranking · how many picks.
+2. **Round 1 (always, in one call):**
+   - *Which languages can you work in?* (multi) Python · JavaScript / TypeScript · Go · Rust, or type another
+   - *How much open-source experience?* First PR (Recommended) → `beginner` · A few PRs → `intermediate` · Comfortable → `advanced` · I maintain projects → `high-impact`
+   - *Time for one issue?* Under an hour → `quick-wins` · An evening → `--max-complexity 2.5` · A weekend → `3.5` · A week+ → `5`
+   - *Kind of work?* (multi) Docs & typos → `--require-labels documentation,docs,typo` · Tests → `--keywords test` · Bug fixes → `--require-labels bug,regression,crash` · Features / DX → no filter
+3. **Round 2 (first ask "Fine-tune, or use defaults?"; skip it if they pick defaults):**
+   - *Where should I look?* Any active project (Recommended) · Specific repos → `--repos` · Companies/orgs → `--orgs` · Topics → `--topics` (they type the names)
+   - *Project size?* Any (300★+) · Small–medium → `--max-stars 5000` · Big names → `--min-stars 5000` · Avoid mega-repos → `--max-stars 20000`
+   - *What matters in ranking?* Balanced → `score` · Easiest first → `easiest` · Biggest impact → `impact` · Newest → `newest`
+   - *How many picks?* 3 · 5 (Recommended) · 10 · 15
 4. Briefly confirm in one line what you'll search for, then go straight to Step 1. Don't wait for another "ok".
 
 ## Step 1 — Scout
