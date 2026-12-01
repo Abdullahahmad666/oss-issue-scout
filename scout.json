@@ -1,0 +1,14 @@
+{
+  "languages": ["python", "typescript", "javascript"],
+  "labels": ["good first issue", "help wanted"],
+  "days": 30,
+  "min_stars": 300,
+  "max_comments": 5,
+  "max_repo_idle_days": 60,
+  "top": 10,
+  "topics": [],
+  "exclude_repos": [],
+  "exclude_owners": [],
+  "include_claimed": false,
+  "max_repos": 80
+}
