@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "skill" / "oss-issue-scout" / "scripts" / "find_issues.py"
+SCRIPT = ROOT / "skills" / "oss-issue-scout" / "scripts" / "find_issues.py"
 spec = importlib.util.spec_from_file_location("find_issues", SCRIPT)
 fi = importlib.util.module_from_spec(spec)
 sys.modules["find_issues"] = fi

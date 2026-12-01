@@ -562,7 +562,7 @@ def render_markdown(records: list[dict], cfg: dict, when: datetime) -> str:
         ]
     out += ["---",
             "Next step: pick one, ask Claude _“help me contribute to #N”_ (with the oss-issue-scout skill), "
-            "or follow `skill/oss-issue-scout/references/contribution-playbook.md`."]
+            "or follow `skills/oss-issue-scout/references/contribution-playbook.md`."]
     return "\n".join(out) + "\n"
 
 

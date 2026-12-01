@@ -49,7 +49,7 @@ jobs:
         run: |
           args=(--out-dir reports --seen-file reports/seen.json --top "$TOP")
           if [ -n "$LANGS" ]; then args+=(--languages "$LANGS"); fi
-          python skill/oss-issue-scout/scripts/find_issues.py "${args[@]}" > /dev/null
+          python skills/oss-issue-scout/scripts/find_issues.py "${args[@]}" > /dev/null
 
       - name: Commit report
         run: |

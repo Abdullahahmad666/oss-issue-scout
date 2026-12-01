@@ -46,7 +46,7 @@ overall = (0.35·Impact + 0.25·Ease + 0.15·Priority + 0.25·Health) × 10 × a
 - **Priority:** priority labels, milestones, freshness
 - **Health:** recent pushes, CONTRIBUTING guide, code of conduct, license, GitHub community score
 
-Full details: [`skill/oss-issue-scout/references/scoring.md`](skill/oss-issue-scout/references/scoring.md)
+Full details: [`skills/oss-issue-scout/references/scoring.md`](skills/oss-issue-scout/references/scoring.md)
 
 ---
 
@@ -63,7 +63,7 @@ gh auth login                       # if you use the GitHub CLI
 export GITHUB_TOKEN=ghp_xxx         # or a token with no scopes (public data only)
 # Windows PowerShell:  $env:GITHUB_TOKEN="ghp_xxx"
 
-python skill/oss-issue-scout/scripts/find_issues.py --languages python,typescript --top 10
+python skills/oss-issue-scout/scripts/find_issues.py --languages python,typescript --top 10
 ```
 
 Useful flags:
@@ -87,7 +87,7 @@ Or edit **`scout.json`** once and just run the script with no flags. Copy it to 
 
 ## Use it as a Claude skill
 
-The skill lives in [`skill/oss-issue-scout/`](skill/oss-issue-scout). With it, Claude will:
+The skill lives in [`skills/oss-issue-scout/`](skills/oss-issue-scout). With it, Claude will:
 
 1. Ask about your stack, experience level and available time
 2. Run the finder and show a ranked shortlist with its top 3 recommendations *for your level*
@@ -96,12 +96,12 @@ The skill lives in [`skill/oss-issue-scout/`](skill/oss-issue-scout). With it, C
 5. Coach you through setup, the fix, review replies, and what to take on next
 
 **Install:**
-- **Claude Code:** copy `skill/oss-issue-scout` into `~/.claude/skills/` (personal) or `.claude/skills/` (per project)
+- **Claude Code:** copy `skills/oss-issue-scout` into `~/.claude/skills/` (personal) or `.claude/skills/` (per project)
 - **Claude app:** zip the folder and upload it as a skill in your settings
   ```bash
-  cd skill && zip -r ../oss-issue-scout-skill.zip oss-issue-scout
+  cd skills && zip -r ../oss-issue-scout-skill.zip oss-issue-scout
   # Windows PowerShell:
-  # Compress-Archive -Path skill\oss-issue-scout -DestinationPath oss-issue-scout-skill.zip
+  # Compress-Archive -Path skills\oss-issue-scout -DestinationPath oss-issue-scout-skill.zip
   ```
 
 Then just say: *"Find me 5 good first issues in TypeScript"* or *"Help me contribute to pick #2"*.
@@ -130,7 +130,7 @@ See [`docs/scheduling.md`](docs/scheduling.md).
 
 ```
 oss-issue-scout/
-├── skill/oss-issue-scout/          ← the shareable Claude skill
+├── skills/oss-issue-scout/          ← the shareable Claude skill
 │   ├── SKILL.md                    ← workflow Claude follows
 │   ├── scripts/find_issues.py      ← finder + scoring (stdlib only)
 │   ├── references/

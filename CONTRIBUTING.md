@@ -3,7 +3,7 @@
 Thanks for helping! This project helps people make their first open-source contributions, so we try to be a friendly place to make yours too.
 
 ## Good ways to help
-- **Scoring ideas:** a label or signal that predicts "easy and impactful" better (see `skill/oss-issue-scout/references/scoring.md`)
+- **Scoring ideas:** a label or signal that predicts "easy and impactful" better (see `skills/oss-issue-scout/references/scoring.md`)
 - **Better claim detection:** phrases people use to claim issues, in any language
 - **Skill improvements:** clearer coaching steps, templates, or growth advice
 - **Bug reports:** include the command you ran and the output (remove any tokens first)
@@ -15,7 +15,7 @@ No dependencies, just Python 3.10+.
 git clone https://github.com/<you>/oss-issue-scout.git
 cd oss-issue-scout
 python -m unittest discover tests -v      # offline tests, no network needed
-python skill/oss-issue-scout/scripts/find_issues.py --languages python --top 3   # live run (set GITHUB_TOKEN)
+python skills/oss-issue-scout/scripts/find_issues.py --languages python --top 3   # live run (set GITHUB_TOKEN)
 ```
 
 ## Pull requests

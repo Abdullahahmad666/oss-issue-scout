@@ -41,13 +41,13 @@ Claude runs the finder, ranks the picks for your level and prepares the brief. Y
 
 **macOS / Linux (cron)**: `crontab -e`, then:
 ```cron
-17 9 * * * cd ~/oss-issue-scout && GITHUB_TOKEN=ghp_xxx python3 skill/oss-issue-scout/scripts/find_issues.py --out-dir reports --seen-file reports/seen.json --quiet
+17 9 * * * cd ~/oss-issue-scout && GITHUB_TOKEN=ghp_xxx python3 skills/oss-issue-scout/scripts/find_issues.py --out-dir reports --seen-file reports/seen.json --quiet
 ```
 
 **Windows (Task Scheduler)**, in PowerShell:
 ```powershell
 $action  = New-ScheduledTaskAction -Execute "python" `
-  -Argument "skill\oss-issue-scout\scripts\find_issues.py --out-dir reports --seen-file reports\seen.json --quiet" `
+  -Argument "skills\oss-issue-scout\scripts\find_issues.py --out-dir reports --seen-file reports\seen.json --quiet" `
   -WorkingDirectory "D:\Work\Projects\oss-issue-scout"
 $trigger = New-ScheduledTaskTrigger -Daily -At 9:17am
 Register-ScheduledTask -TaskName "oss-issue-scout" -Action $action -Trigger $trigger
