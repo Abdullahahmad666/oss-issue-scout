@@ -1,0 +1,105 @@
+[
+  {
+    "score": 62,
+    "title": "Ruby Marshal rule: bare gets/readline patterns match local variables and parameters",
+    "url": "https://github.com/Aletheore/Aletheore/issues/1526",
+    "repo": "Aletheore/Aletheore",
+    "repo_url": "https://github.com/Aletheore/Aletheore",
+    "repo_description": "Open source (AGPL-3.0) evidence-grounded repository audit CLI - deterministic scanner, MCP server, live dashboard, and a GitHub Action that posts PR diffs.",
+    "stars": 763,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-07T14:23:29Z",
+    "comments": 0,
+    "impact": 4.3,
+    "complexity": 2.5,
+    "complexity_label": "Easy",
+    "effort_estimate": "half a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/Aletheore/Aletheore/blob/master/CONTRIBUTING.md",
+    "reasons": [
+      "763\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "issue points to concrete files/repro",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 60,
+    "title": "Say when a sign-in has ended, and offer to sign in again without losing the topic",
+    "url": "https://github.com/shuxiachai/academic-commercialization-agent/issues/842",
+    "repo": "shuxiachai/academic-commercialization-agent",
+    "repo_url": "https://github.com/shuxiachai/academic-commercialization-agent",
+    "repo_description": "AI multi-agent tool that turns research papers into cited commercialization and tech-transfer assessments: TRL, patent landscape, market and risks. CrewAI + FastAPI, with a reproducible benchmark.",
+    "stars": 789,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "help wanted"
+    ],
+    "created_at": "2026-12-07T11:15:53Z",
+    "comments": 0,
+    "impact": 4.3,
+    "complexity": 2.5,
+    "complexity_label": "Easy",
+    "effort_estimate": "half a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/shuxiachai/academic-commercialization-agent/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "789\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "issue points to concrete files/repro",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 60,
+    "title": "Tests: add a call-graph signal to `tests-for` and score it against measured per-test coverage",
+    "url": "https://github.com/Aletheore/Aletheore/issues/1535",
+    "repo": "Aletheore/Aletheore",
+    "repo_url": "https://github.com/Aletheore/Aletheore",
+    "repo_description": "Open source (AGPL-3.0) evidence-grounded repository audit CLI - deterministic scanner, MCP server, live dashboard, and a GitHub Action that posts PR diffs.",
+    "stars": 763,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ],
+    "created_at": "2026-12-07T14:56:31Z",
+    "comments": 0,
+    "impact": 3.3,
+    "complexity": 2.0,
+    "complexity_label": "Easy",
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/Aletheore/Aletheore/blob/master/CONTRIBUTING.md",
+    "reasons": [
+      "763\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "small, well-defined change",
+      "issue points to concrete files/repro",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
