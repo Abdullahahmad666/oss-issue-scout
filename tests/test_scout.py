@@ -55,27 +55,110 @@ class FakeGitHub(fi.GitHub):
 
 
 class ComplexityTests(unittest.TestCase):
-    def test_docs_typo_is_trivial(self):
-        c, _ = fi.score_complexity(make_issue(1, labels=["good first issue", "documentation"],
-                                              title="Fix typo in README",
-                                              body="There is a typo in `docs/install.md` line 4, 'teh' → 'the'."))
+    def level(self, **kw):
+        c, why = fi.score_complexity(make_issue(1, **kw))
+        return fi.difficulty_of(c), c, why
+
+    def test_docs_typo_is_easy(self):
+        lvl, c, _ = self.level(labels=["good first issue", "documentation"], title="Fix typo in README",
+                               body="There is a typo in `docs/install.md` line 4, 'teh' should be 'the'. " * 3)
+        self.assertEqual(lvl, "easy")
         self.assertLessEqual(c, 1.5)
 
     def test_refactor_is_hard(self):
-        c, _ = fi.score_complexity(make_issue(1, labels=["help wanted", "refactor", "difficulty: hard"],
-                                              body="We need to refactor the scheduler to fix a race condition. " * 3))
-        self.assertGreaterEqual(c, 4.5)
+        lvl, c, _ = self.level(labels=["help wanted", "refactor"], title="Refactor the scheduler to fix a race condition",
+                               body="The scheduler has a race condition between workers. " * 6)
+        self.assertEqual(lvl, "hard")
 
     def test_vague_issue_penalised(self):
-        vague, _ = fi.score_complexity(make_issue(1, body="pls fix"))
-        clear, _ = fi.score_complexity(make_issue(2, body="Steps to reproduce:\n1. run `cli.py`\n" + "x" * 100))
+        _, vague, why = self.level(body="pls fix")
+        _, clear, _ = self.level(body="Steps to reproduce: run `cli.py` with an empty file. " * 5)
         self.assertGreater(vague, clear)
+        self.assertTrue(any("unclear" in w for w in why))
 
     def test_bounds(self):
-        c, _ = fi.score_complexity(make_issue(1, labels=list(fi.HARD_LABELS), body="refactor " * 2000))
+        _, c, _ = self.level(labels=["help wanted", "performance", "refactor"],
+                             title="Refactor: make the Windows and Linux renderer faster, it hangs",
+                             body="Takes 54 s; get it under 20 s. CUDA benchmark. " * 10)
         self.assertEqual(c, 5)
-        c, _ = fi.score_complexity(make_issue(1, labels=list(fi.EASY_LABELS), body="typo ``` x " * 20))
+        _, c, _ = self.level(labels=["good first issue", "documentation"], title="docs: fix typo in README",
+                             body="A typo. Takes 15–30 minutes. " * 10)
         self.assertEqual(c, 1)
+
+
+class DifficultyTests(unittest.TestCase):
+    """Each case mirrors a kind of real pick that the old scorer got wrong."""
+
+    def level(self, **kw):
+        c, _ = fi.score_complexity(make_issue(1, **kw))
+        return fi.difficulty_of(c)
+
+    LONG = "Some context about the problem and where it shows up in the app. " * 5
+
+    def test_performance_work_is_never_easy(self):
+        self.assertNotEqual(self.level(labels=["good first issue"], body=self.LONG,
+                                       title="Speed challenge: `verify` on 100,000 records takes 54 s; get it under 20 s"),
+                            "easy")
+        self.assertEqual(self.level(labels=["help wanted"], body=self.LONG,
+                                    title="Speed challenge: `verify` on 100,000 records takes 54 s; get it under 20 s"), "hard")
+
+    def test_gpu_work_is_hard(self):
+        self.assertEqual(self.level(labels=["help wanted", "performance"], body=self.LONG,
+                                    title="perf(train): add optional FP8 mixed-precision training"), "hard")
+
+    def test_new_client_or_integration_is_not_easy(self):
+        self.assertNotEqual(self.level(labels=["good first issue", "help wanted"], body=self.LONG,
+                                       title="Add a realtime provider adapter for a new speech API"), "easy")
+        self.assertEqual(self.level(labels=["help wanted"], body=self.LONG,
+                                    title="Chrome extension client: capture tab audio and show captions"), "hard")
+
+    def test_two_platforms_is_hard(self):
+        self.assertEqual(self.level(labels=["help wanted"], body=self.LONG,
+                                    title="Allow clicks over overlays on Windows and Linux"), "hard")
+
+    def test_flaky_concurrency_is_hard(self):
+        self.assertEqual(self.level(labels=["bug", "help wanted"], body=self.LONG,
+                                    title="Flaky on Windows: concurrent cache updates lose entries"), "hard")
+
+    def test_client_server_is_not_an_integration(self):
+        lvl = self.level(labels=["good first issue"], body=self.LONG,
+                         title="Move video attributes into the client-server namespace")
+        self.assertEqual(lvl, "easy")
+
+    def test_try_and_report_is_easy(self):
+        self.assertEqual(self.level(labels=["help wanted"], body=self.LONG,
+                                    title="Verify key storage on Linux and Windows and report back"), "easy")
+
+    def test_small_bug_with_newcomer_label_is_easy(self):
+        self.assertEqual(self.level(labels=["bug", "good first issue"], body=self.LONG,
+                                    title="Wire the missing afterSet hook in the calendar view"), "easy")
+
+    def test_help_wanted_ui_work_touching_many_files_is_medium(self):
+        body = self.LONG + " ".join(f"`src/ui/part{i}.tsx`" for i in range(8))
+        self.assertEqual(self.level(labels=["enhancement", "help wanted"], body=body,
+                                    title="Add a contents list to the report tab"), "medium")
+
+    def test_explicit_difficulty_label_wins(self):
+        for lab, want in [("difficulty: medium", "medium"), ("size/XS", "easy"), ("Difficulty/Hard", "hard"),
+                          ("e-easy", "easy"), ("level: advanced", "hard")]:
+            with self.subTest(lab=lab):
+                self.assertEqual(self.level(labels=[lab, "good first issue"], body=self.LONG,
+                                            title="Refactor everything on Windows and Linux faster"
+                                            if want != "hard" else "Fix typo"), want)
+
+    def test_custom_rules(self):
+        issue = make_issue(1, labels=["good first issue"], title="Port the Godot scene", body=self.LONG)
+        self.assertEqual(fi.difficulty_of(fi.score_complexity(issue)[0]), "easy")
+        c, why = fi.score_complexity(issue, {"hard_words": [r"\bgodot\b"]})
+        self.assertGreater(c, fi.score_complexity(issue)[0])
+        self.assertTrue(any("your hard rule" in w for w in why))
+        c, _ = fi.score_complexity(issue, {"hard_labels": ["good first issue"]})
+        self.assertEqual(fi.difficulty_of(c), "hard")
+
+    def test_bands_are_configurable(self):
+        self.assertEqual(fi.difficulty_of(3.0), "medium")
+        self.assertEqual(fi.difficulty_of(3.0, {"difficulty_bands": {"easy": 3, "medium": 4}}), "easy")
+        self.assertEqual(fi.difficulty_of(4.5, {"difficulty_bands": {"easy": 2, "medium": 4.5}}), "medium")
 
 
 class ImpactPriorityHealthTests(unittest.TestCase):
@@ -183,6 +266,15 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(all(p["complexity"] <= 1.5 for p in picks))
         cfg = dict(self.cfg, min_score=101)
         self.assertEqual(fi.run(cfg, FakeGitHub(self.routes), seen_urls=set()), [])
+
+    def test_difficulty_filter(self):
+        picks = fi.run(dict(self.cfg, difficulty=["easy"]), FakeGitHub(self.routes), seen_urls=set())
+        self.assertTrue(picks)
+        self.assertTrue(all(p["difficulty"] == "easy" for p in picks))
+        self.assertEqual(fi.run(dict(self.cfg, difficulty=["hard"]), FakeGitHub(self.routes), seen_urls=set()), [])
+        rec = fi.to_record(picks[0])
+        self.assertEqual(rec["complexity_label"], "Easy")
+        self.assertIn("difficulty_reasons", rec)
 
     def test_watchlist_skips_star_filter(self):
         cfg = dict(self.cfg, repos=["tiny/spam"], per_repo_limit=10)
@@ -314,7 +406,7 @@ class ConfigTests(unittest.TestCase):
         self.assertNotIn("require_labels_any", saved, "values that come from the preset aren't duplicated")
         self.assertIn("go", saved["_summary"])
         again = fi.resolve_config(fi.build_parser().parse_args(["--config", f"{d}/p.json"]))
-        for k in ("languages", "top", "require_labels_any", "max_complexity", "preset"):
+        for k in ("languages", "top", "require_labels_any", "difficulty", "preset"):
             self.assertEqual(again[k], cfg[k], k)
 
     def test_precedence(self):
@@ -322,13 +414,19 @@ class ConfigTests(unittest.TestCase):
             json.dump({"preset": "beginner", "sort": "impact"}, f)
         a = fi.build_parser().parse_args(["--config", f.name])
         cfg = fi.resolve_config(a)
-        self.assertEqual(cfg["max_complexity"], 2.5, "preset from file applies")
+        self.assertEqual(cfg["difficulty"], ["easy"], "preset from file applies")
         self.assertEqual(cfg["sort"], "impact", "file keys beat the file's preset")
         a = fi.build_parser().parse_args(["--config", f.name, "--preset", "advanced", "--top", "3"])
         cfg = fi.resolve_config(a)
         self.assertEqual(cfg["sort"], "impact")
         self.assertEqual(cfg["min_stars"], 2000, "--preset beats file")
         self.assertEqual(cfg["top"], 3, "flags beat everything")
+
+    def test_difficulty_flag(self):
+        a = fi.build_parser().parse_args(["--difficulty", "Easy,medium"])
+        self.assertEqual(a.difficulty, ["easy", "medium"])
+        with self.assertRaises(SystemExit):
+            fi.build_parser().parse_args(["--difficulty", "simple"])
 
     def test_load_config_overrides(self):
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:

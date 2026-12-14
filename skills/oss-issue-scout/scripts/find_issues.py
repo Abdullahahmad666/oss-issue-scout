@@ -81,7 +81,13 @@ DEFAULTS: dict = {
     # ---- Quality thresholds --------------------------------------------------
     # Skip very large repos (0 = no limit). Huge repos = more competition.
     "max_stars": 0,
-    # 1 (trivial) … 5 (hard). Hide anything harder than this.
+    # Which difficulty levels to show: any of "easy", "medium", "hard". Empty = all.
+    "difficulty": [],
+    # Where the levels split on the 1–5 complexity scale (upper bound of each level).
+    "difficulty_bands": {"easy": 2.5, "medium": 3.5},
+    # Your own signals: regex words in the title/body, or labels, that mean easy/hard.
+    "difficulty_rules": {"easy_words": [], "hard_words": [], "easy_labels": [], "hard_labels": []},
+    # Finer control: 1 (trivial) … 5 (hard). Hide anything harder than this.
     "max_complexity": 5,
     # 0 … 10. Hide anything with lower impact.
     "min_impact": 0,
@@ -108,26 +114,26 @@ DEFAULTS: dict = {
 PRESETS: dict[str, dict] = {
     "beginner": {
         "labels": ["good first issue", "first-timers-only", "documentation"],
-        "max_complexity": 2.5, "require_contributing": True, "sort": "easiest",
+        "difficulty": ["easy"], "require_contributing": True, "sort": "easiest",
     },
     "intermediate": {
         "labels": ["good first issue", "help wanted"],
-        "max_complexity": 3.5, "min_impact": 4, "min_stars": 1000,
+        "difficulty": ["easy", "medium"], "min_impact": 4, "min_stars": 1000,
     },
     "advanced": {
         "labels": ["help wanted", "bug", "enhancement"], "max_comments": 8,
-        "min_stars": 2000, "min_impact": 5, "sort": "impact",
+        "difficulty": ["medium", "hard"], "min_stars": 2000, "min_impact": 5, "sort": "impact",
     },
     "docs": {
         "labels": ["documentation", "docs", "good first issue"],
-        "require_labels_any": ["documentation", "docs", "typo"], "max_complexity": 2.5,
+        "require_labels_any": ["documentation", "docs", "typo"], "difficulty": ["easy"],
     },
     "bugs": {
         "labels": ["good first issue", "help wanted"],
         "require_labels_any": ["bug", "type: bug", "kind/bug", "regression", "crash"],
     },
     "quick-wins": {
-        "days": 14, "max_complexity": 2, "sort": "easiest", "top": 5,
+        "days": 14, "difficulty": ["easy"], "max_complexity": 2, "sort": "easiest", "top": 5,
     },
     "high-impact": {
         "min_stars": 5000, "min_impact": 6, "sort": "impact",
@@ -141,19 +147,26 @@ SORTS = ("score", "impact", "easiest", "newest", "priority")
 # --------------------------------------------------------------------------- #
 # Label / text vocab used by the scoring model (all lowercase).
 # --------------------------------------------------------------------------- #
-EASY_LABELS = {
-    "documentation", "docs", "typo", "easy", "beginner", "beginner-friendly",
-    "first-timers-only", "good-first-pr", "low hanging fruit", "low-hanging-fruit",
-    "small-fix", "size: s", "size: xs", "size/s", "size/xs", "difficulty: easy",
-    "difficulty/easy", "effort: low", "effort/low", "e-easy", "complexity: low",
+# Difficulty vocabulary. Tuned against 65 real "good first issue" picks:
+# see references/scoring.md. Add your own words/labels with "difficulty_rules".
+NEWCOMER_LABELS = {
+    "good first issue", "good-first-issue", "first-timers-only", "beginner", "beginner-friendly",
+    "easy", "good first pr", "good-first-pr", "low hanging fruit", "low-hanging-fruit", "starter",
+    "newcomer", "newcomers", "first-time-contributor",
 }
 HARD_LABELS = {
-    "refactor", "architecture", "breaking change", "breaking-change", "epic",
-    "difficulty: medium", "difficulty: hard", "difficulty/medium", "difficulty/hard",
-    "size: m", "size: l", "size: xl", "size/m", "size/l", "effort: medium",
-    "effort: high", "e-medium", "e-hard", "complexity: medium", "complexity: high",
-    "needs design", "needs-design", "rfc",
+    "refactor", "refactoring", "architecture", "breaking change", "breaking-change", "epic",
+    "performance", "perf", "needs design", "needs-design", "rfc", "research",
 }
+# Labels that state the difficulty outright win over every other signal.
+EXPLICIT_DIFFICULTY = re.compile(
+    r"^(?:difficulty|complexity|level|effort|size|skill|e)\s*[:/-]?\s*"
+    r"(trivial|xs|easy|low|small|s|beginner|medium|moderate|m|intermediate|normal|"
+    r"hard|high|l|large|difficult|xl|expert|advanced)$")
+EXPLICIT_VALUE = {"trivial": 1.5, "xs": 1.5, "easy": 2, "low": 2, "small": 2, "s": 2, "beginner": 2,
+                  "medium": 3, "moderate": 3, "m": 3, "intermediate": 3, "normal": 3,
+                  "hard": 4.5, "high": 4.5, "l": 4.5, "large": 4.5, "difficult": 4.5,
+                  "xl": 5, "expert": 5, "advanced": 5}
 HIGH_IMPACT_LABELS = {
     "bug", "type: bug", "kind/bug", "regression", "security", "performance",
     "perf", "accessibility", "a11y", "crash", "data loss", "silent-failure",
@@ -166,16 +179,47 @@ DOCS_LABELS = {"documentation", "docs", "typo", "markdown"}
 PRIORITY_HIGH = re.compile(r"\b(p0|p1|critical|urgent|high|blocker)\b")
 PRIORITY_MED = re.compile(r"\b(p2|medium|normal)\b")
 
-EASY_TEXT = re.compile(
-    r"\b(typo|rename|spelling|broken link|dead link|add (a |an )?(test|example|docstring)|"
-    r"update (the )?(docs|readme|documentation)|missing (doc|type|translation)|"
-    r"one[- ]line|small fix|simple fix)\b", re.I)
-HARD_TEXT = re.compile(
-    r"\b(refactor|migrate|migration|redesign|rewrite|architecture|concurrency|"
-    r"race condition|thread[- ]safe|deadlock|memory leak|breaking change|rfc)\b", re.I)
-SCOPE_HINT = re.compile(r"(```|`[\w./-]+\.(py|ts|tsx|js|jsx|go|rs|java|kt|rb|md|json|ya?ml)`|"
-                        r"\b[\w/-]+\.(py|ts|tsx|js|jsx|go|rs|java|kt|rb)\b|steps to reproduce|"
-                        r"expected behaviou?r|acceptance criteria)", re.I)
+# (pattern, where, delta, reason). where: "title" or "text" (title + start of body).
+DIFFICULTY_SIGNALS = [
+    # --- makes it easier ---
+    (r"\b(typo|spelling|wording|rename|broken link|dead link|readme|docstring|changelog|"
+     r"add (an? |runnable |more )*examples?|error message|clarify|cache pip|log message|"
+     r"missing (word|string|translation|doc|type)s?|one[- ]line|small fix|simple fix|"
+     r"update (the )?(docs?|readme|documentation|setup))\b|^\W*(docs?|chore)\b|^\W*document\b",
+     "title", -1.0, "small, well-defined change"),
+    (r"^\W*(\[[^\]]*\]\s*)?(verify|try|test-drive|test drive)\b|\breport back\b",
+     "title", -2.0, "a try-it-and-report task, little or no code"),
+    (r"\b(add|write)\b.{0,30}\btests?\b|\bunit tests?\b|\bsnapshot tests?\b",
+     "title", -0.25, "adds tests"),
+    (r"first[- ]time friendly|great first issue|good for newcomers|small \w+( \w+)? task|"
+     r"\b\d+\s*[–-]\s*\d+\s*min(ute)?s?\b|under (an|one) hour|\bin under \d+ minutes\b",
+     "text", -0.75, "issue says it's quick or newcomer-friendly"),
+    # --- makes it harder ---
+    (r"\b(speed|faster|performance|perf\b|perf\(|latency|throughput|takes \d+(\.\d+)?\s*"
+     r"(ms|s|sec|seconds|min|minutes)\b|get it under|memory (leak|grows)|cuda|gpu|fp8|"
+     r"mixed[- ]precision|benchmark)",
+     "text", 1.5, "performance / low-level work"),
+    (r"\b(flaky|race condition|deadlock|hangs?\b|concurren|thread[- ]?safe|intermittent)",
+     "title", 1.5, "concurrency or flaky behaviour"),
+    (r"\b(adapter|provider|integration|extension|plugin|client(?![-\w])|realtime|real-time|"
+     r"multi-(language|display|platform|tenant))|^\W*\[feature\]|^\W*support\b",
+     "title", 1.0, "a new feature or integration"),
+    (r"\b(refactor|migrat|rewrite|redesign)",
+     "title", 1.0, "a refactor"),
+    (r"\b(architecture|owns? its|one owner|context loss|lifecycle|survives)\b",
+     "title", 1.0, "architecture / ownership change"),
+    (r"\b(guide|gallery|showcase|tutorial|walkthrough)\b",
+     "title", 0.5, "a full guide to write"),
+    (r"\b\d{2,}\s+(?:\w+\s+)?(skills|files|rows|components|pages|places|tests|themes|"
+     r"languages|endpoints|modules|packages|screens)\b",
+     "title", 0.5, "many places to change"),
+    (r"multi-day|several days|a few days|large change|significant (refactor|work|changes)",
+     "text", 1.0, "issue says it's a large change"),
+]
+PLATFORM_WORDS = re.compile(r"\b(windows|macos|mac os|linux|android|ios|ipados|webview|x11|wayland)\b", re.I)
+FILE_REF = re.compile(r"[\w./-]+\.(?:py|ts|tsx|js|jsx|mjs|go|rs|swift|kt|java|rb|php|ps1|cs|cpp|c|h|"
+                      r"dart|scss|css|html|vue|svelte)\b")
+_COMPILED_SIGNALS = [(re.compile(p, re.I), w, d, r) for p, w, d, r in DIFFICULTY_SIGNALS]
 
 # Someone saying they're taking the issue.
 CLAIM_TEXT = re.compile(
@@ -305,37 +349,94 @@ def repo_full_name(issue: dict) -> str:
 # --------------------------------------------------------------------------- #
 # Scoring model (pure functions — unit tested in tests/)
 # --------------------------------------------------------------------------- #
-def score_complexity(issue: dict) -> tuple[float, list[str]]:
-    """1 = trivial, 5 = hard. Lower is easier to start."""
+def score_complexity(issue: dict, rules: dict | None = None) -> tuple[float, list[str]]:
+    """1 = trivial … 5 = hard. See references/scoring.md for the full rule list."""
     labels = set(label_names(issue))
-    text = f"{issue.get('title', '')}\n{issue.get('body') or ''}"
+    title = issue.get("title", "") or ""
     body = issue.get("body") or ""
-    score, why = 3.0, []
+    text = f"{title}\n{body[:1500]}"
+    rules = rules or {}
+    why: list[str] = []
 
-    easy = labels & EASY_LABELS
-    if easy:
-        score -= min(2, len(easy))
-        why.append(f"labelled easy ({', '.join(sorted(easy))})")
+    # 1. A label that states the difficulty wins outright.
+    for lab in sorted(labels):
+        m = EXPLICIT_DIFFICULTY.match(lab)
+        if m:
+            return EXPLICIT_VALUE[m.group(1)], [f"labelled “{lab}” by maintainers"]
+    custom_easy_labels = {l.lower() for l in rules.get("easy_labels", [])}
+    custom_hard_labels = {l.lower() for l in rules.get("hard_labels", [])}
+    if labels & custom_easy_labels:
+        return 2.0, [f"labelled {', '.join(sorted(labels & custom_easy_labels))} (your rule)"]
+    if labels & custom_hard_labels:
+        return 4.5, [f"labelled {', '.join(sorted(labels & custom_hard_labels))} (your rule)"]
+
+    score = 2.5
+    # 2. Labels
+    newcomer = bool(labels & NEWCOMER_LABELS)
+    if newcomer:
+        score -= 0.5
+        why.append("labelled for newcomers")
+    elif "help wanted" in labels or "help-wanted" in labels:
+        score += 0.5
+        why.append("help wanted, but not marked as a beginner issue")
+    if labels & {"documentation", "docs", "typo"} and not labels & {"bug", "enhancement", "feature"}:
+        score -= 0.5
+        why.append("docs-only change")
     hard = labels & HARD_LABELS
     if hard:
         score += min(2, len(hard))
-        why.append(f"labelled larger ({', '.join(sorted(hard))})")
-    if EASY_TEXT.search(text):
-        score -= 0.5
-        why.append("small, well-defined change")
-    if HARD_TEXT.search(text):
-        score += 1
-        why.append("touches tricky areas (refactor/concurrency/migration)")
-    if SCOPE_HINT.search(body):
-        score -= 0.5
-        why.append("issue points to concrete files/repro")
-    if len(body.strip()) < 80:
+        why.append(f"labelled {', '.join(sorted(hard))}")
+    platform_labels = [l for l in labels if l.startswith(("platform/", "platform:", "os/", "os:"))]
+    if platform_labels:
+        score += min(1, 0.5 * len(platform_labels))
+
+    # 3. Words in the title / body
+    for rx, where, delta, reason in _COMPILED_SIGNALS:
+        if reason == "a refactor" and hard & {"refactor", "refactoring"}:
+            continue  # already counted from the label
+        if rx.search(title if where == "title" else text):
+            score += delta
+            why.append(reason)
+    for w in rules.get("easy_words", []):
+        if re.search(w, text, re.I):
+            score -= 1
+            why.append(f"matches your easy rule “{w}”")
+    for w in rules.get("hard_words", []):
+        if re.search(w, text, re.I):
+            score += 1
+            why.append(f"matches your hard rule “{w}”")
+
+    # 4. Platform-specific work (native code you may not be able to run)
+    platforms = {p.lower().replace("mac os", "macos") for p in PLATFORM_WORDS.findall(title)}
+    if len(platforms) >= 2:
+        score += 1.25
+        why.append(f"needs {' and '.join(sorted(platforms))} specifics")
+    elif platforms:
+        score += 0.75
+        why.append(f"{next(iter(platforms))}-specific")
+
+    # 5. Size and clarity
+    files = set(FILE_REF.findall(body))
+    if len(files) >= 7 and "many places to change" not in why:
         score += 0.5
-        why.append("short description — ask maintainers for detail")
-    elif len(body) > 4000:
+        why.append(f"touches many files ({len(files)} mentioned)")
+    if len(body.strip()) < 200:
         score += 0.5
-        why.append("long, involved description")
+        why.append("short description, so scope is unclear: ask maintainers first")
     return clamp(round(score * 2) / 2, 1, 5), why
+
+
+DIFFICULTIES = ("easy", "medium", "hard")
+
+
+def difficulty_of(complexity: float, cfg: dict | None = None) -> str:
+    bands = dict(DEFAULTS["difficulty_bands"])
+    bands.update((cfg or {}).get("difficulty_bands") or {})
+    if complexity <= bands["easy"]:
+        return "easy"
+    if complexity <= bands["medium"]:
+        return "medium"
+    return "hard"
 
 
 def score_impact(issue: dict, repo: dict) -> tuple[float, list[str]]:
@@ -449,9 +550,8 @@ def claim_status(comments: list[dict], now: datetime, stale_days: int = 14) -> t
 AVAILABILITY = {"open": 1.0, "stale-claim": 0.75, "claimed": 0.15, "has-pr": 0.0}
 
 
-def complexity_word(c: float) -> str:
-    return {1: "Trivial", 1.5: "Trivial", 2: "Easy", 2.5: "Easy", 3: "Moderate",
-            3.5: "Moderate", 4: "Challenging", 4.5: "Hard", 5: "Hard"}.get(c, "Moderate")
+def complexity_word(c: float, cfg: dict | None = None) -> str:
+    return difficulty_of(c, cfg).capitalize()
 
 
 def priority_word(p: float) -> str:
@@ -459,8 +559,9 @@ def priority_word(p: float) -> str:
 
 
 def estimate_effort(c: float) -> str:
-    return {1: "< 1 hour", 1.5: "~1 hour", 2: "1–3 hours", 2.5: "half a day", 3: "~1 day",
-            3.5: "1–2 days", 4: "2–4 days", 4.5: "~1 week", 5: "1 week+"}.get(c, "~1 day")
+    return {1: "under an hour", 1.5: "about an hour", 2: "1–3 hours", 2.5: "half a day",
+            3: "about a day", 3.5: "1–2 days", 4: "2–4 days", 4.5: "about a week",
+            5: "a week or more"}.get(c, "about a day")
 
 
 # --------------------------------------------------------------------------- #
@@ -585,13 +686,17 @@ def run(cfg: dict, gh: GitHub, seen_urls: set[str]) -> list[dict]:
     scored = []
     for issue in keep:
         repo = repos[repo_full_name(issue)]
-        cx, cx_why = score_complexity(issue)
+        cx, cx_why = score_complexity(issue, cfg.get("difficulty_rules"))
         im, im_why = score_impact(issue, repo)
         pr, pr_why = score_priority(issue, now)
+        level = difficulty_of(cx, cfg)
+        if cfg.get("difficulty") and level not in cfg["difficulty"]:
+            continue
         if cx > cfg["max_complexity"] or im < cfg["min_impact"]:
             continue
-        scored.append({"issue": issue, "repo": repo, "complexity": cx, "impact": im,
-                       "priority": pr, "why": im_why + pr_why + cx_why})
+        scored.append({"issue": issue, "repo": repo, "complexity": cx, "difficulty": level,
+                       "impact": im, "priority": pr, "why": im_why + pr_why + cx_why,
+                       "difficulty_why": cx_why})
 
     # Rank provisionally, then spend API calls only on the most promising.
     scored.sort(key=lambda s: -overall(s["impact"], s["complexity"], s["priority"], 5, 1, weights))
@@ -656,7 +761,9 @@ def to_record(s: dict) -> dict:
         "comments": i.get("comments", 0),
         "impact": s["impact"],
         "complexity": s["complexity"],
-        "complexity_label": complexity_word(s["complexity"]),
+        "difficulty": s.get("difficulty") or difficulty_of(s["complexity"]),
+        "complexity_label": (s.get("difficulty") or difficulty_of(s["complexity"])).capitalize(),
+        "difficulty_reasons": s.get("difficulty_why", []),
         "effort_estimate": estimate_effort(s["complexity"]),
         "priority": s["priority"],
         "priority_label": priority_word(s["priority"]),
@@ -682,6 +789,8 @@ def describe_scope(cfg: dict) -> str:
         bits.insert(0, f"preset: **{cfg['preset']}**")
     if cfg.get("keywords"):
         bits.append(f"keywords: {', '.join(cfg['keywords'])}")
+    if cfg.get("difficulty"):
+        bits.append(f"difficulty: **{', '.join(cfg['difficulty'])}**")
     stars = f"≥ {cfg['min_stars']}★" + (f" and ≤ {cfg['max_stars']}★" if cfg.get("max_stars") else "")
     bits += [f"repos {stars}", f"opened in last {cfg['days']} days", f"sorted by {cfg['sort']}"]
     return " · ".join(bits)
@@ -693,7 +802,7 @@ def render_markdown(records: list[dict], cfg: dict, when: datetime) -> str:
         out.append("_No matching issues today. Try more languages or labels, a lower `min_stars`, "
                    "more `days`, or a looser preset._")
         return "\n".join(out) + "\n"
-    out += ["| # | Score | Issue | Repo | Impact | Complexity | Priority | Health |",
+    out += ["| # | Score | Issue | Repo | Impact | Difficulty | Priority | Health |",
             "|---|---|---|---|---|---|---|---|"]
     for n, r in enumerate(records, 1):
         title = r["title"].replace("|", "\\|")
@@ -710,7 +819,8 @@ def render_markdown(records: list[dict], cfg: dict, when: datetime) -> str:
             f"{r['url']}",
             "",
             f"- **Impact:** {r['impact']}/10",
-            f"- **Complexity:** {r['complexity']}/5 ({r['complexity_label']}, about {r['effort_estimate']})",
+            f"- **Difficulty:** **{r['complexity_label']}** ({r['complexity']}/5, {r['effort_estimate']})"
+            + (f" — {'; '.join(r.get('difficulty_reasons') or [])}" if r.get("difficulty_reasons") else ""),
             f"- **Priority:** {r['priority_label']} ({r['priority']}/10)",
             f"- **Repo health:** {r['repo_health']}/10",
             f"- **Status:** {r['status']} — {r['status_note']}",
@@ -725,7 +835,7 @@ def render_markdown(records: list[dict], cfg: dict, when: datetime) -> str:
     return "\n".join(out) + "\n"
 
 
-CSV_FIELDS = ["score", "title", "url", "repo", "stars", "language", "impact", "complexity",
+CSV_FIELDS = ["score", "title", "url", "repo", "stars", "language", "impact", "difficulty", "complexity",
               "complexity_label", "effort_estimate", "priority_label", "repo_health", "status",
               "labels", "contributing_url", "created_at"]
 
@@ -810,6 +920,14 @@ def _csv_list(s: str) -> list[str]:
     return [x.strip() for x in s.split(",") if x.strip()]
 
 
+def _difficulty_list(s: str) -> list[str]:
+    vals = [v.lower() for v in _csv_list(s)]
+    bad = [v for v in vals if v not in DIFFICULTIES]
+    if bad:
+        raise argparse.ArgumentTypeError(f"unknown difficulty {', '.join(bad)}; use easy, medium, hard")
+    return vals
+
+
 def _weights(s: str) -> dict:
     out = {}
     for part in _csv_list(s):
@@ -832,6 +950,8 @@ def profile_summary(cfg: dict) -> str:
         parts.append(", ".join(cfg["languages"]))
     if cfg.get("topics"):
         parts.append("topics " + ", ".join(cfg["topics"]))
+    if cfg.get("difficulty"):
+        parts.append("/".join(cfg["difficulty"]))
     if cfg.get("max_complexity", 5) < 5:
         parts.append(f"complexity ≤ {cfg['max_complexity']}")
     if cfg.get("require_labels_any"):
@@ -885,7 +1005,9 @@ def build_parser() -> argparse.ArgumentParser:
                    help="keep only issues that also have one of these, e.g. bug")
     g.add_argument("--min-stars", type=int)
     g.add_argument("--max-stars", type=int, help="0 = no limit")
-    g.add_argument("--max-complexity", type=float, help="1 (trivial) … 5 (hard)")
+    g.add_argument("--difficulty", type=_difficulty_list,
+                   help="easy, medium, hard or a mix, e.g. easy,medium")
+    g.add_argument("--max-complexity", type=float, help="finer control: 1 (trivial) … 5 (hard)")
     g.add_argument("--min-impact", type=float, help="0 … 10")
     g.add_argument("--min-score", type=int, help="0 … 100")
     g.add_argument("--require-contributing", action="store_true", default=None)
@@ -906,7 +1028,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 CLI_KEYS = ("languages", "orgs", "repos", "topics", "keywords", "days", "labels", "exclude_labels",
-            "require_labels_any", "min_stars", "max_stars", "max_complexity", "min_impact",
+            "require_labels_any", "min_stars", "max_stars", "difficulty", "max_complexity", "min_impact",
             "min_score", "require_contributing", "include_claimed", "sort", "weights", "top",
             "per_repo_limit")
 
@@ -918,6 +1040,12 @@ def resolve_config(a: argparse.Namespace) -> dict:
         val = getattr(a, key, None)
         if val is not None:
             cfg[key] = val
+    bad = [d for d in cfg.get("difficulty") or [] if d not in DIFFICULTIES]
+    if bad:
+        sys.exit(f"Unknown difficulty {', '.join(bad)}. Choose from: easy, medium, hard")
+    b = cfg.get("difficulty_bands") or {}
+    if not (1 <= b.get("easy", 2.5) < b.get("medium", 3.5) <= 5):
+        sys.exit("difficulty_bands must satisfy 1 ≤ easy < medium ≤ 5, e.g. {\"easy\": 2.5, \"medium\": 3.5}")
     if cfg["sort"] not in SORTS:
         sys.exit(f"Unknown sort '{cfg['sort']}'. Choose from: {', '.join(SORTS)}")
     return cfg
