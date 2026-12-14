@@ -29,7 +29,7 @@ The full question bank, with options and how each answer maps to finder flags, i
 2. **Round 1 (always, in one call):**
    - *Which languages can you work in?* (multi) Python · JavaScript / TypeScript · Go · Rust, or type another
    - *How much open-source experience?* First PR (Recommended) → `beginner` · A few PRs → `intermediate` · Comfortable → `advanced` · I maintain projects → `high-impact`
-   - *Time for one issue?* Under an hour → `quick-wins` · An evening → `--max-complexity 2.5` · A weekend → `3.5` · A week+ → `5`
+   - *What difficulty?* (multi) Easy, a few hours (Recommended for a first PR) → `--difficulty easy` · Medium, a day or two → `medium` · Hard, several days or more → `hard`. "Tiny, under an hour" → `--difficulty easy --max-complexity 2`
    - *Kind of work?* (multi) Docs & typos → `--require-labels documentation,docs,typo` · Tests → `--keywords test` · Bug fixes → `--require-labels bug,regression,crash` · Features / DX → no filter
 3. **Round 2 (first ask "Fine-tune, or use defaults?"; skip it if they pick defaults):**
    - *Where should I look?* Any active project (Recommended) · Specific repos → `--repos` · Companies/orgs → `--orgs` · Topics → `--topics` (they type the names)
@@ -53,6 +53,7 @@ python scripts/find_issues.py --preset beginner --languages python,typescript --
 | User says… | Use |
 |---|---|
 | first PR ever / "something easy" | `--preset beginner` (or `quick-wins` for under an hour) |
+| "only easy" / "medium ones" / "something hard" | `--difficulty easy` / `--difficulty medium` / `--difficulty hard` (mix: `easy,medium`) |
 | has some PRs | `--preset intermediate` |
 | wants portfolio-worthy work | `--preset high-impact` or `--preset advanced` |
 | only docs / only bugs | `--preset docs` / `--preset bugs` |
@@ -63,7 +64,7 @@ python scripts/find_issues.py --preset beginner --languages python,typescript --
 | "what's newest" / "biggest impact" | `--sort newest` / `--sort impact` |
 | cares mostly about ease | `--weights impact=0.2,ease=0.5,priority=0.1,health=0.2` |
 
-Other flags: `--save-profile scout.local.json`, `--labels`, `--exclude-labels`, `--require-labels bug`, `--min-stars`, `--max-complexity 2`, `--min-impact 5`, `--min-score 60`, `--require-contributing`, `--days 14`, `--per-repo 1`, `--seen-file reports/seen.json`, `--out-dir reports`, `--format md|json|csv`, `--notify <webhook>`. Run `--list-presets` or `--help` to see them all; `--print-config` shows the final settings.
+Other flags: `--difficulty easy,medium`, `--save-profile scout.local.json`, `--labels`, `--exclude-labels`, `--require-labels bug`, `--min-stars`, `--max-complexity 2` (finer than `--difficulty`), `--min-impact 5`, `--min-score 60`, `--require-contributing`, `--days 14`, `--per-repo 1`, `--seen-file reports/seen.json`, `--out-dir reports`, `--format md|json|csv`, `--notify <webhook>`. Run `--list-presets` or `--help` to see them all; `--print-config` shows the final settings.
 
 - It needs a GitHub token for good results: `GITHUB_TOKEN`/`GH_TOKEN` env var, or `gh auth login`. Without one GitHub allows only 60 calls/hour and results get thin — tell the user how to fix that.
 - Use `--seen-file` for recurring runs so the user never sees the same issue twice.
@@ -77,11 +78,13 @@ After the **first** shortlist, ask Round 3 once: *save these answers as a profil
 
 Show a compact table, best first:
 
-| # | Issue | Repo (★) | Impact | Complexity | Priority | Health | Effort | Status |
+| # | Issue | Repo (★) | Impact | Difficulty | Priority | Health | Effort | Status |
 
 Then, **tailored to the user's level**, recommend the top 3 with one line each on *why this one for you*. Rules of thumb:
-- First PR ever → prefer Complexity ≤ 2 (docs, tests, small bug with repro) in a repo with a CONTRIBUTING guide.
-- Some experience → Complexity 2–3, labelled `bug` or `enhancement`, with high Impact.
+- First PR ever → only **Easy** (docs, tests, a small bug with a repro) in a repo with a CONTRIBUTING guide.
+- Some experience → **Easy or Medium**, labelled `bug` or `enhancement`, with high Impact.
+- Say *why* each one is Easy/Medium/Hard. The finder returns `difficulty_reasons`. Double-check by reading the issue: if it's clearly bigger or smaller than its label, say so and move it.
+- If the user says picks feel too easy or too hard, change `--difficulty`. For a lasting fix, offer to set `difficulty_bands` or `difficulty_rules` in their profile (see `references/scoring.md`).
 - Flag anything with a `stale-claim` status: the user should politely ask before starting.
 - Be honest: if a pick is low-impact (e.g. a typo), say it's a warm-up, not a portfolio piece.
 
@@ -130,4 +133,4 @@ Users can get fresh picks daily (or on any cadence):
 - **GitHub Actions**: fork the source repo; `.github/workflows/daily-scout.yml` runs on a cron, commits reports to `reports/`, opens a digest issue (GitHub emails you) and can post to Discord/Slack via a `SCOUT_WEBHOOK_URL` secret.
 - **Local**: cron / Windows Task Scheduler running the script with `--out-dir reports --seen-file reports/seen.json`.
 
-See `references/scoring.md` for exactly how Impact, Complexity, Priority and Health are calculated.
+See `references/scoring.md` for exactly how Impact, Difficulty, Priority and Health are calculated, and how to tune difficulty.

@@ -20,6 +20,11 @@ on:
         type: choice
         options: ["", beginner, intermediate, advanced, docs, bugs, quick-wins, high-impact, hacktoberfest]
         default: ""
+      difficulty:
+        description: "Difficulty (blank = scout.json)"
+        type: choice
+        options: ["", easy, "easy,medium", medium, "medium,hard", hard]
+        default: ""
       languages:
         description: "Languages, comma-separated (blank = scout.json)"
         required: false
@@ -65,6 +70,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.SCOUT_TOKEN || secrets.GITHUB_TOKEN }}
           SCOUT_WEBHOOK_URL: ${{ secrets.SCOUT_WEBHOOK_URL }}
           PRESET: ${{ inputs.preset }}
+          DIFFICULTY: ${{ inputs.difficulty }}
           LANGS: ${{ inputs.languages }}
           LABELS: ${{ inputs.labels }}
           REPOS: ${{ inputs.repos }}
@@ -72,6 +78,7 @@ jobs:
         run: |
           args=(--out-dir reports --seen-file reports/seen.json --top "$TOP" --format json)
           if [ -n "$PRESET" ]; then args+=(--preset "$PRESET"); fi
+          if [ -n "$DIFFICULTY" ]; then args+=(--difficulty "$DIFFICULTY"); fi
           if [ -n "$LANGS" ]; then args+=(--languages "$LANGS"); fi
           if [ -n "$LABELS" ]; then args+=(--labels "$LABELS"); fi
           if [ -n "$REPOS" ]; then args+=(--repos "$REPOS"); fi

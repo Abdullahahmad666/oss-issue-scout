@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.2.0 — 2026-12-15
+
+### Changed
+- **Difficulty you can trust.** Easy, Medium and Hard are now worked out from what the issue actually involves. Checked against 65 real picks: exact match went from 46% to **83%**, and hard issues shown as Easy went from 10 to **0**.
+  - Maintainer difficulty labels (`difficulty: hard`, `size/XS`, `effort: low`…) override everything.
+  - New signals: performance targets, GPU/native work, concurrency and flaky tests, new clients and integrations, refactors and ownership changes, OS-specific work, many places to change, try-and-report tasks, effort stated in the issue, vague descriptions.
+  - Every pick lists its difficulty reasons.
+- Presets use levels: `beginner`, `docs` and `quick-wins` → Easy, `intermediate` → Easy + Medium, `advanced` → Medium + Hard.
+- The skill and `init` ask *"What difficulty do you want?"* (Easy / Medium / Hard, multi-select) instead of "how much time".
+
+### Added
+- `--difficulty easy,medium` and `"difficulty": [...]`.
+- `difficulty_bands` to move the Easy/Medium/Hard cut-offs.
+- `difficulty_rules` for your own easy/hard words (regex) and labels.
+- A difficulty input on the daily workflow's manual run.
+- 14 new tests (48 total).
+
 ## 1.1.0 — 2026-12-02
 
 ### Added

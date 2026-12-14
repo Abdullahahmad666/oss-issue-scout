@@ -28,7 +28,7 @@ If `scout.local.json` (or `scout.json`) exists, read its `_summary` line and ask
 |---|---|---|---|
 | 1 | **Which languages can you work in?** *(multi-select)* | Python · JavaScript / TypeScript · Go · Rust · *(Other: Java, C#, Ruby, PHP, Kotlin, C++…)* | `--languages` |
 | 2 | **How much open-source experience do you have?** | ★ This is my first PR · A few PRs merged · Comfortable, many PRs · I maintain projects | preset: `beginner` · `intermediate` · `advanced` · `high-impact` |
-| 3 | **How much time do you have for one issue?** | Under an hour · ★ An evening (2–4 h) · A weekend · A week or more | `--max-complexity` 2 · 2.5 · 3.5 · 5 (and `quick-wins` for under an hour) |
+| 3 | **What difficulty do you want?** *(multi-select)* | Tiny, under an hour · ★ Easy, a few hours · Medium, a day or two · Hard, several days or more | `--difficulty easy --max-complexity 2` · `easy` · `medium` · `hard` (combine picks: `--difficulty easy,medium`) |
 | 4 | **What kind of work do you want?** *(multi-select)* | Docs & typos · Tests · Bug fixes · Features / DX | `--require-labels` / preset `docs` · `bugs`; tests → `--keywords test` |
 
 ## Round 2: where to look and how to rank (one call; offer to skip)
@@ -59,6 +59,7 @@ Ask at each of these moments, using the same style:
 | When | Question | Options |
 |---|---|---|
 | After the shortlist | **Which one do you want to work on?** | Top 3 picks by title · Show me more options *(Other: a number or a URL)* |
+| If they say picks feel off | **Were these too easy or too hard?** | Too easy, show Medium · Too hard, only Easy · Right level · Change my rules *(e.g. "Godot is hard for me")* → `difficulty_rules` |
 | After reading the issue | **The fix looks like: _\<one-line plan\>_. How do you want to go?** | ★ Go with this plan · Explain the code first · Pick a different issue |
 | Before claiming | **I drafted a claim comment. What next?** | ★ I'll post it myself (copy it) · Post it for me · Edit it first · Skip, just open a PR |
 | Before setup | **What's your setup?** | Windows · macOS · Linux · *(Other)*; and "Already forked?" Yes · No |
@@ -74,8 +75,10 @@ Ask at each of these moments, using the same style:
 ## Answer → finder flags (quick reference)
 
 ```text
-first PR + evening + docs/bugs    → --preset beginner --max-complexity 2.5 --require-labels documentation,docs,typo,bug
-few PRs + weekend + bugs/features → --preset intermediate --max-complexity 3.5
+first PR + easy + docs/bugs       → --preset beginner --difficulty easy --require-labels documentation,docs,typo,bug
+few PRs + easy/medium             → --preset intermediate --difficulty easy,medium
+comfortable + hard                → --preset advanced --difficulty hard
+tiny / under an hour              → --preset quick-wins  (easy + complexity ≤ 2)
 comfortable + big names           → --preset advanced --min-stars 5000 --sort impact
 under an hour                     → --preset quick-wins
 specific repos                    → --repos owner/a,owner/b          (watchlist; skips star filters)

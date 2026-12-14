@@ -149,8 +149,8 @@ const QUESTIONS = [
     options: ["Python", "JavaScript", "TypeScript", "Go", "Rust", "Java"], def: [1, 3] },
   { key: "level", q: "How much open-source experience do you have?",
     options: ["This is my first PR", "A few PRs merged", "Comfortable, many PRs", "I maintain projects"], def: [1] },
-  { key: "time", q: "How much time do you have for one issue?",
-    options: ["Under an hour", "An evening (2–4 h)", "A weekend", "A week or more"], def: [2] },
+  { key: "difficulty", q: "What difficulty do you want?", multi: true,
+    options: ["Tiny (under an hour)", "Easy (a few hours)", "Medium (a day or two)", "Hard (several days or more)"], def: [2] },
   { key: "kind", q: "What kind of work do you want?", multi: true,
     options: ["Anything", "Docs & typos", "Tests", "Bug fixes", "Features / DX"], def: [1] },
   { key: "where", q: "Where should I look?",
@@ -229,11 +229,18 @@ function toProfile(ans) {
   const presetFor = ["beginner", "intermediate", "advanced", "high-impact"];
   const li = level.indexOf(ans.level.picked[0]);
   p.preset = li >= 0 ? presetFor[li] : "beginner";
-  // time → complexity
-  if (has("time", "Under an hour")) { p.max_complexity = 2; p.days = 14; }
-  else if (has("time", "An evening")) p.max_complexity = 2.5;
-  else if (has("time", "A weekend")) p.max_complexity = 3.5;
-  else if (has("time", "A week")) p.max_complexity = 5;
+  // difficulty
+  const levels = [];
+  if (has("difficulty", "Tiny") || has("difficulty", "Easy")) levels.push("easy");
+  if (has("difficulty", "Medium")) levels.push("medium");
+  if (has("difficulty", "Hard")) levels.push("hard");
+  if (ans.difficulty.custom) {
+    for (const w of splitList(ans.difficulty.custom.toLowerCase())) {
+      if (["easy", "medium", "hard"].includes(w) && !levels.includes(w)) levels.push(w);
+    }
+  }
+  if (levels.length) p.difficulty = levels;
+  if (has("difficulty", "Tiny") && levels.length === 1) { p.max_complexity = 2; p.days = 14; }
   // kind of work
   if (!has("kind", "Anything") && !has("kind", "Features")) {
     const req = [];
@@ -269,6 +276,7 @@ function summarize(p) {
   if (p.orgs) parts.push("orgs " + p.orgs.join(", "));
   if (p.languages.length) parts.push(p.languages.join(", "));
   if (p.topics) parts.push("topics " + p.topics.join(", "));
+  if (p.difficulty) parts.push(p.difficulty.join("/"));
   if (p.max_complexity) parts.push(`complexity ≤ ${p.max_complexity}`);
   if (p.require_labels_any) parts.push("only " + p.require_labels_any.slice(0, 3).join("/"));
   if (p.sort) parts.push(`sort ${p.sort}`);

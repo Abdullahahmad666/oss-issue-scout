@@ -11,13 +11,13 @@
 ![Claude skill](https://img.shields.io/badge/Claude-skill%20%2B%20plugin-D97757)
 [![GitHub stars](https://img.shields.io/github/stars/Abdullahahmad666/oss-issue-scout?style=social)](https://github.com/Abdullahahmad666/oss-issue-scout/stargazers)
 
-[Install](#-install) · [Use with Claude](#-use-it-with-claude) · [Command line](#-command-line) · [Presets](#-presets) · [Configuration](#%EF%B8%8F-configuration) · [Daily picks](#-get-fresh-picks-every-day) · [Scoring](#-how-scoring-works)
+[Install](#-install) · [Use with Claude](#-use-it-with-claude) · [Command line](#-command-line) · [Presets](#-presets) · [Difficulty](#-difficulty-easy--medium--hard) · [Configuration](#%EF%B8%8F-configuration) · [Daily picks](#-get-fresh-picks-every-day) · [Scoring](#-how-scoring-works)
 
 </div>
 
 ---
 
-Most "good first issue" lists are full of issues that are **already taken**, sit in **abandoned repos**, or **don't matter much**. `oss-issue-scout` filters all of that out. It ranks what's left by **Impact**, **Complexity**, **Priority** and **Repo Health**, and explains in plain English why each issue is a good pick.
+Most "good first issue" lists are full of issues that are **already taken**, sit in **abandoned repos**, or **don't matter much**. `oss-issue-scout` filters all of that out. It ranks what's left by **Impact**, **Difficulty**, **Priority** and **Repo Health**, and explains in plain English why each issue is a good pick. **Easy really means easy**: difficulty is checked against real issues, so a GPU rewrite never shows up as a "good first issue".
 
 ```mermaid
 flowchart LR
@@ -107,14 +107,14 @@ Just ask in plain words:
 ```
 Which languages can you work in?        [Python] [JavaScript/TypeScript] [Go] [Rust]  or type: "Kotlin"
 How much open-source experience?        [First PR (Recommended)] [A few PRs] [Comfortable] [Maintainer]
-How much time for one issue?            [Under an hour] [An evening] [A weekend] [A week+]
+What difficulty?                        [Easy (Recommended)] [Medium] [Hard]   (pick one or more)
 What kind of work?                      [Docs & typos] [Tests] [Bug fixes] [Features / DX]
 ```
 Then, optionally: where to look (any project, your own repo list, orgs, topics), project size, ranking style, how many picks. It also asks whether to save your answers so it doesn't ask next time, and whether you want picks on a schedule. The full question bank is in [`references/intake-questions.md`](skills/oss-issue-scout/references/intake-questions.md).
 
 What Claude does:
 
-1. **Interview**: asks the questions above, or reuses your saved profile if you confirm it.
+1. **Interview**: asks the questions above, including the difficulty you want, or reuses your saved profile if you confirm it.
 2. **Scout**: turns your answers into the right preset and flags and runs the finder.
 3. **Shortlist**: shows a ranked table and recommends its **top 3 for your level**, saying honestly which are warm-ups and which are portfolio pieces.
 4. **Contribution brief**: once you pick one, it reads the whole issue thread, `CONTRIBUTING.md`, the PR template and the CI config. Then it tells you **what to change, where, how to test, and the project's rules**, and asks: *go with this plan · explain the code first · pick another*.
@@ -141,6 +141,8 @@ npx github:Abdullahahmad666/oss-issue-scout find --preset beginner --languages p
 | I want… | Command |
 |---|---|
 | Easy issues for a first PR | `--preset beginner --languages python,typescript` |
+| Only Easy, only Medium, or only Hard | `--difficulty easy` · `--difficulty medium` · `--difficulty hard` |
+| A step up from my first PRs | `--difficulty easy,medium` |
 | Something done in under an hour | `--preset quick-wins` |
 | Issues only in projects I like | `--repos fastapi/fastapi,pydantic/pydantic,encode/httpx` |
 | Issues at a company I admire | `--orgs vercel,microsoft --languages typescript` |
@@ -162,7 +164,8 @@ npx github:Abdullahahmad666/oss-issue-scout find --preset beginner --languages p
 profile:          --config FILE  --preset NAME  --list-presets  --print-config
 where to look:    --languages  --orgs  --repos  --topics  --keywords  --days
 filters:          --labels  --exclude-labels  --require-labels  --min-stars  --max-stars
-                  --max-complexity  --min-impact  --min-score  --require-contributing
+                  --difficulty easy,medium,hard  --max-complexity  --min-impact  --min-score
+                  --require-contributing
                   --include-claimed
 ranking & output: --sort score|impact|easiest|newest|priority  --weights k=v,…  --top N
                   --per-repo N  --format md|json|csv  --out-dir DIR  --seen-file FILE
@@ -174,13 +177,13 @@ Settings are applied in this order, and later ones win: **defaults → `scout.js
 ### Example output
 
 ```
-| # | Score | Issue                             | Repo                  | Impact | Complexity | Priority | Health |
+| # | Score | Issue                             | Repo                  | Impact | Difficulty | Priority | Health |
 |---|-------|-----------------------------------|-----------------------|--------|------------|----------|--------|
 | 1 | 84    | Crash when config file is empty   | acme/widget (12,400★) | 7.5/10 | Easy       | Medium   | 9.6/10 |
 
 ## 1. Crash when config file is empty
 - Impact: 7.5/10       — 12,400★ project; fixes a real problem (bug); 6 users upvoted it
-- Complexity: 2/5      — Easy, about 1–3 hours; issue points to concrete files/repro
+- Difficulty: Easy     — 2/5, 1–3 hours; labelled for newcomers; small, well-defined change
 - Status: open         — nobody has claimed it
 - Contributing guide:  https://github.com/acme/widget/blob/main/CONTRIBUTING.md
 ```
@@ -191,12 +194,12 @@ Settings are applied in this order, and later ones win: **defaults → `scout.js
 
 | Preset | For | What it does |
 |---|---|---|
-| `beginner` | Your first PR | `good first issue` / `first-timers-only` / `documentation`, complexity ≤ 2.5, repo must have a CONTRIBUTING guide, easiest first |
-| `quick-wins` | Under an hour | Last 14 days, complexity ≤ 2, easiest first, top 5 |
-| `intermediate` | A few PRs done | ≥ 1,000★, impact ≥ 4, complexity ≤ 3.5 |
-| `advanced` | Comfortable contributors | `help wanted` / `bug` / `enhancement`, ≥ 2,000★, impact ≥ 5, sorted by impact |
+| `beginner` | Your first PR | **Easy** only. `good first issue` / `first-timers-only` / `documentation`, repo must have a CONTRIBUTING guide, easiest first |
+| `quick-wins` | Under an hour | **Easy** with complexity ≤ 2, last 14 days, easiest first, top 5 |
+| `intermediate` | A few PRs done | **Easy + Medium**, ≥ 1,000★, impact ≥ 4 |
+| `advanced` | Comfortable contributors | **Medium + Hard**. `help wanted` / `bug` / `enhancement`, ≥ 2,000★, impact ≥ 5, sorted by impact |
 | `high-impact` | Portfolio work | ≥ 5,000★, impact ≥ 6, sorted by impact |
-| `docs` | Docs-only warm-ups | Issues labelled documentation / docs / typo |
+| `docs` | Docs-only warm-ups | **Easy** issues labelled documentation / docs / typo |
 | `bugs` | Bug-fixing only | Beginner labels **and** a bug / regression / crash label |
 | `hacktoberfest` | October | `hacktoberfest` + `good first issue`, last 45 days |
 
@@ -243,7 +246,10 @@ Or save the settings of any search with `--save-profile scout.local.json`. Or wr
 | `min_stars` / `max_stars` | `300` / `0` | Repo star range (`0` = no max) |
 | `max_comments` | `5` | Skip busy threads |
 | `max_repo_idle_days` | `60` | Skip repos with no recent push |
-| `max_complexity` | `5` | 1 trivial … 5 hard |
+| `difficulty` | `[]` | Levels to show: `"easy"`, `"medium"`, `"hard"`. Empty = all |
+| `difficulty_bands` | `{"easy": 2.5, "medium": 3.5}` | Where the levels split on the 1–5 complexity scale |
+| `difficulty_rules` | empty lists | Your own `easy_words` / `hard_words` (regex) and `easy_labels` / `hard_labels` |
+| `max_complexity` | `5` | Finer limit: 1 trivial … 5 hard |
 | `min_impact` | `0` | 0 … 10 |
 | `min_score` | `0` | 0 … 100 |
 | `require_contributing` | `false` | Only repos with a CONTRIBUTING guide |
@@ -273,13 +279,31 @@ Every day at **04:17 UTC** (change the `cron:` line in [`daily-scout.yml`](.gith
 - remembers what it showed (`reports/seen.json`), so you **never see the same issue twice**
 - posts to **Discord/Slack** if you add a `SCOUT_WEBHOOK_URL` repository secret
 
-A manual run lets you pick a preset, languages, labels, a repo watchlist and the number of picks.
+A manual run lets you pick a preset, difficulty, languages, labels, a repo watchlist and the number of picks.
 
 ### Claude scheduled task
 > *"Every weekday at 9am, run oss-issue-scout with the beginner preset for Python and TypeScript, show me the top 5, and write a contribution brief for the best one."*
 
 ### Your own machine
 cron (macOS/Linux) or Task Scheduler (Windows). See [`docs/scheduling.md`](docs/scheduling.md).
+
+---
+
+## 🎯 Difficulty: Easy · Medium · Hard
+
+| Level | Typical effort | Typical work |
+|---|---|---|
+| **Easy** | under an hour to half a day | docs, typos, a small bug with a repro, a missing test, an error message |
+| **Medium** | 1–2 days | a UI feature across several files, a guide, a refactor in one area |
+| **Hard** | several days or more | performance targets, GPU or native code, new clients and integrations, concurrency, OS-specific work |
+
+Maintainer labels such as `difficulty: hard` or `size/XS` always win. Otherwise the level comes from the signals in the issue, and every pick shows its reasons. Checked against 65 real picks: **83% exact, and no hard issue ever shown as Easy** (the old scoring showed 10).
+
+Choose levels with `--difficulty easy,medium` or `"difficulty": ["easy"]`. To tune it, move the cut-offs with `difficulty_bands`, or add your own words and labels:
+```json
+{ "difficulty_rules": { "hard_words": ["\\bgodot\\b", "kubernetes"], "easy_labels": ["quick win"] } }
+```
+Details: [`references/scoring.md`](skills/oss-issue-scout/references/scoring.md#difficulty-easy--medium--hard)
 
 ---
 
@@ -294,7 +318,7 @@ overall = (w₁·Impact + w₂·Ease + w₃·Priority + w₄·Health) × 10 × a
 | Factor | Based on |
 |---|---|
 | **Impact** (0–10) | Repo reach (log of stars), kind of fix (bug/security/a11y > feature > docs), 👍 reactions |
-| **Ease** (from Complexity 1–5) | Labels, clear scope (files, repro steps), risky keywords (refactor, concurrency), description length |
+| **Ease** (from Difficulty, 1–5) | Maintainer difficulty labels first; then newcomer labels, performance or GPU work, concurrency, new integrations, refactors, platform-specific work, files touched, effort stated in the issue, vagueness |
 | **Priority** (0–10) | Priority labels, milestones, how new the issue is |
 | **Health** (0–10) | Recent pushes, CONTRIBUTING guide, code of conduct, license, GitHub community score |
 | **Availability** | Open 1.0 · stale claim 0.75 · claimed 0.15 · has PR 0 |
@@ -339,7 +363,7 @@ oss-issue-scout/
 ├── .claude-plugin/                  ← Claude Code plugin + marketplace manifests
 ├── cli/oss-issue-scout.js           ← npx installer / runner (no dependencies)
 ├── .github/workflows/               ← daily scout · tests · release
-├── tests/test_scout.py              ← 34 offline tests (fake GitHub client)
+├── tests/test_scout.py              ← 48 offline tests (fake GitHub client)
 ├── docs/scheduling.md
 ├── scout.json                       ← your profile
 └── scout.example.json               ← every option
