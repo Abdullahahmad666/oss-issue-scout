@@ -1,0 +1,2 @@
+score,title,url,repo,stars,language,impact,difficulty,complexity,complexity_label,effort_estimate,priority_label,repo_health,status,labels,contributing_url,created_at
+68,Document draft-only pointer moves in the Scheduler guide,https://github.com/neomjs/neo/issues/24308,neomjs/neo,3352,JavaScript,4.6,easy,1.5,Easy,about an hour,Low,10,open,documentation; enhancement; help wanted; good first issue; ai,https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md,2026-12-14T20:47:27Z
