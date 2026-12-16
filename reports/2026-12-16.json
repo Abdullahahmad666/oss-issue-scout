@@ -1,0 +1,223 @@
+[
+  {
+    "score": 59,
+    "title": "fix: resolve duplicate Ctrl+Shift+H keyboard shortcut between About and Headers & SQL Compliance",
+    "url": "https://github.com/CedricBonjour/nanocell-csv/issues/81",
+    "repo": "CedricBonjour/nanocell-csv",
+    "repo_url": "https://github.com/CedricBonjour/nanocell-csv",
+    "repo_description": "A free csv file viewer & editor",
+    "stars": 315,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-15T19:19:43Z",
+    "comments": 1,
+    "impact": 3.5,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/CedricBonjour/nanocell-csv/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "315\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 59,
+    "title": "ix: Export as JSON silently overwrites columns on duplicate header collisions",
+    "url": "https://github.com/CedricBonjour/nanocell-csv/issues/80",
+    "repo": "CedricBonjour/nanocell-csv",
+    "repo_url": "https://github.com/CedricBonjour/nanocell-csv",
+    "repo_description": "A free csv file viewer & editor",
+    "stars": 315,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-15T19:18:32Z",
+    "comments": 1,
+    "impact": 3.5,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/CedricBonjour/nanocell-csv/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "315\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 52,
+    "title": "driver-mdns: unfinished AirPlay and softap transports, and why they exist",
+    "url": "https://github.com/IlyaP358/fluxcast/issues/224",
+    "repo": "IlyaP358/fluxcast",
+    "repo_url": "https://github.com/IlyaP358/fluxcast",
+    "repo_description": "Stream your Linux desktop to a Smart TV via Miracast/WFD, DLNA, or Chromecast.",
+    "stars": 550,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "wfd"
+    ],
+    "created_at": "2026-12-15T22:41:32Z",
+    "comments": 0,
+    "impact": 3.0,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/IlyaP358/fluxcast/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "550\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 49,
+    "title": "Solidity can be greater than 1 for small objects",
+    "url": "https://github.com/danforthcenter/plantcv/issues/2171",
+    "repo": "danforthcenter/plantcv",
+    "repo_url": "https://github.com/danforthcenter/plantcv",
+    "repo_description": "Plant phenotyping with image analysis",
+    "stars": 849,
+    "language": "Python",
+    "labels": [
+      "help wanted"
+    ],
+    "created_at": "2026-12-16T00:14:13Z",
+    "comments": 0,
+    "impact": 1.9,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/danforthcenter/plantcv/blob/main/docs/CONTRIBUTING.md",
+    "reasons": [
+      "849\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 38,
+    "title": "`q_switch` cutoff tests should assert the expected qubit-overhead warning",
+    "url": "https://github.com/eclipse-qrisp/Qrisp/issues/1108",
+    "repo": "eclipse-qrisp/Qrisp",
+    "repo_url": "https://github.com/eclipse-qrisp/Qrisp",
+    "repo_description": "Qrisp - The next generation of quantum algorithm development",
+    "stars": 327,
+    "language": "Python",
+    "labels": [
+      "help wanted"
+    ],
+    "created_at": "2026-12-15T21:42:49Z",
+    "comments": 0,
+    "impact": 1.0,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 6.5,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": null,
+    "reasons": [
+      "327\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week"
+    ]
+  },
+  {
+    "score": 38,
+    "title": "VQE tests pass COBYLA too few iterations, which triggers a SciPy warning",
+    "url": "https://github.com/eclipse-qrisp/Qrisp/issues/1107",
+    "repo": "eclipse-qrisp/Qrisp",
+    "repo_url": "https://github.com/eclipse-qrisp/Qrisp",
+    "repo_description": "Qrisp - The next generation of quantum algorithm development",
+    "stars": 327,
+    "language": "Python",
+    "labels": [
+      "help wanted"
+    ],
+    "created_at": "2026-12-15T21:36:31Z",
+    "comments": 0,
+    "impact": 1.0,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 6.5,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": null,
+    "reasons": [
+      "327\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week"
+    ]
+  }
+]
