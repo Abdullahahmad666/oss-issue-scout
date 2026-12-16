@@ -1,223 +1,307 @@
 [
   {
-    "score": 59,
-    "title": "fix: resolve duplicate Ctrl+Shift+H keyboard shortcut between About and Headers & SQL Compliance",
-    "url": "https://github.com/CedricBonjour/nanocell-csv/issues/81",
-    "repo": "CedricBonjour/nanocell-csv",
-    "repo_url": "https://github.com/CedricBonjour/nanocell-csv",
-    "repo_description": "A free csv file viewer & editor",
-    "stars": 315,
-    "language": "JavaScript",
+    "score": 63,
+    "title": "Update `Overview` docs section",
+    "url": "https://github.com/wxt-dev/wxt/issues/2847",
+    "repo": "wxt-dev/wxt",
+    "repo_url": "https://github.com/wxt-dev/wxt",
+    "repo_description": "\u26a1 Next-gen Web Extension Framework",
+    "stars": 10860,
+    "language": "TypeScript",
     "labels": [
-      "bug",
+      "contribution welcome",
       "good first issue"
     ],
-    "created_at": "2026-12-15T19:19:43Z",
-    "comments": 1,
-    "impact": 3.5,
-    "complexity": 2.0,
-    "difficulty": "easy",
-    "complexity_label": "Easy",
-    "difficulty_reasons": [
-      "labelled for newcomers"
-    ],
-    "effort_estimate": "1\u20133 hours",
-    "priority": 5.0,
-    "priority_label": "Medium",
-    "repo_health": 8.4,
-    "status": "open",
-    "status_note": "nobody has claimed it",
-    "contributing_url": "https://github.com/CedricBonjour/nanocell-csv/blob/main/CONTRIBUTING.md",
-    "reasons": [
-      "315\u2605 project",
-      "fixes a real problem (bug)",
-      "opened this week",
-      "labelled for newcomers",
-      "pushed to this week",
-      "has CONTRIBUTING guide"
-    ]
-  },
-  {
-    "score": 59,
-    "title": "ix: Export as JSON silently overwrites columns on duplicate header collisions",
-    "url": "https://github.com/CedricBonjour/nanocell-csv/issues/80",
-    "repo": "CedricBonjour/nanocell-csv",
-    "repo_url": "https://github.com/CedricBonjour/nanocell-csv",
-    "repo_description": "A free csv file viewer & editor",
-    "stars": 315,
-    "language": "JavaScript",
-    "labels": [
-      "bug",
-      "good first issue"
-    ],
-    "created_at": "2026-12-15T19:18:32Z",
-    "comments": 1,
-    "impact": 3.5,
-    "complexity": 2.0,
-    "difficulty": "easy",
-    "complexity_label": "Easy",
-    "difficulty_reasons": [
-      "labelled for newcomers"
-    ],
-    "effort_estimate": "1\u20133 hours",
-    "priority": 5.0,
-    "priority_label": "Medium",
-    "repo_health": 8.4,
-    "status": "open",
-    "status_note": "nobody has claimed it",
-    "contributing_url": "https://github.com/CedricBonjour/nanocell-csv/blob/main/CONTRIBUTING.md",
-    "reasons": [
-      "315\u2605 project",
-      "fixes a real problem (bug)",
-      "opened this week",
-      "labelled for newcomers",
-      "pushed to this week",
-      "has CONTRIBUTING guide"
-    ]
-  },
-  {
-    "score": 52,
-    "title": "driver-mdns: unfinished AirPlay and softap transports, and why they exist",
-    "url": "https://github.com/IlyaP358/fluxcast/issues/224",
-    "repo": "IlyaP358/fluxcast",
-    "repo_url": "https://github.com/IlyaP358/fluxcast",
-    "repo_description": "Stream your Linux desktop to a Smart TV via Miracast/WFD, DLNA, or Chromecast.",
-    "stars": 550,
-    "language": "Python",
-    "labels": [
-      "enhancement",
-      "help wanted",
-      "wfd"
-    ],
-    "created_at": "2026-12-15T22:41:32Z",
+    "created_at": "2026-12-16T15:13:16Z",
     "comments": 0,
-    "impact": 3.0,
-    "complexity": 3.0,
-    "difficulty": "medium",
-    "complexity_label": "Medium",
+    "impact": 4.1,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
     "difficulty_reasons": [
-      "help wanted, but not marked as a beginner issue"
+      "labelled for newcomers"
     ],
-    "effort_estimate": "about a day",
+    "effort_estimate": "1\u20133 hours",
     "priority": 3.5,
     "priority_label": "Low",
     "repo_health": 9.7,
     "status": "open",
     "status_note": "nobody has claimed it",
-    "contributing_url": "https://github.com/IlyaP358/fluxcast/blob/main/CONTRIBUTING.md",
+    "contributing_url": "https://github.com/wxt-dev/wxt/blob/main/CONTRIBUTING.md",
     "reasons": [
-      "550\u2605 project",
+      "10,860\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 58,
+    "title": "When the next record cannot undo a stage a killed run left, the error is a bare rename error with no stage path",
+    "url": "https://github.com/erkamyaman/rea-games/issues/476",
+    "repo": "erkamyaman/rea-games",
+    "repo_url": "https://github.com/erkamyaman/rea-games",
+    "repo_description": "Reverse-engineer any game, rebuild it in any engine (web, Rust, Godot) and prove the rebuild plays the same, frame by frame. Behavior specs in the open GAME.md format.",
+    "stars": 859,
+    "language": "JavaScript",
+    "labels": [
+      "help wanted",
+      "good first issue"
+    ],
+    "created_at": "2026-12-16T15:15:36Z",
+    "comments": 0,
+    "impact": 1.9,
+    "complexity": 1,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "under an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/erkamyaman/rea-games/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "859\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "small, well-defined change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 55,
+    "title": "`record` misses the `useField(\"email\")` hook of VeeValidate and Formik",
+    "url": "https://github.com/erkamyaman/unslop-anything/issues/1803",
+    "repo": "erkamyaman/unslop-anything",
+    "repo_url": "https://github.com/erkamyaman/unslop-anything",
+    "repo_description": "Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.",
+    "stars": 3979,
+    "language": "JavaScript",
+    "labels": [
+      "help wanted",
+      "good first issue"
+    ],
+    "created_at": "2026-12-16T15:13:54Z",
+    "comments": 0,
+    "impact": 3.2,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.1,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/erkamyaman/unslop-anything/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "3,979\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 55,
+    "title": "`record` misses SwiftUI's bound fields, like `TextField(\"Email\", text: $email)` and `SecureField(..., text: $password)`",
+    "url": "https://github.com/erkamyaman/unslop-anything/issues/1802",
+    "repo": "erkamyaman/unslop-anything",
+    "repo_url": "https://github.com/erkamyaman/unslop-anything",
+    "repo_description": "Your app looks AI-generated. Vincent Van Gogh noticed. An agent skill that finds and fixes AI-looking UI and UX in mobile apps, web apps, and websites.",
+    "stars": 3979,
+    "language": "JavaScript",
+    "labels": [
+      "help wanted",
+      "good first issue"
+    ],
+    "created_at": "2026-12-16T15:13:51Z",
+    "comments": 0,
+    "impact": 3.2,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.1,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/erkamyaman/unslop-anything/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "3,979\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 54,
+    "title": "Design a safe way to move or rename a project folder",
+    "url": "https://github.com/h0x91b/dev-3.0/issues/2634",
+    "repo": "h0x91b/dev-3.0",
+    "repo_url": "https://github.com/h0x91b/dev-3.0",
+    "repo_description": "Mission control for the One Person Studio \u2014 run a fleet of AI coding agents in parallel without losing your mind. Kanban + git worktrees + tmux for Claude Code, Codex, Gemini CLI, OpenCode and any shell agent. Not an IDE.",
+    "stars": 338,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ],
+    "created_at": "2026-12-16T12:21:08Z",
+    "comments": 0,
+    "impact": 2.6,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/h0x91b/dev-3.0/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "338\u2605 project",
       "improves features/tests/DX",
       "opened this week",
       "help wanted, but not marked as a beginner issue",
+      "small, well-defined change",
       "pushed to this week",
       "has CONTRIBUTING guide"
     ]
   },
   {
-    "score": 49,
-    "title": "Solidity can be greater than 1 for small objects",
-    "url": "https://github.com/danforthcenter/plantcv/issues/2171",
-    "repo": "danforthcenter/plantcv",
-    "repo_url": "https://github.com/danforthcenter/plantcv",
-    "repo_description": "Plant phenotyping with image analysis",
-    "stars": 849,
-    "language": "Python",
+    "score": 54,
+    "title": "Show a tap-to-copy sheet when terminal copy fails on mobile",
+    "url": "https://github.com/h0x91b/dev-3.0/issues/2633",
+    "repo": "h0x91b/dev-3.0",
+    "repo_url": "https://github.com/h0x91b/dev-3.0",
+    "repo_description": "Mission control for the One Person Studio \u2014 run a fleet of AI coding agents in parallel without losing your mind. Kanban + git worktrees + tmux for Claude Code, Codex, Gemini CLI, OpenCode and any shell agent. Not an IDE.",
+    "stars": 338,
+    "language": "TypeScript",
     "labels": [
-      "help wanted"
+      "enhancement",
+      "help wanted",
+      "good first issue"
     ],
-    "created_at": "2026-12-16T00:14:13Z",
+    "created_at": "2026-12-16T12:21:07Z",
     "comments": 0,
-    "impact": 1.9,
-    "complexity": 3.0,
-    "difficulty": "medium",
-    "complexity_label": "Medium",
+    "impact": 2.6,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
     "difficulty_reasons": [
-      "help wanted, but not marked as a beginner issue"
+      "labelled for newcomers"
     ],
-    "effort_estimate": "about a day",
+    "effort_estimate": "1\u20133 hours",
     "priority": 3.5,
     "priority_label": "Low",
-    "repo_health": 9.7,
+    "repo_health": 8.4,
     "status": "open",
     "status_note": "nobody has claimed it",
-    "contributing_url": "https://github.com/danforthcenter/plantcv/blob/main/docs/CONTRIBUTING.md",
+    "contributing_url": "https://github.com/h0x91b/dev-3.0/blob/main/CONTRIBUTING.md",
     "reasons": [
-      "849\u2605 project",
+      "338\u2605 project",
+      "improves features/tests/DX",
       "opened this week",
-      "help wanted, but not marked as a beginner issue",
+      "labelled for newcomers",
       "pushed to this week",
       "has CONTRIBUTING guide"
     ]
   },
   {
-    "score": 38,
-    "title": "`q_switch` cutoff tests should assert the expected qubit-overhead warning",
-    "url": "https://github.com/eclipse-qrisp/Qrisp/issues/1108",
-    "repo": "eclipse-qrisp/Qrisp",
-    "repo_url": "https://github.com/eclipse-qrisp/Qrisp",
-    "repo_description": "Qrisp - The next generation of quantum algorithm development",
-    "stars": 327,
+    "score": 53,
+    "title": "Finish validating `core_rus12__yearly_statement_of_operations` and corresponding out table",
+    "url": "https://github.com/catalyst-cooperative/pudl/issues/5865",
+    "repo": "catalyst-cooperative/pudl",
+    "repo_url": "https://github.com/catalyst-cooperative/pudl",
+    "repo_description": "The Public Utility Data Liberation Project provides analysis-ready energy system data to climate advocates, researchers, policymakers, and journalists.",
+    "stars": 629,
     "language": "Python",
     "labels": [
-      "help wanted"
+      "dbt",
+      "good first issue",
+      "rus12"
     ],
-    "created_at": "2026-12-15T21:42:49Z",
+    "created_at": "2026-12-16T14:27:15Z",
     "comments": 0,
-    "impact": 1.0,
-    "complexity": 3.0,
-    "difficulty": "medium",
-    "complexity_label": "Medium",
+    "impact": 1.6,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
     "difficulty_reasons": [
-      "help wanted, but not marked as a beginner issue"
+      "labelled for newcomers"
     ],
-    "effort_estimate": "about a day",
+    "effort_estimate": "1\u20133 hours",
     "priority": 3.5,
     "priority_label": "Low",
-    "repo_health": 6.5,
+    "repo_health": 9.5,
     "status": "open",
     "status_note": "nobody has claimed it",
-    "contributing_url": null,
+    "contributing_url": "https://github.com/catalyst-cooperative/pudl/blob/main/CONTRIBUTING.rst",
     "reasons": [
-      "327\u2605 project",
+      "629\u2605 project",
       "opened this week",
-      "help wanted, but not marked as a beginner issue",
-      "pushed to this week"
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
     ]
   },
   {
-    "score": 38,
-    "title": "VQE tests pass COBYLA too few iterations, which triggers a SciPy warning",
-    "url": "https://github.com/eclipse-qrisp/Qrisp/issues/1107",
-    "repo": "eclipse-qrisp/Qrisp",
-    "repo_url": "https://github.com/eclipse-qrisp/Qrisp",
-    "repo_description": "Qrisp - The next generation of quantum algorithm development",
-    "stars": 327,
+    "score": 53,
+    "title": "Finish validating `core_rus7__yearly_statement_of_operations` and corresponding out table",
+    "url": "https://github.com/catalyst-cooperative/pudl/issues/5864",
+    "repo": "catalyst-cooperative/pudl",
+    "repo_url": "https://github.com/catalyst-cooperative/pudl",
+    "repo_description": "The Public Utility Data Liberation Project provides analysis-ready energy system data to climate advocates, researchers, policymakers, and journalists.",
+    "stars": 629,
     "language": "Python",
     "labels": [
-      "help wanted"
+      "dbt",
+      "good first issue",
+      "rus7"
     ],
-    "created_at": "2026-12-15T21:36:31Z",
+    "created_at": "2026-12-16T14:27:11Z",
     "comments": 0,
-    "impact": 1.0,
-    "complexity": 3.0,
-    "difficulty": "medium",
-    "complexity_label": "Medium",
+    "impact": 1.6,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
     "difficulty_reasons": [
-      "help wanted, but not marked as a beginner issue"
+      "labelled for newcomers"
     ],
-    "effort_estimate": "about a day",
+    "effort_estimate": "1\u20133 hours",
     "priority": 3.5,
     "priority_label": "Low",
-    "repo_health": 6.5,
+    "repo_health": 9.5,
     "status": "open",
     "status_note": "nobody has claimed it",
-    "contributing_url": null,
+    "contributing_url": "https://github.com/catalyst-cooperative/pudl/blob/main/CONTRIBUTING.rst",
     "reasons": [
-      "327\u2605 project",
+      "629\u2605 project",
       "opened this week",
-      "help wanted, but not marked as a beginner issue",
-      "pushed to this week"
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
     ]
   }
 ]
