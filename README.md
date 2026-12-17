@@ -297,7 +297,7 @@ cron (macOS/Linux) or Task Scheduler (Windows). See [`docs/scheduling.md`](docs/
 | **Medium** | 1–2 days | a UI feature across several files, a guide, a refactor in one area |
 | **Hard** | several days or more | performance targets, GPU or native code, new clients and integrations, concurrency, OS-specific work |
 
-Maintainer labels such as `difficulty: hard` or `size/XS` always win. Otherwise the level comes from the signals in the issue, and every pick shows its reasons. Checked against 65 real picks: **83% exact, and no hard issue ever shown as Easy** (the old scoring showed 10).
+Maintainer labels such as `difficulty: hard` or `size/XS` always win. Otherwise the level comes from the signals in the issue, and every pick shows its reasons. Checked against 65 real picks: **82% exact, and no hard issue ever shown as Easy** (the old scoring showed 10).
 
 Choose levels with `--difficulty easy,medium` or `"difficulty": ["easy"]`. To tune it, move the cut-offs with `difficulty_bands`, or add your own words and labels:
 ```json

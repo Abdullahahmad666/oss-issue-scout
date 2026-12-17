@@ -102,6 +102,12 @@ class DifficultyTests(unittest.TestCase):
         self.assertEqual(self.level(labels=["help wanted"], body=self.LONG,
                                     title="Speed challenge: `verify` on 100,000 records takes 54 s; get it under 20 s"), "hard")
 
+    def test_word_benchmark_alone_is_not_performance_work(self):
+        self.assertEqual(self.level(labels=["good first issue"], body="Update the benchmark records with new scores. " * 4,
+                                    title="Update existing records for 5 partner benchmarks"), "easy")
+        self.assertEqual(self.level(labels=["help wanted"], body="Benchmark it against the old parser. " * 6,
+                                    title="Make the parser faster"), "hard")
+
     def test_gpu_work_is_hard(self):
         self.assertEqual(self.level(labels=["help wanted", "performance"], body=self.LONG,
                                     title="perf(train): add optional FP8 mixed-precision training"), "hard")

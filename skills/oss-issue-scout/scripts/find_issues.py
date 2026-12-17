@@ -197,7 +197,7 @@ DIFFICULTY_SIGNALS = [
     # --- makes it harder ---
     (r"\b(speed|faster|performance|perf\b|perf\(|latency|throughput|takes \d+(\.\d+)?\s*"
      r"(ms|s|sec|seconds|min|minutes)\b|get it under|memory (leak|grows)|cuda|gpu|fp8|"
-     r"mixed[- ]precision|benchmark)",
+     r"mixed[- ]precision|benchmark (it|the|against|suite|runs?)\\b|profil(e|ing) (the|it))",
      "text", 1.5, "performance / low-level work"),
     (r"\b(flaky|race condition|deadlock|hangs?\b|concurren|thread[- ]?safe|intermittent)",
      "title", 1.5, "concurrency or flaky behaviour"),

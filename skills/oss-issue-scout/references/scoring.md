@@ -52,7 +52,7 @@ Each issue gets a **complexity score from 1 to 5**, which maps to a difficulty l
 | Title: "Verify / Try … and report back" (a test-and-report task) | −2 |
 | Title: add tests | −0.25 |
 | Issue says it's quick: "first-time friendly", "15–30 minutes", "small … task" | −0.75 |
-| Performance or low-level work: speed targets ("takes 54 s; get it under 20"), memory leaks, GPU/CUDA/FP8, benchmarks | +1.5 |
+| Performance or low-level work: speed targets ("takes 54 s; get it under 20"), memory leaks, GPU/CUDA/FP8, "benchmark it against…" | +1.5 |
 | Concurrency, race conditions, hangs or flaky tests | +1.5 |
 | A new feature or integration: adapter, provider, extension, client, realtime, `[Feature]`, "Support …" | +1 |
 | A refactor or rewrite | +1 |
@@ -71,7 +71,7 @@ The rules were checked against **65 real issues** the daily scout picked, each l
 
 | | Old scoring | New scoring |
 |---|---|---|
-| Exact level match | 46% | **83%** |
+| Exact level match | 46% | **82%** |
 | Hard issues shown as Easy | 10 | **0** |
 | Easy issues shown as Hard | 0 | **0** |
 
