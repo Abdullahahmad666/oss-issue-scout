@@ -1,77 +1,26 @@
 [
   {
-    "score": 68,
-    "title": "Normalize fractional wheel-zoom values in OpenStreetMaps zoom field",
-    "url": "https://github.com/neomjs/neo/issues/24355",
-    "repo": "neomjs/neo",
-    "repo_url": "https://github.com/neomjs/neo",
-    "repo_description": "Neo.mjs is a self-evolving software organism: a professional end-to-end AI engineering team whose cross-model swarm inhabits live apps via Neural Link, Active Hybrid GraphRAG, DreamService, and self-healing loops.",
-    "stars": 3353,
-    "language": "JavaScript",
-    "labels": [
-      "bug",
-      "help wanted",
-      "good first issue",
-      "ai",
-      "testing",
-      "examples"
-    ],
-    "created_at": "2026-12-17T09:30:23Z",
-    "comments": 0,
-    "impact": 5.6,
-    "complexity": 2.5,
-    "difficulty": "easy",
-    "complexity_label": "Easy",
-    "difficulty_reasons": [
-      "labelled for newcomers",
-      "touches many files (8 mentioned)"
-    ],
-    "effort_estimate": "half a day",
-    "priority": 5.0,
-    "priority_label": "Medium",
-    "repo_health": 10,
-    "status": "open",
-    "status_note": "nobody has claimed it",
-    "contributing_url": "https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md",
-    "reasons": [
-      "3,353\u2605 project",
-      "fixes a real problem (bug)",
-      "opened this week",
-      "labelled for newcomers",
-      "touches many files (8 mentioned)",
-      "pushed to this week",
-      "has CONTRIBUTING guide"
-    ]
-  },
-  {
-    "score": 56,
-    "title": "Burn down examples/grid module-scope helper baseline (19 entries)",
-    "url": "https://github.com/neomjs/neo/issues/24357",
-    "repo": "neomjs/neo",
-    "repo_url": "https://github.com/neomjs/neo",
-    "repo_description": "Neo.mjs is a self-evolving software organism: a professional end-to-end AI engineering team whose cross-model swarm inhabits live apps via Neural Link, Active Hybrid GraphRAG, DreamService, and self-healing loops.",
-    "stars": 3353,
-    "language": "JavaScript",
+    "score": 49,
+    "title": "Update existing records for 5 Mercor partner benchmarks (Harvey LAB, APEX-Accounting/AccountingBench, Physical-Engineering's Last Exam, FrontierCode 1.1, tau3-Banking)",
+    "url": "https://github.com/ktwu01/benchmark-radar/issues/1622",
+    "repo": "ktwu01/benchmark-radar",
+    "repo_url": "https://github.com/ktwu01/benchmark-radar",
+    "repo_description": "The largest and latest Living Database and Search Engine for AI Benchmarks and Evaluation. Track 62,500+ AI benchmark, eval, dataset, and data-quality records from 41 public sources, with linked evidence and daily updates. Every benchmark with the paper, code, dataset and scores on record for it.",
+    "stars": 440,
+    "language": "Python",
     "labels": [
       "enhancement",
-      "help wanted",
-      "good first issue",
-      "ai",
-      "refactoring",
-      "testing",
-      "grid",
-      "examples"
+      "good first issue"
     ],
-    "created_at": "2026-12-17T10:17:39Z",
+    "created_at": "2026-12-17T18:28:45Z",
     "comments": 0,
-    "impact": 4.6,
+    "impact": 2.8,
     "complexity": 3.5,
     "difficulty": "medium",
     "complexity_label": "Medium",
     "difficulty_reasons": [
       "labelled for newcomers",
-      "labelled refactoring",
-      "touches many files (38 mentioned)"
+      "performance / low-level work"
     ],
     "effort_estimate": "1\u20132 days",
     "priority": 3.5,
@@ -79,14 +28,13 @@
     "repo_health": 10,
     "status": "open",
     "status_note": "nobody has claimed it",
-    "contributing_url": "https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md",
+    "contributing_url": "https://github.com/ktwu01/benchmark-radar/blob/main/CONTRIBUTING.md",
     "reasons": [
-      "3,353\u2605 project",
+      "440\u2605 project",
       "improves features/tests/DX",
       "opened this week",
       "labelled for newcomers",
-      "labelled refactoring",
-      "touches many files (38 mentioned)",
+      "performance / low-level work",
       "pushed to this week",
       "has CONTRIBUTING guide"
     ]
