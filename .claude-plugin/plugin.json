@@ -1,7 +1,7 @@
 {
   "name": "oss-issue-scout",
   "displayName": "OSS Issue Scout",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Find fresh, unclaimed, beginner-friendly GitHub issues that are simple but impactful, ranked by impact, complexity, priority and repo health — then get coached from claim comment to merged PR.",
   "author": {
     "name": "Abdullah Ahmad",

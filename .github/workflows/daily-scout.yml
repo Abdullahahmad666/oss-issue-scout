@@ -1,18 +1,23 @@
 name: Daily issue scout
 
-# Runs on a schedule (and on demand) and:
+# Runs several times a day (and on demand) and:
 #  1. finds fresh, unclaimed, beginner-friendly issues (settings: scout.json)
-#  2. commits reports/YYYY-MM-DD.md (+ .json, .csv) and keeps the last KEEP_DAYS
+#  2. commits reports/YYYY-MM-DD[-HHMM].md (+ .json, .csv) and keeps the last KEEP_DAYS
 #  3. opens a "daily-picks" issue in this repo so GitHub notifies you
 #  4. optionally posts to Discord/Slack (add a SCOUT_WEBHOOK_URL secret)
 #
-# Change the schedule below. Cron times are in UTC:
-#   "17 4 * * *"   -> 09:17 in Pakistan (UTC+5), every day
-#   "17 4 * * 1-5" -> weekdays only
-#   "17 4 * * 1"   -> Mondays only
+# Why several runs: good first issues in popular projects are often claimed within an
+# hour, and GitHub can start scheduled runs hours late under load. Each run only shows
+# issues you have not seen yet, and skips the digest issue when nothing new turned up.
+#
+# Change the schedule below. Cron times are in UTC (Pakistan = UTC+5):
+#   "17 3-15/4 * * *" -> 08:17, 12:17, 16:17, 20:17 in Pakistan (default)
+#   "17 3 * * *"      -> once a day, 08:17 in Pakistan
+#   "17 3 * * 1-5"    -> weekdays only
+# Keep the minute off :00 — runs at the top of the hour are delayed the most.
 on:
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "17 3-15/4 * * *"
   workflow_dispatch:
     inputs:
       preset:
@@ -52,7 +57,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  KEEP_DAYS: "30"   # delete reports older than this many days
+  KEEP_DAYS: "30"              # delete reports older than this many days
+  DIGEST_TZ: "Asia/Karachi"    # time zone for the digest issue title
 
 jobs:
   scout:
@@ -89,7 +95,7 @@ jobs:
       - name: Prune old reports
         run: |
           cutoff=$(date -u -d "-${KEEP_DAYS} days" +%Y-%m-%d)
-          for f in reports/20??-??-??.*; do
+          for f in reports/20??-??-??*.*; do
             [ -e "$f" ] || continue
             d=$(basename "$f" | cut -c1-10)
             if [[ "$d" < "$cutoff" ]]; then git rm -q "$f"; fi
@@ -119,6 +125,6 @@ jobs:
             gh issue close "$n" --comment "Superseded by today's picks."
           done
           gh issue create \
-            --title "🎯 ${PICKS} issue picks — $(date -u +%Y-%m-%d)" \
+            --title "🎯 ${PICKS} issue picks — $(TZ="$DIGEST_TZ" date +'%Y-%m-%d %H:%M')" \
             --body-file reports/latest.md \
             --label daily-picks

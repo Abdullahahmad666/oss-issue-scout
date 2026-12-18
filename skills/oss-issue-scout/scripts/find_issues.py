@@ -1087,11 +1087,15 @@ def main(argv: list[str] | None = None) -> int:
     if a.out_dir:
         d = Path(a.out_dir)
         d.mkdir(parents=True, exist_ok=True)
-        (d / f"{now:%Y-%m-%d}.md").write_text(md, encoding="utf-8")
-        (d / f"{now:%Y-%m-%d}.json").write_text(json.dumps(records, indent=2), encoding="utf-8")
-        (d / f"{now:%Y-%m-%d}.csv").write_text(render_csv(records), encoding="utf-8")
+        # several runs a day each keep their own report: 2026-12-18.md, then 2026-12-18-0717.md
+        stem = f"{now:%Y-%m-%d}"
+        if (d / f"{stem}.md").exists():
+            stem = f"{now:%Y-%m-%d-%H%M}"
+        (d / f"{stem}.md").write_text(md, encoding="utf-8")
+        (d / f"{stem}.json").write_text(json.dumps(records, indent=2), encoding="utf-8")
+        (d / f"{stem}.csv").write_text(render_csv(records), encoding="utf-8")
         (d / "latest.md").write_text(md, encoding="utf-8")
-        gh.log(f"• wrote {d / f'{now:%Y-%m-%d}.md'} (+ .json, .csv)")
+        gh.log(f"• wrote {d / f'{stem}.md'} (+ .json, .csv)")
     if a.seen_file:
         seen.update(r["url"] for r in records)
         Path(a.seen_file).parent.mkdir(parents=True, exist_ok=True)

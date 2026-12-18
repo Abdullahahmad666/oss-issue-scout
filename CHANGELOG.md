@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.1 — 2026-12-18
+
+### Changed
+- **Fresh picks sooner:** the daily workflow now runs at 08:17, 12:17, 16:17 and 20:17 Pakistan time (`17 3-15/4 * * *`) instead of once at 09:17. Popular good first issues are often claimed within an hour, and GitHub was starting the single daily run 5–7 hours late. Each run still only shows unseen issues, and opens no digest issue when nothing is new.
+- Several runs a day keep separate reports (`YYYY-MM-DD.md`, then `YYYY-MM-DD-HHMM.md`).
+- The digest issue title shows the run time in `DIGEST_TZ` (default `Asia/Karachi`).
+
+### Fixed
+- The word "benchmark" alone no longer marks an issue as performance work.
+
 ## 1.2.0 — 2026-12-15
 
 ### Changed

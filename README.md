@@ -273,9 +273,9 @@ Or save the settings of any search with `--save-profile scout.local.json`. Or wr
 2. Edit **`scout.json`** with your languages and preset.
 3. Open **Actions**, enable workflows, then **Daily issue scout → Run workflow** to try it right away.
 
-Every day at **04:17 UTC** (change the `cron:` line in [`daily-scout.yml`](.github/workflows/daily-scout.yml)), the workflow:
-- commits `reports/YYYY-MM-DD.md`, `.json` and `.csv`, keeping the last 30 days
-- opens a **🎯 Issue picks** issue (GitHub emails you) and closes the previous one
+It runs **four times a day**: 08:17, 12:17, 16:17 and 20:17 Pakistan time (03:17–15:17 UTC). Good first issues in popular projects are often claimed within an hour, and GitHub can start scheduled runs hours late, so several runs get fresh issues to you sooner. Change the `cron:` line in [`daily-scout.yml`](.github/workflows/daily-scout.yml) to suit you. Each run:
+- commits `reports/YYYY-MM-DD.md`, `.json` and `.csv` (later runs that day add `-HHMM`), keeping the last 30 days
+- opens a **🎯 Issue picks** issue (GitHub emails you) and closes the previous one, but only when it found something new
 - remembers what it showed (`reports/seen.json`), so you **never see the same issue twice**
 - posts to **Discord/Slack** if you add a `SCOUT_WEBHOOK_URL` repository secret
 

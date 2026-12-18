@@ -1,6 +1,6 @@
 {
   "name": "oss-issue-scout",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Find simple, unclaimed, impactful open-source GitHub issues and install the oss-issue-scout Claude skill.",
   "bin": {
     "oss-issue-scout": "cli/oss-issue-scout.js"

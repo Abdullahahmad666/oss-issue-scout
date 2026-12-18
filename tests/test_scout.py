@@ -1,6 +1,7 @@
 """Offline tests for oss-issue-scout. Run: python -m unittest discover tests"""
 import importlib.util
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -390,6 +391,24 @@ class OutputTests(unittest.TestCase):
         self.assertIn("content", sent[0])
         self.assertIn("text", sent[1])
         self.assertEqual(sent[2]["picks"][0]["repo"], "a/b")
+
+
+class ReportFileTests(unittest.TestCase):
+    def test_several_runs_a_day_keep_separate_reports(self):
+        d = tempfile.mkdtemp()
+        orig_run, orig_token = fi.run, fi.find_token
+        fi.run, fi.find_token = (lambda cfg, gh, seen: []), (lambda: "test")
+        try:
+            args = ["--config", str(ROOT / "scout.example.json"), "--out-dir", d, "--quiet", "--format", "json"]
+            fi.main(args)
+            fi.main(args)
+        finally:
+            fi.run, fi.find_token = orig_run, orig_token
+        reports = sorted(p.name for p in Path(d).glob("20*.md"))
+        self.assertEqual(len(reports), 2, reports)
+        self.assertEqual(sum(bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", r)) for r in reports), 1, reports)
+        self.assertEqual(sum(bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}-\d{4}\.md", r)) for r in reports), 1, reports)
+        self.assertTrue((Path(d) / "latest.md").exists())
 
 
 class ConfigTests(unittest.TestCase):

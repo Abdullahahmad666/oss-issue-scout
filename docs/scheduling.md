@@ -10,12 +10,15 @@ The workflow at `.github/workflows/daily-scout.yml` is already set up.
 
 | You want | cron |
 |---|---|
-| Every day 09:17 Pakistan (UTC+5) | `17 4 * * *` |
+| 4× a day, 08:17–20:17 Pakistan (default) | `17 3-15/4 * * *` |
+| Once a day, 08:17 Pakistan (UTC+5) | `17 3 * * *` |
 | Weekdays 08:30 India (UTC+5:30) | `0 3 * * 1-5` |
 | Mondays 09:00 London (UTC+0) | `0 9 * * 1` |
 | Every 12 hours | `0 */12 * * *` |
 
 Use [crontab.guru](https://crontab.guru) to check an expression.
+
+**Why it runs several times a day.** Good first issues in popular projects are often claimed within an hour of being posted, and GitHub's scheduler can start runs hours late when it's busy (it's worst at the top of the hour, so keep the minute at something like `:17`). Each run only shows issues you haven't seen yet, so extra runs never repeat picks. Set `DIGEST_TZ` in the workflow to show your own time in the digest title.
 
 **Change what it finds.** Edit `scout.json`.
 
