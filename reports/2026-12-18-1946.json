@@ -1,0 +1,84 @@
+[
+  {
+    "score": 60,
+    "title": "Docs: translate the FAQ into Chinese",
+    "url": "https://github.com/mirabase/mirabase/issues/142",
+    "repo": "mirabase/mirabase",
+    "repo_url": "https://github.com/mirabase/mirabase",
+    "repo_description": "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.",
+    "stars": 650,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue",
+      "help wanted",
+      "area/docs",
+      "type/docs"
+    ],
+    "created_at": "2026-12-18T15:38:05Z",
+    "comments": 0,
+    "impact": 1.6,
+    "complexity": 1,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "under an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "650\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "small, well-defined change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 51,
+    "title": "Go SDK: the short path Remember, Recall and Forget",
+    "url": "https://github.com/mirabase/mirabase/issues/140",
+    "repo": "mirabase/mirabase",
+    "repo_url": "https://github.com/mirabase/mirabase",
+    "repo_description": "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.",
+    "stars": 650,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue",
+      "help wanted",
+      "area/sdk-go",
+      "type/feature"
+    ],
+    "created_at": "2026-12-18T15:37:49Z",
+    "comments": 0,
+    "impact": 1.6,
+    "complexity": 2.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "touches many files (10 mentioned)"
+    ],
+    "effort_estimate": "half a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "650\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "touches many files (10 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
