@@ -1,0 +1,154 @@
+[
+  {
+    "score": 70,
+    "title": "[Bug] System map box links to another box's module page (or to a page that does not exist)",
+    "url": "https://github.com/repowise-dev/repowise/issues/7600",
+    "repo": "repowise-dev/repowise",
+    "repo_url": "https://github.com/repowise-dev/repowise",
+    "repo_description": "Open source index for coding agents. Up to 99% fewer files opened, plus the callers, tests, history, performance and production errors behind every function.",
+    "stars": 8637,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-18T04:02:21Z",
+    "comments": 1,
+    "impact": 6.4,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.5,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/repowise-dev/repowise/blob/main/.github/CONTRIBUTING.md",
+    "reasons": [
+      "8,637\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 64,
+    "title": "[Bug] Overview page without an LLM key never says what the project is",
+    "url": "https://github.com/repowise-dev/repowise/issues/7601",
+    "repo": "repowise-dev/repowise",
+    "repo_url": "https://github.com/repowise-dev/repowise",
+    "repo_description": "Open source index for coding agents. Up to 99% fewer files opened, plus the callers, tests, history, performance and production errors behind every function.",
+    "stars": 8637,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "help wanted"
+    ],
+    "created_at": "2026-12-18T04:02:23Z",
+    "comments": 0,
+    "impact": 6.4,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.5,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/repowise-dev/repowise/blob/main/.github/CONTRIBUTING.md",
+    "reasons": [
+      "8,637\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 59,
+    "title": "Fix  broken Macro Editor, dragging a step",
+    "url": "https://github.com/CedricBonjour/nanocell-csv/issues/94",
+    "repo": "CedricBonjour/nanocell-csv",
+    "repo_url": "https://github.com/CedricBonjour/nanocell-csv",
+    "repo_description": "A free csv file viewer & editor",
+    "stars": 319,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-17T21:26:57Z",
+    "comments": 0,
+    "impact": 3.5,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/CedricBonjour/nanocell-csv/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "319\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 54,
+    "title": "Add a synced Download button to the Meta Banner carousel on /brand/",
+    "url": "https://github.com/CedricBonjour/nanocell-csv/issues/97",
+    "repo": "CedricBonjour/nanocell-csv",
+    "repo_url": "https://github.com/CedricBonjour/nanocell-csv",
+    "repo_description": "A free csv file viewer & editor",
+    "stars": 319,
+    "language": "JavaScript",
+    "labels": [
+      "enhancement",
+      "good first issue"
+    ],
+    "created_at": "2026-12-17T21:32:14Z",
+    "comments": 0,
+    "impact": 2.5,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/CedricBonjour/nanocell-csv/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "319\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
