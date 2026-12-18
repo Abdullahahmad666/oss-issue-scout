@@ -11,7 +11,7 @@
 ![Claude skill](https://img.shields.io/badge/Claude-skill%20%2B%20plugin-D97757)
 [![GitHub stars](https://img.shields.io/github/stars/Abdullahahmad666/oss-issue-scout?style=social)](https://github.com/Abdullahahmad666/oss-issue-scout/stargazers)
 
-[Install](#-install) · [Use with Claude](#-use-it-with-claude) · [Command line](#-command-line) · [Presets](#-presets) · [Difficulty](#-difficulty-easy--medium--hard) · [Configuration](#%EF%B8%8F-configuration) · [Daily picks](#-get-fresh-picks-every-day) · [Scoring](#-how-scoring-works)
+[Requirements](#-requirements--costs) · [Install](#-install) · [Use with Claude](#-use-it-with-claude) · [Command line](#-command-line) · [Presets](#-presets) · [Difficulty](#-difficulty-easy--medium--hard) · [Configuration](#%EF%B8%8F-configuration) · [Daily picks](#-get-fresh-picks-every-day) · [Scoring](#-how-scoring-works)
 
 </div>
 
@@ -33,6 +33,23 @@ flowchart LR
 | 🤖 **Claude skill** | Senior open-source analyst + growth coach: shortlist → contribution brief → claim comment → setup → PR → review |
 | ⏰ **Daily automation** | A GitHub Action, Claude scheduled task or cron job drops fresh picks every day, to GitHub issues, Discord or Slack |
 | 🎛️ **Fully customizable** | 8 presets, a repo watchlist, orgs, topics, keywords, label rules, thresholds, score weights, sort order |
+
+---
+
+## ✅ Requirements & costs
+
+| You need | For | Cost |
+|---|---|---|
+| An AI assistant that supports skills: the Claude app, Claude Code, or Cursor / Codex via `npx skills` | The coaching part (interview, contribution brief, claim comment, PR help) | Third-party service; some features or usage may need a paid plan from that provider |
+| Python 3.10+ | The issue finder (`find_issues.py`) | Free |
+| A GitHub token with **no scopes** (recommended) | Reading public data from the GitHub REST API, 5,000 calls/hour instead of 60 | Free |
+| Node 16+ (optional) | Only for the `npx` installer | Free |
+| GitHub Actions (optional) | Fresh picks several times a day | Free for public repositories |
+| A Discord or Slack webhook (optional) | Getting picks in chat | Free |
+
+No hosting, special hardware or paid edition. Everything in this repo is free and MIT-licensed, and the finder works on its own without any AI assistant.
+
+**Use cases:** finding your first (or next) open-source issue · getting step-by-step help from claim to merged PR · daily fresh picks for a language or a list of projects · mentors, bootcamps and study groups sharing good starter issues · Hacktoberfest.
 
 ---
 
