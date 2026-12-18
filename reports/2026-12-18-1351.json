@@ -1,0 +1,80 @@
+[
+  {
+    "score": 72,
+    "title": "Hotelaria \u203a Cadastrar hotel em ingl\u00eas: o formul\u00e1rio fica em portugu\u00eas",
+    "url": "https://github.com/melgarafael/DeskcommCRM/issues/6602",
+    "repo": "melgarafael/DeskcommCRM",
+    "repo_url": "https://github.com/melgarafael/DeskcommCRM",
+    "repo_description": "Open-source AI sales OS \u2014 self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk & Intercom for any business that sells by chat. MCP-ready, multi-tenant, LGPD.",
+    "stars": 5767,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "area/ui"
+    ],
+    "created_at": "2026-12-18T12:02:43Z",
+    "comments": 0,
+    "impact": 6.0,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/melgarafael/DeskcommCRM/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "5,767\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 72,
+    "title": "Opera\u00e7\u00e3o \u203a Relat\u00f3rios do dia em ingl\u00eas: a lista de relat\u00f3rios fica em portugu\u00eas",
+    "url": "https://github.com/melgarafael/DeskcommCRM/issues/6601",
+    "repo": "melgarafael/DeskcommCRM",
+    "repo_url": "https://github.com/melgarafael/DeskcommCRM",
+    "repo_description": "Open-source AI sales OS \u2014 self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk & Intercom for any business that sells by chat. MCP-ready, multi-tenant, LGPD.",
+    "stars": 5767,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "area/ui"
+    ],
+    "created_at": "2026-12-18T12:02:33Z",
+    "comments": 0,
+    "impact": 6.0,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/melgarafael/DeskcommCRM/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "5,767\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
