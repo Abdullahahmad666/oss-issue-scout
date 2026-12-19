@@ -1,0 +1,156 @@
+[
+  {
+    "score": 65,
+    "title": "Enable clang-tidy check modernize-use-designated-initializers",
+    "url": "https://github.com/onnx/onnx/issues/9092",
+    "repo": "onnx/onnx",
+    "repo_url": "https://github.com/onnx/onnx",
+    "repo_description": "Open standard for machine learning interoperability",
+    "stars": 21859,
+    "language": "Python",
+    "labels": [
+      "good first issue",
+      "contributions welcome",
+      "topic: better engineering"
+    ],
+    "created_at": "2026-12-19T06:39:51Z",
+    "comments": 0,
+    "impact": 4.7,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/onnx/onnx/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "21,859\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 65,
+    "title": "Enable clang-tidy check modernize-use-starts-ends-with",
+    "url": "https://github.com/onnx/onnx/issues/9091",
+    "repo": "onnx/onnx",
+    "repo_url": "https://github.com/onnx/onnx",
+    "repo_description": "Open standard for machine learning interoperability",
+    "stars": 21859,
+    "language": "Python",
+    "labels": [
+      "good first issue",
+      "contributions welcome",
+      "topic: better engineering"
+    ],
+    "created_at": "2026-12-19T06:39:50Z",
+    "comments": 0,
+    "impact": 4.7,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/onnx/onnx/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "21,859\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 41,
+    "title": "[Website] PageSpeed: Improve Max Potential First Input Delay on layer5.io (desktop)",
+    "url": "https://github.com/layer5io/layer5/issues/8955",
+    "repo": "layer5io/layer5",
+    "repo_url": "https://github.com/layer5io/layer5",
+    "repo_description": "Layer5, expect more from your infrastructure",
+    "stars": 1158,
+    "language": "JavaScript",
+    "labels": [
+      "help wanted",
+      "kind/chore"
+    ],
+    "created_at": "2026-12-19T07:58:09Z",
+    "comments": 0,
+    "impact": 2.1,
+    "complexity": 4.5,
+    "difficulty": "hard",
+    "complexity_label": "Hard",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work"
+    ],
+    "effort_estimate": "about a week",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/layer5io/layer5/blob/master/CONTRIBUTING.md",
+    "reasons": [
+      "1,158\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 41,
+    "title": "[Website] PageSpeed: Improve Speed Index on layer5.io (desktop)",
+    "url": "https://github.com/layer5io/layer5/issues/8954",
+    "repo": "layer5io/layer5",
+    "repo_url": "https://github.com/layer5io/layer5",
+    "repo_description": "Layer5, expect more from your infrastructure",
+    "stars": 1158,
+    "language": "JavaScript",
+    "labels": [
+      "help wanted",
+      "kind/chore"
+    ],
+    "created_at": "2026-12-19T07:58:04Z",
+    "comments": 0,
+    "impact": 2.1,
+    "complexity": 4.5,
+    "difficulty": "hard",
+    "complexity_label": "Hard",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work"
+    ],
+    "effort_estimate": "about a week",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/layer5io/layer5/blob/master/CONTRIBUTING.md",
+    "reasons": [
+      "1,158\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
