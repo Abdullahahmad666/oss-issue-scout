@@ -1,0 +1,321 @@
+[
+  {
+    "score": 68,
+    "title": "Reject an empty number field in the Web UI Config dialog",
+    "url": "https://github.com/EschatiaLabs/reevesagents/issues/518",
+    "repo": "EschatiaLabs/reevesagents",
+    "repo_url": "https://github.com/EschatiaLabs/reevesagents",
+    "repo_description": "Run Claude Code, Codex, Kimi, OpenCode, Hermes and 22 other coding agents side by side, from the CLI, TUI, Web UI or MCP.",
+    "stars": 387,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "priority: medium",
+      "webui"
+    ],
+    "created_at": "2026-12-19T15:47:29Z",
+    "comments": 0,
+    "impact": 3.7,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 8.0,
+    "priority_label": "High",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/reevesagents/blob/master/.github/CONTRIBUTING.md",
+    "reasons": [
+      "387\u2605 project",
+      "fixes a real problem (bug)",
+      "marked medium priority",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 64,
+    "title": "Let MCP run_task use max_steps from the configuration",
+    "url": "https://github.com/EschatiaLabs/localdive/issues/176",
+    "repo": "EschatiaLabs/localdive",
+    "repo_url": "https://github.com/EschatiaLabs/localdive",
+    "repo_description": "The #1 fully local, free and open source alternative to OpenAI Skydive. Talk to your computer and it does the task: localdive listens, answers, points and clicks with local models on macOS, Windows and Linux. Install with npx localdive, Homebrew or Scoop.",
+    "stars": 437,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "good first issue",
+      "area: mcp"
+    ],
+    "created_at": "2026-12-19T15:44:14Z",
+    "comments": 0,
+    "impact": 3.8,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/localdive/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "437\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 64,
+    "title": "Explain in the MCP point tool result that it needs the overlay",
+    "url": "https://github.com/EschatiaLabs/localdive/issues/175",
+    "repo": "EschatiaLabs/localdive",
+    "repo_url": "https://github.com/EschatiaLabs/localdive",
+    "repo_description": "The #1 fully local, free and open source alternative to OpenAI Skydive. Talk to your computer and it does the task: localdive listens, answers, points and clicks with local models on macOS, Windows and Linux. Install with npx localdive, Homebrew or Scoop.",
+    "stars": 437,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "good first issue",
+      "area: mcp",
+      "area: hermes"
+    ],
+    "created_at": "2026-12-19T15:44:10Z",
+    "comments": 0,
+    "impact": 3.8,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/localdive/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "437\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 63,
+    "title": "Stop the Web UI port fallback at 65535",
+    "url": "https://github.com/EschatiaLabs/reevesagents/issues/515",
+    "repo": "EschatiaLabs/reevesagents",
+    "repo_url": "https://github.com/EschatiaLabs/reevesagents",
+    "repo_description": "Run Claude Code, Codex, Kimi, OpenCode, Hermes and 22 other coding agents side by side, from the CLI, TUI, Web UI or MCP.",
+    "stars": 387,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "priority: low",
+      "webui"
+    ],
+    "created_at": "2026-12-19T15:47:19Z",
+    "comments": 0,
+    "impact": 3.7,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/reevesagents/blob/master/.github/CONTRIBUTING.md",
+    "reasons": [
+      "387\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 61,
+    "title": "Docs: several agents in one Space, step by step",
+    "url": "https://github.com/mirabase/mirabase/issues/216",
+    "repo": "mirabase/mirabase",
+    "repo_url": "https://github.com/mirabase/mirabase",
+    "repo_description": "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.",
+    "stars": 914,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue",
+      "area/docs",
+      "type/docs"
+    ],
+    "created_at": "2026-12-19T12:35:56Z",
+    "comments": 0,
+    "impact": 1.9,
+    "complexity": 1,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "under an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "914\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "small, well-defined change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 61,
+    "title": "Docs: add Context Compiler, starter, root key and other common terms to the glossary",
+    "url": "https://github.com/mirabase/mirabase/issues/198",
+    "repo": "mirabase/mirabase",
+    "repo_url": "https://github.com/mirabase/mirabase",
+    "repo_description": "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.",
+    "stars": 914,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue",
+      "area/docs",
+      "type/docs"
+    ],
+    "created_at": "2026-12-19T12:34:11Z",
+    "comments": 0,
+    "impact": 1.9,
+    "complexity": 1,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "under an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "914\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "small, well-defined change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 56,
+    "title": "Match \"lyophilized\" and \"lyophilization\" as one word in the patent title gate and the relevance score",
+    "url": "https://github.com/shuxiachai/academic-commercialization-agent/issues/1125",
+    "repo": "shuxiachai/academic-commercialization-agent",
+    "repo_url": "https://github.com/shuxiachai/academic-commercialization-agent",
+    "repo_description": "AI multi-agent tool that turns research papers into cited commercialization and tech-transfer assessments: TRL, patent landscape, market and risks. CrewAI + FastAPI, with a reproducible benchmark.",
+    "stars": 614,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "help wanted"
+    ],
+    "created_at": "2026-12-19T13:17:57Z",
+    "comments": 0,
+    "impact": 4.1,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/shuxiachai/academic-commercialization-agent/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "614\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 53,
+    "title": "In the decision brief, give a route that declines to go ahead without \"if the decision is to proceed\", and pass over a restated success criterion",
+    "url": "https://github.com/shuxiachai/academic-commercialization-agent/issues/1144",
+    "repo": "shuxiachai/academic-commercialization-agent",
+    "repo_url": "https://github.com/shuxiachai/academic-commercialization-agent",
+    "repo_description": "AI multi-agent tool that turns research papers into cited commercialization and tech-transfer assessments: TRL, patent landscape, market and risks. CrewAI + FastAPI, with a reproducible benchmark.",
+    "stars": 614,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "help wanted",
+      "needs-chinese"
+    ],
+    "created_at": "2026-12-19T15:16:56Z",
+    "comments": 0,
+    "impact": 4.1,
+    "complexity": 3.5,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "touches many files (9 mentioned)"
+    ],
+    "effort_estimate": "1\u20132 days",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/shuxiachai/academic-commercialization-agent/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "614\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "touches many files (9 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
