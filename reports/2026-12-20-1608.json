@@ -1,0 +1,403 @@
+[
+  {
+    "score": 61,
+    "title": "Document the voice model keys that localdive reads",
+    "url": "https://github.com/EschatiaLabs/localdive/issues/283",
+    "repo": "EschatiaLabs/localdive",
+    "repo_url": "https://github.com/EschatiaLabs/localdive",
+    "repo_description": "The #1 fully local, free and open source alternative to OpenAI Skydive. Talk to your computer and it does the task: localdive listens, answers, points and clicks with local models on macOS, Windows and Linux. Install with npm, npx, Homebrew or Scoop.",
+    "stars": 523,
+    "language": "Python",
+    "labels": [
+      "documentation",
+      "good first issue",
+      "area: voice",
+      "area: docs"
+    ],
+    "created_at": "2026-12-20T15:20:08Z",
+    "comments": 0,
+    "impact": 1.9,
+    "complexity": 1,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "docs-only change",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "under an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/localdive/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "523\u2605 project",
+      "docs change \u2014 lower impact, great first step",
+      "opened this week",
+      "labelled for newcomers",
+      "docs-only change",
+      "small, well-defined change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 60,
+    "title": "Document Antigravity reasoning effort in README.md",
+    "url": "https://github.com/EschatiaLabs/reevesagents/issues/595",
+    "repo": "EschatiaLabs/reevesagents",
+    "repo_url": "https://github.com/EschatiaLabs/reevesagents",
+    "repo_description": "Run Claude Code, Codex, Kimi, OpenCode, Hermes and 22 other coding agents side by side, from the CLI, TUI, Web UI or MCP.",
+    "stars": 411,
+    "language": "TypeScript",
+    "labels": [
+      "documentation",
+      "good first issue"
+    ],
+    "created_at": "2026-12-20T15:20:20Z",
+    "comments": 0,
+    "impact": 1.7,
+    "complexity": 1,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "docs-only change",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "under an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/reevesagents/blob/master/.github/CONTRIBUTING.md",
+    "reasons": [
+      "411\u2605 project",
+      "docs change \u2014 lower impact, great first step",
+      "opened this week",
+      "labelled for newcomers",
+      "docs-only change",
+      "small, well-defined change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 58,
+    "title": "Add JSON output to `send`, `key` and `interrupt`",
+    "url": "https://github.com/EschatiaLabs/reevesagents/issues/593",
+    "repo": "EschatiaLabs/reevesagents",
+    "repo_url": "https://github.com/EschatiaLabs/reevesagents",
+    "repo_description": "Run Claude Code, Codex, Kimi, OpenCode, Hermes and 22 other coding agents side by side, from the CLI, TUI, Web UI or MCP.",
+    "stars": 411,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "good first issue",
+      "cli"
+    ],
+    "created_at": "2026-12-20T15:20:17Z",
+    "comments": 0,
+    "impact": 2.7,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/reevesagents/blob/master/.github/CONTRIBUTING.md",
+    "reasons": [
+      "411\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 58,
+    "title": "Update the docs for the separate decider of the hermes profile",
+    "url": "https://github.com/EschatiaLabs/localdive/issues/284",
+    "repo": "EschatiaLabs/localdive",
+    "repo_url": "https://github.com/EschatiaLabs/localdive",
+    "repo_description": "The #1 fully local, free and open source alternative to OpenAI Skydive. Talk to your computer and it does the task: localdive listens, answers, points and clicks with local models on macOS, Windows and Linux. Install with npm, npx, Homebrew or Scoop.",
+    "stars": 523,
+    "language": "Python",
+    "labels": [
+      "documentation",
+      "help wanted",
+      "area: hermes",
+      "area: docs"
+    ],
+    "created_at": "2026-12-20T15:20:09Z",
+    "comments": 0,
+    "impact": 1.9,
+    "complexity": 1.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "docs-only change",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "about an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/localdive/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "523\u2605 project",
+      "docs change \u2014 lower impact, great first step",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "docs-only change",
+      "small, well-defined change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 56,
+    "title": "Buttons: main action at the bottom, in the same place on every sheet",
+    "url": "https://github.com/Kaos599/Maglev/issues/1034",
+    "repo": "Kaos599/Maglev",
+    "repo_url": "https://github.com/Kaos599/Maglev",
+    "repo_description": "Download anything on Android: a free, open-source torrent client, download manager and video downloader in one app. Save YouTube, Instagram Reels and X videos, pause and resume links, auto-fetch subtitles for movies and series, search 50+ sources, auto-download RSS. Ad-free browser, no account. Alternative to 1DM, Seal, BitTorrent, Flud",
+    "stars": 1092,
+    "language": "TypeScript",
+    "labels": [
+      "accessibility",
+      "enhancement",
+      "help wanted",
+      "next up"
+    ],
+    "created_at": "2026-12-20T06:27:39Z",
+    "comments": 0,
+    "impact": 4.6,
+    "complexity": 3.5,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "touches many files (56 mentioned)"
+    ],
+    "effort_estimate": "1\u20132 days",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/Kaos599/Maglev/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,092\u2605 project",
+      "fixes a real problem (accessibility)",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "touches many files (56 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 55,
+    "title": "Debrid: add Premiumize.me",
+    "url": "https://github.com/Kaos599/Maglev/issues/1042",
+    "repo": "Kaos599/Maglev",
+    "repo_url": "https://github.com/Kaos599/Maglev",
+    "repo_description": "Download anything on Android: a free, open-source torrent client, download manager and video downloader in one app. Save YouTube, Instagram Reels and X videos, pause and resume links, auto-fetch subtitles for movies and series, search 50+ sources, auto-download RSS. Ad-free browser, no account. Alternative to 1DM, Seal, BitTorrent, Flud",
+    "stars": 1092,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ],
+    "created_at": "2026-12-20T12:01:07Z",
+    "comments": 0,
+    "impact": 3.6,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/Kaos599/Maglev/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,092\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 51,
+    "title": "engine: version status should say which recognition step is not set up",
+    "url": "https://github.com/mirabase/mirabase/issues/336",
+    "repo": "mirabase/mirabase",
+    "repo_url": "https://github.com/mirabase/mirabase",
+    "repo_description": "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.",
+    "stars": 1027,
+    "language": "TypeScript",
+    "labels": [
+      "help wanted",
+      "type/bug"
+    ],
+    "created_at": "2026-12-20T13:56:51Z",
+    "comments": 0,
+    "impact": 2.0,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,027\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 51,
+    "title": "Webhooks: one shared test table so the TS, Python and Go verifiers accept the same headers",
+    "url": "https://github.com/mirabase/mirabase/issues/328",
+    "repo": "mirabase/mirabase",
+    "repo_url": "https://github.com/mirabase/mirabase",
+    "repo_description": "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.",
+    "stars": 1027,
+    "language": "TypeScript",
+    "labels": [
+      "help wanted",
+      "type/bug"
+    ],
+    "created_at": "2026-12-20T13:44:39Z",
+    "comments": 1,
+    "impact": 2.0,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,027\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 51,
+    "title": "Add in-session provenance & privacy audit (`session.receipt` / `loom session used`) for coding agents",
+    "url": "https://github.com/ClickHouse/loom/issues/5511",
+    "repo": "ClickHouse/loom",
+    "repo_url": "https://github.com/ClickHouse/loom",
+    "repo_description": "The context plane for coding agents: memory, code and docs linked on one self-hosted server. Lessons follow your code and get flagged when it changes.",
+    "stars": 342,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "up-for-grabs"
+    ],
+    "created_at": "2026-12-20T14:56:36Z",
+    "comments": 0,
+    "impact": 2.6,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/ClickHouse/loom/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "342\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 51,
+    "title": "Add Git-backed portable sync for Loom Lite (`loom lite sync`) with conflict-preserving reconciliation",
+    "url": "https://github.com/ClickHouse/loom/issues/5504",
+    "repo": "ClickHouse/loom",
+    "repo_url": "https://github.com/ClickHouse/loom",
+    "repo_description": "The context plane for coding agents: memory, code and docs linked on one self-hosted server. Lessons follow your code and get flagged when it changes.",
+    "stars": 342,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "up-for-grabs"
+    ],
+    "created_at": "2026-12-20T14:02:22Z",
+    "comments": 1,
+    "impact": 2.6,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/ClickHouse/loom/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "342\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
