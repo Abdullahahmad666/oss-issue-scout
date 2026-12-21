@@ -1,0 +1,312 @@
+[
+  {
+    "score": 61,
+    "title": "A contrast test for the --aic-* tokens in light and dark",
+    "url": "https://github.com/tensorpass/aiconnect/issues/881",
+    "repo": "tensorpass/aiconnect",
+    "repo_url": "https://github.com/tensorpass/aiconnect",
+    "repo_description": "AI Connect, TensorPass's open source SDK, runs a site's AI chat, a search bar that answers or an AI mode on each visitor's own ChatGPT, Claude, Gemini or OpenRouter account. Visitors connect with the AI Wallet extension or the TensorPass app for iOS and Android. It works with React, Web Components, MCP and the OpenAI, Anthropic and Vercel AI SDKs.",
+    "stars": 356,
+    "language": "TypeScript",
+    "labels": [
+      "accessibility",
+      "good first issue"
+    ],
+    "created_at": "2026-12-21T18:28:12Z",
+    "comments": 0,
+    "impact": 3.6,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/tensorpass/aiconnect/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "356\u2605 project",
+      "fixes a real problem (accessibility)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 60,
+    "title": "Docs: add a first-contribution link to both READMEs",
+    "url": "https://github.com/study8677/awesome-architecture/issues/57",
+    "repo": "study8677/awesome-architecture",
+    "repo_url": "https://github.com/study8677/awesome-architecture",
+    "repo_description": "\ud83e\udded The System Design Primer for the AI Era: 40 bilingual tutorials, 31 real-system architecture maps (incl. Claude Code, Codex, RAG, Agents), and 6 end-to-end cases.",
+    "stars": 2631,
+    "language": "JavaScript",
+    "labels": [
+      "good first issue"
+    ],
+    "created_at": "2026-12-21T15:22:12Z",
+    "comments": 1,
+    "impact": 2.8,
+    "complexity": 1,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "under an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.1,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/study8677/awesome-architecture/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,631\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "small, well-defined change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 60,
+    "title": "A fuller README for @tensorpass/aiconnect-design",
+    "url": "https://github.com/tensorpass/aiconnect/issues/892",
+    "repo": "tensorpass/aiconnect",
+    "repo_url": "https://github.com/tensorpass/aiconnect",
+    "repo_description": "AI Connect, TensorPass's open source SDK, runs a site's AI chat, a search bar that answers or an AI mode on each visitor's own ChatGPT, Claude, Gemini or OpenRouter account. Visitors connect with the AI Wallet extension or the TensorPass app for iOS and Android. It works with React, Web Components, MCP and the OpenAI, Anthropic and Vercel AI SDKs.",
+    "stars": 356,
+    "language": "TypeScript",
+    "labels": [
+      "documentation",
+      "good first issue"
+    ],
+    "created_at": "2026-12-21T18:29:07Z",
+    "comments": 0,
+    "impact": 1.6,
+    "complexity": 1,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "docs-only change",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "under an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/tensorpass/aiconnect/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "356\u2605 project",
+      "docs change \u2014 lower impact, great first step",
+      "opened this week",
+      "labelled for newcomers",
+      "docs-only change",
+      "small, well-defined change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 55,
+    "title": "Rust calls on a builder chain and on facade-crate paths get no edge",
+    "url": "https://github.com/repowise-dev/repowise/issues/7838",
+    "repo": "repowise-dev/repowise",
+    "repo_url": "https://github.com/repowise-dev/repowise",
+    "repo_description": "Open source index for coding agents. Up to 99% fewer files opened, plus the callers, tests, history, performance and production errors behind every function.",
+    "stars": 8666,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ],
+    "created_at": "2026-12-21T17:50:55Z",
+    "comments": 0,
+    "impact": 5.4,
+    "complexity": 3.5,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "touches many files (7 mentioned)"
+    ],
+    "effort_estimate": "1\u20132 days",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.5,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/repowise-dev/repowise/blob/main/.github/CONTRIBUTING.md",
+    "reasons": [
+      "8,666\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "touches many files (7 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 55,
+    "title": "C# calls on a lambda parameter typed by the delegate it is passed to get no edge",
+    "url": "https://github.com/repowise-dev/repowise/issues/7837",
+    "repo": "repowise-dev/repowise",
+    "repo_url": "https://github.com/repowise-dev/repowise",
+    "repo_description": "Open source index for coding agents. Up to 99% fewer files opened, plus the callers, tests, history, performance and production errors behind every function.",
+    "stars": 8666,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ],
+    "created_at": "2026-12-21T17:50:48Z",
+    "comments": 0,
+    "impact": 5.4,
+    "complexity": 3.5,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "touches many files (8 mentioned)"
+    ],
+    "effort_estimate": "1\u20132 days",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.5,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/repowise-dev/repowise/blob/main/.github/CONTRIBUTING.md",
+    "reasons": [
+      "8,666\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "touches many files (8 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 51,
+    "title": "[UI migration] Modal",
+    "url": "https://github.com/ONEARMY/community-platform/issues/5176",
+    "repo": "ONEARMY/community-platform",
+    "repo_url": "https://github.com/ONEARMY/community-platform",
+    "repo_description": "A platform to build useful communities that aim to tackle global problems",
+    "stars": 1416,
+    "language": "TypeScript",
+    "labels": [
+      "Help wanted",
+      "Difficulty: Medium",
+      "UI Migration"
+    ],
+    "created_at": "2026-12-21T15:14:29Z",
+    "comments": 0,
+    "impact": 2.3,
+    "complexity": 3,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "labelled \u201cdifficulty: medium\u201d by maintainers"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/ONEARMY/community-platform/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,416\u2605 project",
+      "opened this week",
+      "labelled \u201cdifficulty: medium\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 51,
+    "title": "[UI migration] ImageGallery",
+    "url": "https://github.com/ONEARMY/community-platform/issues/5175",
+    "repo": "ONEARMY/community-platform",
+    "repo_url": "https://github.com/ONEARMY/community-platform",
+    "repo_description": "A platform to build useful communities that aim to tackle global problems",
+    "stars": 1416,
+    "language": "TypeScript",
+    "labels": [
+      "Help wanted",
+      "Difficulty: Medium",
+      "UI Migration"
+    ],
+    "created_at": "2026-12-21T15:14:28Z",
+    "comments": 0,
+    "impact": 2.3,
+    "complexity": 3,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "labelled \u201cdifficulty: medium\u201d by maintainers"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/ONEARMY/community-platform/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,416\u2605 project",
+      "opened this week",
+      "labelled \u201cdifficulty: medium\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 48,
+    "title": "Discussion: what should homepage search help readers find?",
+    "url": "https://github.com/study8677/awesome-architecture/issues/56",
+    "repo": "study8677/awesome-architecture",
+    "repo_url": "https://github.com/study8677/awesome-architecture",
+    "repo_description": "\ud83e\udded The System Design Primer for the AI Era: 40 bilingual tutorials, 31 real-system architecture maps (incl. Claude Code, Codex, RAG, Agents), and 6 end-to-end cases.",
+    "stars": 2631,
+    "language": "JavaScript",
+    "labels": [
+      "help wanted"
+    ],
+    "created_at": "2026-12-21T15:00:26Z",
+    "comments": 0,
+    "impact": 2.8,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.1,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/study8677/awesome-architecture/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,631\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
