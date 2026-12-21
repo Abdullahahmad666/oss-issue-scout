@@ -1,0 +1,81 @@
+[
+  {
+    "score": 55,
+    "title": "Examples: compare a local Grape code excerpt with a versioned Mirabase decision",
+    "url": "https://github.com/mirabase/mirabase/issues/359",
+    "repo": "mirabase/mirabase",
+    "repo_url": "https://github.com/mirabase/mirabase",
+    "repo_description": "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.",
+    "stars": 1044,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue",
+      "help wanted",
+      "area/examples",
+      "type/docs"
+    ],
+    "created_at": "2026-12-21T08:38:17Z",
+    "comments": 1,
+    "impact": 2.0,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,044\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 55,
+    "title": "MCP: connect a Happy Agent workspace to a read-only Mirabase Space",
+    "url": "https://github.com/mirabase/mirabase/issues/358",
+    "repo": "mirabase/mirabase",
+    "repo_url": "https://github.com/mirabase/mirabase",
+    "repo_description": "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.",
+    "stars": 1044,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue",
+      "help wanted",
+      "area/docs",
+      "area/mcp",
+      "type/docs"
+    ],
+    "created_at": "2026-12-21T08:38:13Z",
+    "comments": 1,
+    "impact": 2.0,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,044\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
