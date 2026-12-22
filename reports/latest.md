@@ -1,129 +1,114 @@
-# 🎯 Open-source issue picks — 2026-12-21
+# 🎯 Open-source issue picks — 2026-12-22
 
 languages: **python, typescript, javascript** · labels: good first issue, help wanted · repos ≥ 300★ · opened in last 30 days · sorted by score
 
 | # | Score | Issue | Repo | Impact | Difficulty | Priority | Health |
 |---|---|---|---|---|---|---|---|
-| 1 | **61** | [A contrast test for the --aic-* tokens in light and dark](https://github.com/tensorpass/aiconnect/issues/881) | tensorpass/aiconnect (356★) | 3.6/10 | Easy | Low | 9.7/10 |
-| 2 | **60** | [Docs: add a first-contribution link to both READMEs](https://github.com/study8677/awesome-architecture/issues/57) | study8677/awesome-architecture (2,631★) | 2.8/10 | Easy | Low | 8.1/10 |
-| 3 | **60** | [A fuller README for @tensorpass/aiconnect-design](https://github.com/tensorpass/aiconnect/issues/892) | tensorpass/aiconnect (356★) | 1.6/10 | Easy | Low | 9.7/10 |
-| 4 | **55** | [Rust calls on a builder chain and on facade-crate paths g…](https://github.com/repowise-dev/repowise/issues/7838) | repowise-dev/repowise (8,666★) | 5.4/10 | Medium | Low | 8.5/10 |
-| 5 | **55** | [C# calls on a lambda parameter typed by the delegate it i…](https://github.com/repowise-dev/repowise/issues/7837) | repowise-dev/repowise (8,666★) | 5.4/10 | Medium | Low | 8.5/10 |
-| 6 | **51** | [[UI migration] Modal](https://github.com/ONEARMY/community-platform/issues/5176) | ONEARMY/community-platform (1,416★) | 2.3/10 | Medium | Low | 10/10 |
-| 7 | **51** | [[UI migration] ImageGallery](https://github.com/ONEARMY/community-platform/issues/5175) | ONEARMY/community-platform (1,416★) | 2.3/10 | Medium | Low | 10/10 |
-| 8 | **48** | [Discussion: what should homepage search help readers find?](https://github.com/study8677/awesome-architecture/issues/56) | study8677/awesome-architecture (2,631★) | 2.8/10 | Medium | Low | 8.1/10 |
+| 1 | **71** | [Keep Board keyboard focus scoped to cards and actions](https://github.com/neomjs/neo/issues/24504) | neomjs/neo (3,358★) | 5.6/10 | Easy | Medium | 10/10 |
+| 2 | **69** | [Provide precise click and tap card placement in Boards](https://github.com/neomjs/neo/issues/24503) | neomjs/neo (3,358★) | 5.6/10 | Easy | Low | 10/10 |
+| 3 | **66** | [Guia "quanto a IA custa", pelas telas e sem SQL](https://github.com/melgarafael/DeskcommCRM/issues/6841) | melgarafael/DeskcommCRM (5,788★) | 4.0/10 | Easy | Low | 10/10 |
+| 4 | **52** | [MCP: a host guide for Paradev workspaces](https://github.com/mirabase/mirabase/issues/415) | mirabase/mirabase (1,171★) | 2.1/10 | Easy | Low | 9.7/10 |
+| 5 | **52** | [MCP: a host guide for OpenClaw](https://github.com/mirabase/mirabase/issues/414) | mirabase/mirabase (1,171★) | 2.1/10 | Easy | Low | 9.7/10 |
+| 6 | **52** | [feat(i18n): extract text from response download button an…](https://github.com/opengovsg/FormSG/issues/10916) | opengovsg/FormSG (375★) | 1.1/10 | Easy | Low | 9.7/10 |
+| 7 | **46** | [feat(i18n): extract text from form preview and template p…](https://github.com/opengovsg/FormSG/issues/10915) | opengovsg/FormSG (375★) | 1.1/10 | Medium | Low | 9.7/10 |
 
-## 1. A contrast test for the --aic-* tokens in light and dark
+## 1. Keep Board keyboard focus scoped to cards and actions
 
-**tensorpass/aiconnect** · 356★ · TypeScript · score **61/100**  
-https://github.com/tensorpass/aiconnect/issues/881
+**neomjs/neo** · 3,358★ · JavaScript · score **71/100**  
+https://github.com/neomjs/neo/issues/24504
 
-- **Impact:** 3.6/10
+- **Impact:** 5.6/10
+- **Difficulty:** **Easy** (2.0/5, 1–3 hours) — labelled for newcomers
+- **Priority:** Medium (5.0/10)
+- **Repo health:** 10/10
+- **Status:** open — nobody has claimed it
+- **Labels:** bug, help wanted, good first issue, ai, core, accessibility
+- **Contributing guide:** https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md
+- **Why it's a good pick:** 3,358★ project; fixes a real problem (accessibility, bug); opened this week; labelled for newcomers; pushed to this week; has CONTRIBUTING guide
+
+## 2. Provide precise click and tap card placement in Boards
+
+**neomjs/neo** · 3,358★ · JavaScript · score **69/100**  
+https://github.com/neomjs/neo/issues/24503
+
+- **Impact:** 5.6/10
+- **Difficulty:** **Easy** (2.0/5, 1–3 hours) — labelled for newcomers
+- **Priority:** Low (3.5/10)
+- **Repo health:** 10/10
+- **Status:** open — nobody has claimed it
+- **Labels:** enhancement, help wanted, good first issue, ai, core, accessibility
+- **Contributing guide:** https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md
+- **Why it's a good pick:** 3,358★ project; fixes a real problem (accessibility); opened this week; labelled for newcomers; pushed to this week; has CONTRIBUTING guide
+
+## 3. Guia "quanto a IA custa", pelas telas e sem SQL
+
+**melgarafael/DeskcommCRM** · 5,788★ · TypeScript · score **66/100**  
+https://github.com/melgarafael/DeskcommCRM/issues/6841
+
+- **Impact:** 4.0/10
+- **Difficulty:** **Easy** (1.5/5, about an hour) — labelled for newcomers; docs-only change
+- **Priority:** Low (3.5/10)
+- **Repo health:** 10/10
+- **Status:** open — nobody has claimed it
+- **Labels:** documentation, good first issue, area/docs
+- **Contributing guide:** https://github.com/melgarafael/DeskcommCRM/blob/main/CONTRIBUTING.md
+- **Why it's a good pick:** 5,788★ project; docs change — lower impact, great first step; opened this week; labelled for newcomers; docs-only change; pushed to this week; has CONTRIBUTING guide
+
+## 4. MCP: a host guide for Paradev workspaces
+
+**mirabase/mirabase** · 1,171★ · TypeScript · score **52/100**  
+https://github.com/mirabase/mirabase/issues/415
+
+- **Impact:** 2.1/10
+- **Difficulty:** **Easy** (2.5/5, half a day) — labelled for newcomers; a full guide to write
+- **Priority:** Low (3.5/10)
+- **Repo health:** 9.7/10
+- **Status:** open — nobody has claimed it
+- **Labels:** good first issue, help wanted, area/docs, area/mcp, type/docs
+- **Contributing guide:** https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md
+- **Why it's a good pick:** 1,171★ project; opened this week; labelled for newcomers; a full guide to write; pushed to this week; has CONTRIBUTING guide
+
+## 5. MCP: a host guide for OpenClaw
+
+**mirabase/mirabase** · 1,171★ · TypeScript · score **52/100**  
+https://github.com/mirabase/mirabase/issues/414
+
+- **Impact:** 2.1/10
+- **Difficulty:** **Easy** (2.5/5, half a day) — labelled for newcomers; a full guide to write
+- **Priority:** Low (3.5/10)
+- **Repo health:** 9.7/10
+- **Status:** open — nobody has claimed it
+- **Labels:** good first issue, help wanted, area/docs, area/mcp, type/docs
+- **Contributing guide:** https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md
+- **Why it's a good pick:** 1,171★ project; opened this week; labelled for newcomers; a full guide to write; pushed to this week; has CONTRIBUTING guide
+
+## 6. feat(i18n): extract text from response download button and completion screen, replacing simplur
+
+**opengovsg/FormSG** · 375★ · TypeScript · score **52/100**  
+https://github.com/opengovsg/FormSG/issues/10916
+
+- **Impact:** 1.1/10
 - **Difficulty:** **Easy** (2.0/5, 1–3 hours) — labelled for newcomers
 - **Priority:** Low (3.5/10)
 - **Repo health:** 9.7/10
 - **Status:** open — nobody has claimed it
-- **Labels:** accessibility, good first issue
-- **Contributing guide:** https://github.com/tensorpass/aiconnect/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 356★ project; fixes a real problem (accessibility); opened this week; labelled for newcomers; pushed to this week; has CONTRIBUTING guide
-
-## 2. Docs: add a first-contribution link to both READMEs
-
-**study8677/awesome-architecture** · 2,631★ · JavaScript · score **60/100**  
-https://github.com/study8677/awesome-architecture/issues/57
-
-- **Impact:** 2.8/10
-- **Difficulty:** **Easy** (1/5, under an hour) — labelled for newcomers; small, well-defined change
-- **Priority:** Low (3.5/10)
-- **Repo health:** 8.1/10
-- **Status:** open — nobody has claimed it
 - **Labels:** good first issue
-- **Contributing guide:** https://github.com/study8677/awesome-architecture/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 2,631★ project; opened this week; labelled for newcomers; small, well-defined change; pushed to this week; has CONTRIBUTING guide
+- **Contributing guide:** https://github.com/opengovsg/FormSG/blob/develop/CONTRIBUTING.md
+- **Why it's a good pick:** 375★ project; opened this week; labelled for newcomers; pushed to this week; has CONTRIBUTING guide
 
-## 3. A fuller README for @tensorpass/aiconnect-design
+## 7. feat(i18n): extract text from form preview and template providers, replacing simplur
 
-**tensorpass/aiconnect** · 356★ · TypeScript · score **60/100**  
-https://github.com/tensorpass/aiconnect/issues/892
+**opengovsg/FormSG** · 375★ · TypeScript · score **46/100**  
+https://github.com/opengovsg/FormSG/issues/10915
 
-- **Impact:** 1.6/10
-- **Difficulty:** **Easy** (1/5, under an hour) — labelled for newcomers; docs-only change; small, well-defined change
+- **Impact:** 1.1/10
+- **Difficulty:** **Medium** (3.0/5, about a day) — labelled for newcomers; a new feature or integration
 - **Priority:** Low (3.5/10)
 - **Repo health:** 9.7/10
 - **Status:** open — nobody has claimed it
-- **Labels:** documentation, good first issue
-- **Contributing guide:** https://github.com/tensorpass/aiconnect/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 356★ project; docs change — lower impact, great first step; opened this week; labelled for newcomers; docs-only change; small, well-defined change; pushed to this week; has CONTRIBUTING guide
-
-## 4. Rust calls on a builder chain and on facade-crate paths get no edge
-
-**repowise-dev/repowise** · 8,666★ · Python · score **55/100**  
-https://github.com/repowise-dev/repowise/issues/7838
-
-- **Impact:** 5.4/10
-- **Difficulty:** **Medium** (3.5/5, 1–2 days) — help wanted, but not marked as a beginner issue; touches many files (7 mentioned)
-- **Priority:** Low (3.5/10)
-- **Repo health:** 8.5/10
-- **Status:** open — nobody has claimed it
-- **Labels:** enhancement, help wanted
-- **Contributing guide:** https://github.com/repowise-dev/repowise/blob/main/.github/CONTRIBUTING.md
-- **Why it's a good pick:** 8,666★ project; improves features/tests/DX; opened this week; help wanted, but not marked as a beginner issue; touches many files (7 mentioned); pushed to this week; has CONTRIBUTING guide
-
-## 5. C# calls on a lambda parameter typed by the delegate it is passed to get no edge
-
-**repowise-dev/repowise** · 8,666★ · Python · score **55/100**  
-https://github.com/repowise-dev/repowise/issues/7837
-
-- **Impact:** 5.4/10
-- **Difficulty:** **Medium** (3.5/5, 1–2 days) — help wanted, but not marked as a beginner issue; touches many files (8 mentioned)
-- **Priority:** Low (3.5/10)
-- **Repo health:** 8.5/10
-- **Status:** open — nobody has claimed it
-- **Labels:** enhancement, help wanted
-- **Contributing guide:** https://github.com/repowise-dev/repowise/blob/main/.github/CONTRIBUTING.md
-- **Why it's a good pick:** 8,666★ project; improves features/tests/DX; opened this week; help wanted, but not marked as a beginner issue; touches many files (8 mentioned); pushed to this week; has CONTRIBUTING guide
-
-## 6. [UI migration] Modal
-
-**ONEARMY/community-platform** · 1,416★ · TypeScript · score **51/100**  
-https://github.com/ONEARMY/community-platform/issues/5176
-
-- **Impact:** 2.3/10
-- **Difficulty:** **Medium** (3/5, about a day) — labelled “difficulty: medium” by maintainers
-- **Priority:** Low (3.5/10)
-- **Repo health:** 10/10
-- **Status:** open — nobody has claimed it
-- **Labels:** Help wanted, Difficulty: Medium, UI Migration
-- **Contributing guide:** https://github.com/ONEARMY/community-platform/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 1,416★ project; opened this week; labelled “difficulty: medium” by maintainers; pushed to this week; has CONTRIBUTING guide
-
-## 7. [UI migration] ImageGallery
-
-**ONEARMY/community-platform** · 1,416★ · TypeScript · score **51/100**  
-https://github.com/ONEARMY/community-platform/issues/5175
-
-- **Impact:** 2.3/10
-- **Difficulty:** **Medium** (3/5, about a day) — labelled “difficulty: medium” by maintainers
-- **Priority:** Low (3.5/10)
-- **Repo health:** 10/10
-- **Status:** open — nobody has claimed it
-- **Labels:** Help wanted, Difficulty: Medium, UI Migration
-- **Contributing guide:** https://github.com/ONEARMY/community-platform/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 1,416★ project; opened this week; labelled “difficulty: medium” by maintainers; pushed to this week; has CONTRIBUTING guide
-
-## 8. Discussion: what should homepage search help readers find?
-
-**study8677/awesome-architecture** · 2,631★ · JavaScript · score **48/100**  
-https://github.com/study8677/awesome-architecture/issues/56
-
-- **Impact:** 2.8/10
-- **Difficulty:** **Medium** (3.0/5, about a day) — help wanted, but not marked as a beginner issue
-- **Priority:** Low (3.5/10)
-- **Repo health:** 8.1/10
-- **Status:** open — nobody has claimed it
-- **Labels:** help wanted
-- **Contributing guide:** https://github.com/study8677/awesome-architecture/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 2,631★ project; opened this week; help wanted, but not marked as a beginner issue; pushed to this week; has CONTRIBUTING guide
+- **Labels:** good first issue
+- **Contributing guide:** https://github.com/opengovsg/FormSG/blob/develop/CONTRIBUTING.md
+- **Why it's a good pick:** 375★ project; opened this week; labelled for newcomers; a new feature or integration; pushed to this week; has CONTRIBUTING guide
 
 ---
 Next step: pick one and ask Claude _“help me contribute to #N”_ (with the oss-issue-scout skill), or follow `skills/oss-issue-scout/references/contribution-playbook.md`.

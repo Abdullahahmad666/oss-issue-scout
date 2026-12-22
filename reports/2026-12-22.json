@@ -1,0 +1,285 @@
+[
+  {
+    "score": 71,
+    "title": "Keep Board keyboard focus scoped to cards and actions",
+    "url": "https://github.com/neomjs/neo/issues/24504",
+    "repo": "neomjs/neo",
+    "repo_url": "https://github.com/neomjs/neo",
+    "repo_description": "Neo.mjs is a self-evolving software organism: a professional end-to-end AI engineering team whose cross-model swarm inhabits live apps via Neural Link, Active Hybrid GraphRAG, DreamService, and self-healing loops.",
+    "stars": 3358,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "help wanted",
+      "good first issue",
+      "ai",
+      "core",
+      "accessibility"
+    ],
+    "created_at": "2026-12-22T05:29:52Z",
+    "comments": 0,
+    "impact": 5.6,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md",
+    "reasons": [
+      "3,358\u2605 project",
+      "fixes a real problem (accessibility, bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 69,
+    "title": "Provide precise click and tap card placement in Boards",
+    "url": "https://github.com/neomjs/neo/issues/24503",
+    "repo": "neomjs/neo",
+    "repo_url": "https://github.com/neomjs/neo",
+    "repo_description": "Neo.mjs is a self-evolving software organism: a professional end-to-end AI engineering team whose cross-model swarm inhabits live apps via Neural Link, Active Hybrid GraphRAG, DreamService, and self-healing loops.",
+    "stars": 3358,
+    "language": "JavaScript",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue",
+      "ai",
+      "core",
+      "accessibility"
+    ],
+    "created_at": "2026-12-22T05:29:45Z",
+    "comments": 0,
+    "impact": 5.6,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md",
+    "reasons": [
+      "3,358\u2605 project",
+      "fixes a real problem (accessibility)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 66,
+    "title": "Guia \"quanto a IA custa\", pelas telas e sem SQL",
+    "url": "https://github.com/melgarafael/DeskcommCRM/issues/6841",
+    "repo": "melgarafael/DeskcommCRM",
+    "repo_url": "https://github.com/melgarafael/DeskcommCRM",
+    "repo_description": "Open-source AI sales OS \u2014 self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk & Intercom for any business that sells by chat. MCP-ready, multi-tenant, LGPD.",
+    "stars": 5788,
+    "language": "TypeScript",
+    "labels": [
+      "documentation",
+      "good first issue",
+      "area/docs"
+    ],
+    "created_at": "2026-12-22T05:17:07Z",
+    "comments": 0,
+    "impact": 4.0,
+    "complexity": 1.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "docs-only change"
+    ],
+    "effort_estimate": "about an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/melgarafael/DeskcommCRM/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "5,788\u2605 project",
+      "docs change \u2014 lower impact, great first step",
+      "opened this week",
+      "labelled for newcomers",
+      "docs-only change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 52,
+    "title": "MCP: a host guide for Paradev workspaces",
+    "url": "https://github.com/mirabase/mirabase/issues/415",
+    "repo": "mirabase/mirabase",
+    "repo_url": "https://github.com/mirabase/mirabase",
+    "repo_description": "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.",
+    "stars": 1171,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue",
+      "help wanted",
+      "area/docs",
+      "area/mcp",
+      "type/docs"
+    ],
+    "created_at": "2026-12-22T09:31:29Z",
+    "comments": 0,
+    "impact": 2.1,
+    "complexity": 2.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "a full guide to write"
+    ],
+    "effort_estimate": "half a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,171\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "a full guide to write",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 52,
+    "title": "MCP: a host guide for OpenClaw",
+    "url": "https://github.com/mirabase/mirabase/issues/414",
+    "repo": "mirabase/mirabase",
+    "repo_url": "https://github.com/mirabase/mirabase",
+    "repo_description": "An open-source context system for AI agents and teams. Agentic Dropbox with memory and more: people and agents share versioned files and knowledge, and each agent gets cited context for its task.",
+    "stars": 1171,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue",
+      "help wanted",
+      "area/docs",
+      "area/mcp",
+      "type/docs"
+    ],
+    "created_at": "2026-12-22T09:31:22Z",
+    "comments": 0,
+    "impact": 2.1,
+    "complexity": 2.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "a full guide to write"
+    ],
+    "effort_estimate": "half a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,171\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "a full guide to write",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 52,
+    "title": "feat(i18n): extract text from response download button and completion screen, replacing simplur",
+    "url": "https://github.com/opengovsg/FormSG/issues/10916",
+    "repo": "opengovsg/FormSG",
+    "repo_url": "https://github.com/opengovsg/FormSG",
+    "repo_description": "Form builder for the Singapore Government",
+    "stars": 375,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue"
+    ],
+    "created_at": "2026-12-22T06:11:53Z",
+    "comments": 1,
+    "impact": 1.1,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/opengovsg/FormSG/blob/develop/CONTRIBUTING.md",
+    "reasons": [
+      "375\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 46,
+    "title": "feat(i18n): extract text from form preview and template providers, replacing simplur",
+    "url": "https://github.com/opengovsg/FormSG/issues/10915",
+    "repo": "opengovsg/FormSG",
+    "repo_url": "https://github.com/opengovsg/FormSG",
+    "repo_description": "Form builder for the Singapore Government",
+    "stars": 375,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue"
+    ],
+    "created_at": "2026-12-22T06:11:51Z",
+    "comments": 1,
+    "impact": 1.1,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "a new feature or integration"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/opengovsg/FormSG/blob/develop/CONTRIBUTING.md",
+    "reasons": [
+      "375\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "a new feature or integration",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
