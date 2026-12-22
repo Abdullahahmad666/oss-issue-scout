@@ -1,0 +1,259 @@
+[
+  {
+    "score": 78,
+    "title": "[Bug]: Replace fixed setTimeout race in test/preview.test.mjs stop-drain test with deterministic signal files",
+    "url": "https://github.com/tt-a1i/archify/issues/2084",
+    "repo": "tt-a1i/archify",
+    "repo_url": "https://github.com/tt-a1i/archify",
+    "repo_description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+    "stars": 113334,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "help wanted",
+      "good first issue",
+      "ready-for-agent",
+      "accepted"
+    ],
+    "created_at": "2026-12-22T14:38:13Z",
+    "comments": 0,
+    "impact": 8.5,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/tt-a1i/archify/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "113,334\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 78,
+    "title": "[Bug]: Route receipt-only archify_compare publish errors through compareOutputFailure in MCP server",
+    "url": "https://github.com/tt-a1i/archify/issues/2080",
+    "repo": "tt-a1i/archify",
+    "repo_url": "https://github.com/tt-a1i/archify",
+    "repo_description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+    "stars": 113334,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "help wanted",
+      "good first issue",
+      "ready-for-agent",
+      "accepted"
+    ],
+    "created_at": "2026-12-22T14:38:00Z",
+    "comments": 0,
+    "impact": 8.5,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/tt-a1i/archify/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "113,334\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 71,
+    "title": "Shallow-merge Accordion fields config and guard missing vdom on update",
+    "url": "https://github.com/neomjs/neo/issues/24594",
+    "repo": "neomjs/neo",
+    "repo_url": "https://github.com/neomjs/neo",
+    "repo_description": "Neo.mjs is a self-evolving software organism: a professional end-to-end AI engineering team whose cross-model swarm inhabits live apps via Neural Link, Active Hybrid GraphRAG, DreamService, and self-healing loops.",
+    "stars": 3358,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "help wanted",
+      "good first issue",
+      "ai"
+    ],
+    "created_at": "2026-12-22T16:37:59Z",
+    "comments": 0,
+    "impact": 5.6,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md",
+    "reasons": [
+      "3,358\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 70,
+    "title": "8 languages to Rust: mismatched types",
+    "url": "https://github.com/CrossGL/crosstl/issues/5440",
+    "repo": "CrossGL/crosstl",
+    "repo_url": "https://github.com/CrossGL/crosstl",
+    "repo_description": "Translate GPU shaders and compute kernels between GLSL, HLSL, Metal, SPIR-V, Slang, CUDA and HIP, and to WGSL, through the CrossGL IR",
+    "stars": 2627,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "help wanted",
+      "area:codegen",
+      "backend:rust",
+      "priority:high",
+      "effort:medium",
+      "automated"
+    ],
+    "created_at": "2026-12-22T17:07:20Z",
+    "comments": 0,
+    "impact": 5.3,
+    "complexity": 3,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "labelled \u201ceffort:medium\u201d by maintainers"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 10,
+    "priority_label": "High",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/CrossGL/crosstl/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,627\u2605 project",
+      "fixes a real problem (bug)",
+      "marked high priority",
+      "on milestone \u201cEvery language pair\u201d",
+      "opened this week",
+      "labelled \u201ceffort:medium\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 70,
+    "title": "Slang to WGSL: on vulkan-lavapipe as SPIR-V from slangc and naga, the translation binds other resources than the\u2026",
+    "url": "https://github.com/CrossGL/crosstl/issues/5435",
+    "repo": "CrossGL/crosstl",
+    "repo_url": "https://github.com/CrossGL/crosstl",
+    "repo_description": "Translate GPU shaders and compute kernels between GLSL, HLSL, Metal, SPIR-V, Slang, CUDA and HIP, and to WGSL, through the CrossGL IR",
+    "stars": 2627,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "help wanted",
+      "area:codegen",
+      "backend:wgsl",
+      "priority:high",
+      "effort:medium",
+      "automated"
+    ],
+    "created_at": "2026-12-22T17:07:14Z",
+    "comments": 0,
+    "impact": 5.3,
+    "complexity": 3,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "labelled \u201ceffort:medium\u201d by maintainers"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 10,
+    "priority_label": "High",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/CrossGL/crosstl/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,627\u2605 project",
+      "fixes a real problem (bug)",
+      "marked high priority",
+      "on milestone \u201cEvery language pair\u201d",
+      "opened this week",
+      "labelled \u201ceffort:medium\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 68,
+    "title": "Document remaining undocumented src/ .fire() events with JSDoc @event tags",
+    "url": "https://github.com/neomjs/neo/issues/24577",
+    "repo": "neomjs/neo",
+    "repo_url": "https://github.com/neomjs/neo",
+    "repo_description": "Neo.mjs is a self-evolving software organism: a professional end-to-end AI engineering team whose cross-model swarm inhabits live apps via Neural Link, Active Hybrid GraphRAG, DreamService, and self-healing loops.",
+    "stars": 3358,
+    "language": "JavaScript",
+    "labels": [
+      "documentation",
+      "enhancement",
+      "help wanted",
+      "good first issue",
+      "ai"
+    ],
+    "created_at": "2026-12-22T14:18:03Z",
+    "comments": 0,
+    "impact": 4.6,
+    "complexity": 1.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "small, well-defined change",
+      "touches many files (17 mentioned)"
+    ],
+    "effort_estimate": "about an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md",
+    "reasons": [
+      "3,358\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "small, well-defined change",
+      "touches many files (17 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
