@@ -1,0 +1,158 @@
+[
+  {
+    "score": 61,
+    "title": "Guira Cuckoo",
+    "url": "https://github.com/arnegiacomo/fugleramme/issues/503",
+    "repo": "arnegiacomo/fugleramme",
+    "repo_url": "https://github.com/arnegiacomo/fugleramme",
+    "repo_description": "Bird frame for Raspberry Pi or your homelab - real-time bird detection by audio, fully local AI, rendered as real, hand-cut 1800s bird illustrations. On an e-ink panel, a TV, or any screen.",
+    "stars": 4229,
+    "language": "Python",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "artwork"
+    ],
+    "created_at": "2026-12-23T17:06:12Z",
+    "comments": 0,
+    "impact": 3.3,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/arnegiacomo/fugleramme/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "4,229\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 61,
+    "title": "Smooth-billed Ani",
+    "url": "https://github.com/arnegiacomo/fugleramme/issues/502",
+    "repo": "arnegiacomo/fugleramme",
+    "repo_url": "https://github.com/arnegiacomo/fugleramme",
+    "repo_description": "Bird frame for Raspberry Pi or your homelab - real-time bird detection by audio, fully local AI, rendered as real, hand-cut 1800s bird illustrations. On an e-ink panel, a TV, or any screen.",
+    "stars": 4229,
+    "language": "Python",
+    "labels": [
+      "help wanted",
+      "good first issue",
+      "artwork"
+    ],
+    "created_at": "2026-12-23T17:06:11Z",
+    "comments": 0,
+    "impact": 3.3,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/arnegiacomo/fugleramme/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "4,229\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 51,
+    "title": "Translate the shared TUI pagination label",
+    "url": "https://github.com/EschatiaLabs/reevesagents/issues/676",
+    "repo": "EschatiaLabs/reevesagents",
+    "repo_url": "https://github.com/EschatiaLabs/reevesagents",
+    "repo_description": "Run Claude Code, Codex, Kimi, OpenCode, Hermes and 22 other coding agents side by side, from the CLI, TUI, Web UI or MCP.",
+    "stars": 414,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "tui",
+      "i18n"
+    ],
+    "created_at": "2026-12-23T15:20:49Z",
+    "comments": 0,
+    "impact": 2.7,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/reevesagents/blob/master/.github/CONTRIBUTING.md",
+    "reasons": [
+      "414\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 51,
+    "title": "Add JSON output to the main attach and detach commands",
+    "url": "https://github.com/EschatiaLabs/reevesagents/issues/675",
+    "repo": "EschatiaLabs/reevesagents",
+    "repo_url": "https://github.com/EschatiaLabs/reevesagents",
+    "repo_description": "Run Claude Code, Codex, Kimi, OpenCode, Hermes and 22 other coding agents side by side, from the CLI, TUI, Web UI or MCP.",
+    "stars": 414,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "cli",
+      "mcp"
+    ],
+    "created_at": "2026-12-23T15:20:47Z",
+    "comments": 0,
+    "impact": 2.7,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/reevesagents/blob/master/.github/CONTRIBUTING.md",
+    "reasons": [
+      "414\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
