@@ -1,99 +1,84 @@
-# 🎯 Open-source issue picks — 2026-12-22
+# 🎯 Open-source issue picks — 2026-12-23
 
 languages: **python, typescript, javascript** · labels: good first issue, help wanted · repos ≥ 300★ · opened in last 30 days · sorted by score
 
 | # | Score | Issue | Repo | Impact | Difficulty | Priority | Health |
 |---|---|---|---|---|---|---|---|
-| 1 | **78** | [[Bug]: Replace fixed setTimeout race in test/preview.test…](https://github.com/tt-a1i/archify/issues/2084) | tt-a1i/archify (113,334★) | 8.5/10 | Easy | Medium | 8.7/10 |
-| 2 | **78** | [[Bug]: Route receipt-only archify_compare publish errors …](https://github.com/tt-a1i/archify/issues/2080) | tt-a1i/archify (113,334★) | 8.5/10 | Easy | Medium | 8.7/10 |
-| 3 | **71** | [Shallow-merge Accordion fields config and guard missing v…](https://github.com/neomjs/neo/issues/24594) | neomjs/neo (3,358★) | 5.6/10 | Easy | Medium | 10/10 |
-| 4 | **70** | [8 languages to Rust: mismatched types](https://github.com/CrossGL/crosstl/issues/5440) | CrossGL/crosstl (2,627★) | 5.3/10 | Medium | High | 9.7/10 |
-| 5 | **70** | [Slang to WGSL: on vulkan-lavapipe as SPIR-V from slangc a…](https://github.com/CrossGL/crosstl/issues/5435) | CrossGL/crosstl (2,627★) | 5.3/10 | Medium | High | 9.7/10 |
-| 6 | **68** | [Document remaining undocumented src/ .fire() events with …](https://github.com/neomjs/neo/issues/24577) | neomjs/neo (3,358★) | 4.6/10 | Easy | Low | 10/10 |
+| 1 | **55** | [[Feature] List only active background jobs with /jobs run…](https://github.com/Nano-Collective/nanocoder/issues/2857) | Nano-Collective/nanocoder (2,616★) | 4.3/10 | Medium | Low | 8.7/10 |
+| 2 | **55** | [[Feature] Sort storage entries by size in nanocoder storage](https://github.com/Nano-Collective/nanocoder/issues/2852) | Nano-Collective/nanocoder (2,616★) | 4.3/10 | Medium | Low | 8.7/10 |
+| 3 | **49** | [v0.7.0 · Qwen Live should discard stale goals after Stop,…](https://github.com/Valen-Team/open-skydive/issues/223) | Valen-Team/open-skydive (649★) | 4.1/10 | Medium | Medium | 6.0/10 |
+| 4 | **49** | [[SGLive] Good first tasks: five small, independent fixes](https://github.com/sgl-project/sglang-omni/issues/5652) | sgl-project/sglang-omni (2,360★) | 4.1/10 | Medium | Low | 8.2/10 |
+| 5 | **34** | [v0.7.0 · Measure interruption and recovery with real Mand…](https://github.com/Valen-Team/open-skydive/issues/226) | Valen-Team/open-skydive (649★) | 3.1/10 | Hard | Low | 6.0/10 |
 
-## 1. [Bug]: Replace fixed setTimeout race in test/preview.test.mjs stop-drain test with deterministic signal files
+## 1. [Feature] List only active background jobs with /jobs running
 
-**tt-a1i/archify** · 113,334★ · JavaScript · score **78/100**  
-https://github.com/tt-a1i/archify/issues/2084
+**Nano-Collective/nanocoder** · 2,616★ · TypeScript · score **55/100**  
+https://github.com/Nano-Collective/nanocoder/issues/2857
 
-- **Impact:** 8.5/10
-- **Difficulty:** **Easy** (2.0/5, 1–3 hours) — labelled for newcomers
-- **Priority:** Medium (5.0/10)
-- **Repo health:** 8.7/10
-- **Status:** open — nobody has claimed it
-- **Labels:** bug, help wanted, good first issue, ready-for-agent, accepted
-- **Contributing guide:** https://github.com/tt-a1i/archify/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 113,334★ project; fixes a real problem (bug); opened this week; labelled for newcomers; pushed to this week; has CONTRIBUTING guide
-
-## 2. [Bug]: Route receipt-only archify_compare publish errors through compareOutputFailure in MCP server
-
-**tt-a1i/archify** · 113,334★ · JavaScript · score **78/100**  
-https://github.com/tt-a1i/archify/issues/2080
-
-- **Impact:** 8.5/10
-- **Difficulty:** **Easy** (2.0/5, 1–3 hours) — labelled for newcomers
-- **Priority:** Medium (5.0/10)
-- **Repo health:** 8.7/10
-- **Status:** open — nobody has claimed it
-- **Labels:** bug, help wanted, good first issue, ready-for-agent, accepted
-- **Contributing guide:** https://github.com/tt-a1i/archify/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 113,334★ project; fixes a real problem (bug); opened this week; labelled for newcomers; pushed to this week; has CONTRIBUTING guide
-
-## 3. Shallow-merge Accordion fields config and guard missing vdom on update
-
-**neomjs/neo** · 3,358★ · JavaScript · score **71/100**  
-https://github.com/neomjs/neo/issues/24594
-
-- **Impact:** 5.6/10
-- **Difficulty:** **Easy** (2.0/5, 1–3 hours) — labelled for newcomers
-- **Priority:** Medium (5.0/10)
-- **Repo health:** 10/10
-- **Status:** open — nobody has claimed it
-- **Labels:** bug, help wanted, good first issue, ai
-- **Contributing guide:** https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md
-- **Why it's a good pick:** 3,358★ project; fixes a real problem (bug); opened this week; labelled for newcomers; pushed to this week; has CONTRIBUTING guide
-
-## 4. 8 languages to Rust: mismatched types
-
-**CrossGL/crosstl** · 2,627★ · Python · score **70/100**  
-https://github.com/CrossGL/crosstl/issues/5440
-
-- **Impact:** 5.3/10
-- **Difficulty:** **Medium** (3/5, about a day) — labelled “effort:medium” by maintainers
-- **Priority:** High (10/10)
-- **Repo health:** 9.7/10
-- **Status:** open — nobody has claimed it
-- **Labels:** bug, help wanted, area:codegen, backend:rust, priority:high, effort:medium, automated
-- **Contributing guide:** https://github.com/CrossGL/crosstl/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 2,627★ project; fixes a real problem (bug); marked high priority; on milestone “Every language pair”; opened this week; labelled “effort:medium” by maintainers; pushed to this week; has CONTRIBUTING guide
-
-## 5. Slang to WGSL: on vulkan-lavapipe as SPIR-V from slangc and naga, the translation binds other resources than the…
-
-**CrossGL/crosstl** · 2,627★ · Python · score **70/100**  
-https://github.com/CrossGL/crosstl/issues/5435
-
-- **Impact:** 5.3/10
-- **Difficulty:** **Medium** (3/5, about a day) — labelled “effort:medium” by maintainers
-- **Priority:** High (10/10)
-- **Repo health:** 9.7/10
-- **Status:** open — nobody has claimed it
-- **Labels:** bug, help wanted, area:codegen, backend:wgsl, priority:high, effort:medium, automated
-- **Contributing guide:** https://github.com/CrossGL/crosstl/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 2,627★ project; fixes a real problem (bug); marked high priority; on milestone “Every language pair”; opened this week; labelled “effort:medium” by maintainers; pushed to this week; has CONTRIBUTING guide
-
-## 6. Document remaining undocumented src/ .fire() events with JSDoc @event tags
-
-**neomjs/neo** · 3,358★ · JavaScript · score **68/100**  
-https://github.com/neomjs/neo/issues/24577
-
-- **Impact:** 4.6/10
-- **Difficulty:** **Easy** (1.5/5, about an hour) — labelled for newcomers; small, well-defined change; touches many files (17 mentioned)
+- **Impact:** 4.3/10
+- **Difficulty:** **Medium** (3.0/5, about a day) — labelled for newcomers; a new feature or integration
 - **Priority:** Low (3.5/10)
-- **Repo health:** 10/10
+- **Repo health:** 8.7/10
 - **Status:** open — nobody has claimed it
-- **Labels:** documentation, enhancement, help wanted, good first issue, ai
-- **Contributing guide:** https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md
-- **Why it's a good pick:** 3,358★ project; improves features/tests/DX; opened this week; labelled for newcomers; small, well-defined change; touches many files (17 mentioned); pushed to this week; has CONTRIBUTING guide
+- **Labels:** enhancement, good first issue, area:tui
+- **Contributing guide:** https://github.com/Nano-Collective/nanocoder/blob/main/CONTRIBUTING.md
+- **Why it's a good pick:** 2,616★ project; improves features/tests/DX; opened this week; labelled for newcomers; a new feature or integration; pushed to this week; has CONTRIBUTING guide
+
+## 2. [Feature] Sort storage entries by size in nanocoder storage
+
+**Nano-Collective/nanocoder** · 2,616★ · TypeScript · score **55/100**  
+https://github.com/Nano-Collective/nanocoder/issues/2852
+
+- **Impact:** 4.3/10
+- **Difficulty:** **Medium** (3.0/5, about a day) — labelled for newcomers; a new feature or integration
+- **Priority:** Low (3.5/10)
+- **Repo health:** 8.7/10
+- **Status:** open — nobody has claimed it
+- **Labels:** enhancement, good first issue, area:cli
+- **Contributing guide:** https://github.com/Nano-Collective/nanocoder/blob/main/CONTRIBUTING.md
+- **Why it's a good pick:** 2,616★ project; improves features/tests/DX; opened this week; labelled for newcomers; a new feature or integration; pushed to this week; has CONTRIBUTING guide
+
+## 3. v0.7.0 · Qwen Live should discard stale goals after Stop, screen sharing changes and corrections
+
+**Valen-Team/open-skydive** · 649★ · JavaScript · score **49/100**  
+https://github.com/Valen-Team/open-skydive/issues/223
+
+- **Impact:** 4.1/10
+- **Difficulty:** **Medium** (3.0/5, about a day) — help wanted, but not marked as a beginner issue
+- **Priority:** Medium (5.0/10)
+- **Repo health:** 6.0/10
+- **Status:** open — nobody has claimed it
+- **Labels:** bug, help wanted
+- **Contributing guide:** none found — follow the general playbook
+- **Why it's a good pick:** 649★ project; fixes a real problem (bug); opened this week; help wanted, but not marked as a beginner issue; pushed to this week
+
+## 4. [SGLive] Good first tasks: five small, independent fixes
+
+**sgl-project/sglang-omni** · 2,360★ · Python · score **49/100**  
+https://github.com/sgl-project/sglang-omni/issues/5652
+
+- **Impact:** 4.1/10
+- **Difficulty:** **Medium** (3.5/5, 1–2 days) — labelled for newcomers; performance / low-level work
+- **Priority:** Low (3.5/10)
+- **Repo health:** 8.2/10
+- **Status:** open — nobody has claimed it
+- **Labels:** good first issue, help wanted
+- **Contributing guide:** https://github.com/sgl-project/sglang-omni/blob/main/CONTRIBUTING.md
+- **Why it's a good pick:** 2,360★ project; 7 users upvoted it; opened this week; labelled for newcomers; performance / low-level work; pushed to this week; has CONTRIBUTING guide
+
+## 5. v0.7.0 · Measure interruption and recovery with real Mandarin and English speech
+
+**Valen-Team/open-skydive** · 649★ · JavaScript · score **34/100**  
+https://github.com/Valen-Team/open-skydive/issues/226
+
+- **Impact:** 3.1/10
+- **Difficulty:** **Hard** (4.5/5, about a week) — help wanted, but not marked as a beginner issue; performance / low-level work
+- **Priority:** Low (3.5/10)
+- **Repo health:** 6.0/10
+- **Status:** open — nobody has claimed it
+- **Labels:** enhancement, help wanted
+- **Contributing guide:** none found — follow the general playbook
+- **Why it's a good pick:** 649★ project; improves features/tests/DX; opened this week; help wanted, but not marked as a beginner issue; performance / low-level work; pushed to this week
 
 ---
 Next step: pick one and ask Claude _“help me contribute to #N”_ (with the oss-issue-scout skill), or follow `skills/oss-issue-scout/references/contribution-playbook.md`.

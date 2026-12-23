@@ -1,0 +1,200 @@
+[
+  {
+    "score": 55,
+    "title": "[Feature] List only active background jobs with /jobs running",
+    "url": "https://github.com/Nano-Collective/nanocoder/issues/2857",
+    "repo": "Nano-Collective/nanocoder",
+    "repo_url": "https://github.com/Nano-Collective/nanocoder",
+    "repo_description": "An open coding agent for your terminal, built by a community collective rather than a company. Bring your own model, keep your code on your machine, and owe nothing to anyone.",
+    "stars": 2616,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "good first issue",
+      "area:tui"
+    ],
+    "created_at": "2026-12-23T09:35:28Z",
+    "comments": 0,
+    "impact": 4.3,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "a new feature or integration"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/Nano-Collective/nanocoder/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,616\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "a new feature or integration",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 55,
+    "title": "[Feature] Sort storage entries by size in nanocoder storage",
+    "url": "https://github.com/Nano-Collective/nanocoder/issues/2852",
+    "repo": "Nano-Collective/nanocoder",
+    "repo_url": "https://github.com/Nano-Collective/nanocoder",
+    "repo_description": "An open coding agent for your terminal, built by a community collective rather than a company. Bring your own model, keep your code on your machine, and owe nothing to anyone.",
+    "stars": 2616,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "good first issue",
+      "area:cli"
+    ],
+    "created_at": "2026-12-23T09:35:13Z",
+    "comments": 0,
+    "impact": 4.3,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "a new feature or integration"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/Nano-Collective/nanocoder/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,616\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "a new feature or integration",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 49,
+    "title": "v0.7.0 \u00b7 Qwen Live should discard stale goals after Stop, screen sharing changes and corrections",
+    "url": "https://github.com/Valen-Team/open-skydive/issues/223",
+    "repo": "Valen-Team/open-skydive",
+    "repo_url": "https://github.com/Valen-Team/open-skydive",
+    "repo_description": "Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux. Steer and annotate your desktop by voice or text with local ASR, OCR and click approval.",
+    "stars": 649,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "help wanted"
+    ],
+    "created_at": "2026-12-23T06:04:07Z",
+    "comments": 0,
+    "impact": 4.1,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 6.0,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": null,
+    "reasons": [
+      "649\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week"
+    ]
+  },
+  {
+    "score": 49,
+    "title": "[SGLive] Good first tasks: five small, independent fixes",
+    "url": "https://github.com/sgl-project/sglang-omni/issues/5652",
+    "repo": "sgl-project/sglang-omni",
+    "repo_url": "https://github.com/sgl-project/sglang-omni",
+    "repo_description": "High Performance Serving Runtime For Interactive Super Intelligence System",
+    "stars": 2360,
+    "language": "Python",
+    "labels": [
+      "good first issue",
+      "help wanted"
+    ],
+    "created_at": "2026-12-23T09:04:25Z",
+    "comments": 0,
+    "impact": 4.1,
+    "complexity": 3.5,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "performance / low-level work"
+    ],
+    "effort_estimate": "1\u20132 days",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.2,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/sgl-project/sglang-omni/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,360\u2605 project",
+      "7 users upvoted it",
+      "opened this week",
+      "labelled for newcomers",
+      "performance / low-level work",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 34,
+    "title": "v0.7.0 \u00b7 Measure interruption and recovery with real Mandarin and English speech",
+    "url": "https://github.com/Valen-Team/open-skydive/issues/226",
+    "repo": "Valen-Team/open-skydive",
+    "repo_url": "https://github.com/Valen-Team/open-skydive",
+    "repo_description": "Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux. Steer and annotate your desktop by voice or text with local ASR, OCR and click approval.",
+    "stars": 649,
+    "language": "JavaScript",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ],
+    "created_at": "2026-12-23T06:04:14Z",
+    "comments": 0,
+    "impact": 3.1,
+    "complexity": 4.5,
+    "difficulty": "hard",
+    "complexity_label": "Hard",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work"
+    ],
+    "effort_estimate": "about a week",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 6.0,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": null,
+    "reasons": [
+      "649\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work",
+      "pushed to this week"
+    ]
+  }
+]
