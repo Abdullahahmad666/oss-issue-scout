@@ -1,0 +1,273 @@
+[
+  {
+    "score": 69,
+    "title": "Configura\u00e7\u00f5es \u203a Tags em ingl\u00eas: quatro mensagens de erro ficam em portugu\u00eas",
+    "url": "https://github.com/melgarafael/DeskcommCRM/issues/7092",
+    "repo": "melgarafael/DeskcommCRM",
+    "repo_url": "https://github.com/melgarafael/DeskcommCRM",
+    "repo_description": "Open-source AI sales OS \u2014 self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk & Intercom for any business that sells by chat. MCP-ready, multi-tenant, LGPD.",
+    "stars": 5810,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "area/ui"
+    ],
+    "created_at": "2026-12-24T17:31:05Z",
+    "comments": 0,
+    "impact": 6.0,
+    "complexity": 2.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "touches many files (8 mentioned)"
+    ],
+    "effort_estimate": "half a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/melgarafael/DeskcommCRM/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "5,810\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "touches many files (8 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 69,
+    "title": "Conversas em ingl\u00eas: o tamanho do documento sai no formato brasileiro (40,6 KB)",
+    "url": "https://github.com/melgarafael/DeskcommCRM/issues/7091",
+    "repo": "melgarafael/DeskcommCRM",
+    "repo_url": "https://github.com/melgarafael/DeskcommCRM",
+    "repo_description": "Open-source AI sales OS \u2014 self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk & Intercom for any business that sells by chat. MCP-ready, multi-tenant, LGPD.",
+    "stars": 5810,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "area/ui"
+    ],
+    "created_at": "2026-12-24T17:31:01Z",
+    "comments": 1,
+    "impact": 6.0,
+    "complexity": 2.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "touches many files (12 mentioned)"
+    ],
+    "effort_estimate": "half a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/melgarafael/DeskcommCRM/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "5,810\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "touches many files (12 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 67,
+    "title": "BUG: a ragged airfoil curve raises NumPy's ValueError instead of StochasticValueError",
+    "url": "https://github.com/RocketPy-Team/RocketPy/issues/1327",
+    "repo": "RocketPy-Team/RocketPy",
+    "repo_url": "https://github.com/RocketPy-Team/RocketPy",
+    "repo_description": "Next generation High-Power Rocketry 6-DOF Trajectory Simulation",
+    "stars": 1206,
+    "language": "Python",
+    "labels": [
+      "Bug",
+      "Good first issue",
+      "Monte Carlo"
+    ],
+    "created_at": "2026-12-24T17:14:14Z",
+    "comments": 0,
+    "impact": 4.7,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/RocketPy-Team/RocketPy/blob/master/.github/CONTRIBUTING.md",
+    "reasons": [
+      "1,206\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 64,
+    "title": "Preserve Protobuf RPC package scope when the package declaration follows a service",
+    "url": "https://github.com/study8677/repobrain/issues/456",
+    "repo": "study8677/repobrain",
+    "repo_url": "https://github.com/study8677/repobrain",
+    "repo_description": "Local code context for AI coding agents. Trace HTTP, gRPC and event dependencies across Git repos in one query. Works with Codex, Claude Code and MCP.",
+    "stars": 1384,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-24T17:31:49Z",
+    "comments": 0,
+    "impact": 4.8,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/study8677/repobrain/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,384\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 52,
+    "title": "feat(i18n): extract text from Address, Attachment, Image and phone number inputs",
+    "url": "https://github.com/opengovsg/FormSG/issues/10972",
+    "repo": "opengovsg/FormSG",
+    "repo_url": "https://github.com/opengovsg/FormSG",
+    "repo_description": "Form builder for the Singapore Government",
+    "stars": 375,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue"
+    ],
+    "created_at": "2026-12-24T17:32:15Z",
+    "comments": 1,
+    "impact": 1.1,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/opengovsg/FormSG/blob/develop/CONTRIBUTING.md",
+    "reasons": [
+      "375\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 52,
+    "title": "feat(i18n): extract text from Radio, Checkbox, Yes/No and Rating fields",
+    "url": "https://github.com/opengovsg/FormSG/issues/10971",
+    "repo": "opengovsg/FormSG",
+    "repo_url": "https://github.com/opengovsg/FormSG",
+    "repo_description": "Form builder for the Singapore Government",
+    "stars": 375,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue"
+    ],
+    "created_at": "2026-12-24T17:32:12Z",
+    "comments": 1,
+    "impact": 1.1,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/opengovsg/FormSG/blob/develop/CONTRIBUTING.md",
+    "reasons": [
+      "375\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 40,
+    "title": "v2: independent adoption, multi-GPU DDP parity, and CUDA/AMP verification",
+    "url": "https://github.com/HappyFox001/CleanJepa/issues/288",
+    "repo": "HappyFox001/CleanJepa",
+    "repo_url": "https://github.com/HappyFox001/CleanJepa",
+    "repo_description": "Clean, minimal, pure-PyTorch JEPA & latent world models (LeWM, LpWM, I-JEPA, V-JEPA, DINO-WM) for ML researchers \u2014 zero framework bloat.",
+    "stars": 808,
+    "language": "Python",
+    "labels": [
+      "help wanted",
+      "correctness",
+      "tooling"
+    ],
+    "created_at": "2026-12-24T17:33:23Z",
+    "comments": 0,
+    "impact": 1.8,
+    "complexity": 4.5,
+    "difficulty": "hard",
+    "complexity_label": "Hard",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work"
+    ],
+    "effort_estimate": "about a week",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/HappyFox001/CleanJepa/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "808\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
