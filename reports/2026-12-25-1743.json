@@ -1,0 +1,243 @@
+[
+  {
+    "score": 71,
+    "title": "manager.DomEvent omits priority from eventConfigKeys and drops local",
+    "url": "https://github.com/neomjs/neo/issues/24870",
+    "repo": "neomjs/neo",
+    "repo_url": "https://github.com/neomjs/neo",
+    "repo_description": "Neo.mjs is a self-evolving software organism: a professional end-to-end AI engineering team whose cross-model swarm inhabits live apps via Neural Link, Active Hybrid GraphRAG, DreamService, and self-healing loops.",
+    "stars": 3361,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "help wanted",
+      "good first issue",
+      "ai",
+      "core"
+    ],
+    "created_at": "2026-12-25T17:32:56Z",
+    "comments": 0,
+    "impact": 5.6,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md",
+    "reasons": [
+      "3,361\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 66,
+    "title": "Agente de voz: clicar no nome de tr\u00eas campos do editor n\u00e3o leva ao campo",
+    "url": "https://github.com/melgarafael/DeskcommCRM/issues/7149",
+    "repo": "melgarafael/DeskcommCRM",
+    "repo_url": "https://github.com/melgarafael/DeskcommCRM",
+    "repo_description": "Open-source AI sales OS \u2014 self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk & Intercom for any business that sells by chat. MCP-ready, multi-tenant, LGPD.",
+    "stars": 5819,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "good first issue",
+      "area/ui"
+    ],
+    "created_at": "2026-12-25T17:30:53Z",
+    "comments": 0,
+    "impact": 5.0,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/melgarafael/DeskcommCRM/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "5,819\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 66,
+    "title": "Roteador de IA: clicar no nome dos campos da inten\u00e7\u00e3o n\u00e3o leva ao campo",
+    "url": "https://github.com/melgarafael/DeskcommCRM/issues/7148",
+    "repo": "melgarafael/DeskcommCRM",
+    "repo_url": "https://github.com/melgarafael/DeskcommCRM",
+    "repo_description": "Open-source AI sales OS \u2014 self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk & Intercom for any business that sells by chat. MCP-ready, multi-tenant, LGPD.",
+    "stars": 5819,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "good first issue",
+      "area/ui"
+    ],
+    "created_at": "2026-12-25T17:30:48Z",
+    "comments": 0,
+    "impact": 5.0,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/melgarafael/DeskcommCRM/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "5,819\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 62,
+    "title": "Burn down class-summary-first in apps/portal",
+    "url": "https://github.com/neomjs/neo/issues/24798",
+    "repo": "neomjs/neo",
+    "repo_url": "https://github.com/neomjs/neo",
+    "repo_description": "Neo.mjs is a self-evolving software organism: a professional end-to-end AI engineering team whose cross-model swarm inhabits live apps via Neural Link, Active Hybrid GraphRAG, DreamService, and self-healing loops.",
+    "stars": 3361,
+    "language": "JavaScript",
+    "labels": [
+      "documentation",
+      "enhancement",
+      "help wanted",
+      "good first issue",
+      "ai",
+      "apps"
+    ],
+    "created_at": "2026-12-25T13:12:28Z",
+    "comments": 0,
+    "impact": 4.6,
+    "complexity": 2.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "touches many files (8 mentioned)"
+    ],
+    "effort_estimate": "half a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md",
+    "reasons": [
+      "3,361\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "touches many files (8 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 51,
+    "title": "Run the agent's model inside openSkydive, with no Ollama or LM Studio",
+    "url": "https://github.com/ThinkFlowLab/openSkydive/issues/633",
+    "repo": "ThinkFlowLab/openSkydive",
+    "repo_url": "https://github.com/ThinkFlowLab/openSkydive",
+    "repo_description": "Open-source alternative to OpenAI Skydive. Control your desktop by voice, text or MCP with any model. macOS, Windows and Linux.",
+    "stars": 368,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ],
+    "created_at": "2026-12-25T17:34:44Z",
+    "comments": 0,
+    "impact": 2.6,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/ThinkFlowLab/openSkydive/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "368\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 42,
+    "title": "Use a speech model on your own SGLang-Omni server as live voice",
+    "url": "https://github.com/ThinkFlowLab/openSkydive/issues/632",
+    "repo": "ThinkFlowLab/openSkydive",
+    "repo_url": "https://github.com/ThinkFlowLab/openSkydive",
+    "repo_description": "Open-source alternative to OpenAI Skydive. Control your desktop by voice, text or MCP with any model. macOS, Windows and Linux.",
+    "stars": 368,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ],
+    "created_at": "2026-12-25T17:34:43Z",
+    "comments": 0,
+    "impact": 2.6,
+    "complexity": 4.5,
+    "difficulty": "hard",
+    "complexity_label": "Hard",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work"
+    ],
+    "effort_estimate": "about a week",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/ThinkFlowLab/openSkydive/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "368\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
