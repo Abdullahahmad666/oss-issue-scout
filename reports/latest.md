@@ -1,114 +1,84 @@
-# 🎯 Open-source issue picks — 2026-12-24
+# 🎯 Open-source issue picks — 2026-12-25
 
 languages: **python, typescript, javascript** · labels: good first issue, help wanted · repos ≥ 300★ · opened in last 30 days · sorted by score
 
 | # | Score | Issue | Repo | Impact | Difficulty | Priority | Health |
 |---|---|---|---|---|---|---|---|
-| 1 | **69** | [Configurações › Tags em inglês: quatro mensagens de erro …](https://github.com/melgarafael/DeskcommCRM/issues/7092) | melgarafael/DeskcommCRM (5,810★) | 6.0/10 | Easy | Medium | 10/10 |
-| 2 | **69** | [Conversas em inglês: o tamanho do documento sai no format…](https://github.com/melgarafael/DeskcommCRM/issues/7091) | melgarafael/DeskcommCRM (5,810★) | 6.0/10 | Easy | Medium | 10/10 |
-| 3 | **67** | [BUG: a ragged airfoil curve raises NumPy's ValueError ins…](https://github.com/RocketPy-Team/RocketPy/issues/1327) | RocketPy-Team/RocketPy (1,206★) | 4.7/10 | Easy | Medium | 9.7/10 |
-| 4 | **64** | [Preserve Protobuf RPC package scope when the package decl…](https://github.com/study8677/repobrain/issues/456) | study8677/repobrain (1,384★) | 4.8/10 | Easy | Medium | 8.4/10 |
-| 5 | **52** | [feat(i18n): extract text from Address, Attachment, Image …](https://github.com/opengovsg/FormSG/issues/10972) | opengovsg/FormSG (375★) | 1.1/10 | Easy | Low | 9.7/10 |
-| 6 | **52** | [feat(i18n): extract text from Radio, Checkbox, Yes/No and…](https://github.com/opengovsg/FormSG/issues/10971) | opengovsg/FormSG (375★) | 1.1/10 | Easy | Low | 9.7/10 |
-| 7 | **40** | [v2: independent adoption, multi-GPU DDP parity, and CUDA/…](https://github.com/HappyFox001/CleanJepa/issues/288) | HappyFox001/CleanJepa (808★) | 1.8/10 | Hard | Low | 10/10 |
+| 1 | **66** | [[good first issue, hacktoberfest] 🏯 Add new False Friend …](https://github.com/lingdojo/kana-dojo/issues/36275) | lingdojo/kana-dojo (4,049★) | 4.4/10 | Easy | Medium | 9.7/10 |
+| 2 | **57** | [[UI migration] Map page leftovers: ButtonIcon, MemberBadg…](https://github.com/ONEARMY/community-platform/issues/5203) | ONEARMY/community-platform (1,418★) | 2.3/10 | Easy | Low | 10/10 |
+| 3 | **57** | [[UI migration] ImageInputV2 and MultipleImageInput](https://github.com/ONEARMY/community-platform/issues/5201) | ONEARMY/community-platform (1,418★) | 2.3/10 | Easy | Low | 10/10 |
+| 4 | **54** | [Settings: square corners in accounts, Discord, digest, le…](https://github.com/Priyanshu-byte-coder/devtrack/issues/5366) | Priyanshu-byte-coder/devtrack (453★) | 1.3/10 | Easy | Low | 10/10 |
+| 5 | **54** | [Settings: square corners in the profile, spotlight and or…](https://github.com/Priyanshu-byte-coder/devtrack/issues/5365) | Priyanshu-byte-coder/devtrack (453★) | 1.3/10 | Easy | Low | 10/10 |
 
-## 1. Configurações › Tags em inglês: quatro mensagens de erro ficam em português
+## 1. [good first issue, hacktoberfest] 🏯 Add new False Friend Pair 793 (good-first-issue)
 
-**melgarafael/DeskcommCRM** · 5,810★ · TypeScript · score **69/100**  
-https://github.com/melgarafael/DeskcommCRM/issues/7092
+**lingdojo/kana-dojo** · 4,049★ · TypeScript · score **66/100**  
+https://github.com/lingdojo/kana-dojo/issues/36275
 
-- **Impact:** 6.0/10
-- **Difficulty:** **Easy** (2.5/5, half a day) — labelled for newcomers; touches many files (8 mentioned)
-- **Priority:** Medium (5.0/10)
-- **Repo health:** 10/10
-- **Status:** open — nobody has claimed it
-- **Labels:** bug, good first issue, area/ui
-- **Contributing guide:** https://github.com/melgarafael/DeskcommCRM/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 5,810★ project; fixes a real problem (bug); opened this week; labelled for newcomers; touches many files (8 mentioned); pushed to this week; has CONTRIBUTING guide
-
-## 2. Conversas em inglês: o tamanho do documento sai no formato brasileiro (40,6 KB)
-
-**melgarafael/DeskcommCRM** · 5,810★ · TypeScript · score **69/100**  
-https://github.com/melgarafael/DeskcommCRM/issues/7091
-
-- **Impact:** 6.0/10
-- **Difficulty:** **Easy** (2.5/5, half a day) — labelled for newcomers; touches many files (12 mentioned)
-- **Priority:** Medium (5.0/10)
-- **Repo health:** 10/10
-- **Status:** open — nobody has claimed it
-- **Labels:** bug, good first issue, area/ui
-- **Contributing guide:** https://github.com/melgarafael/DeskcommCRM/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 5,810★ project; fixes a real problem (bug); opened this week; labelled for newcomers; touches many files (12 mentioned); pushed to this week; has CONTRIBUTING guide
-
-## 3. BUG: a ragged airfoil curve raises NumPy's ValueError instead of StochasticValueError
-
-**RocketPy-Team/RocketPy** · 1,206★ · Python · score **67/100**  
-https://github.com/RocketPy-Team/RocketPy/issues/1327
-
-- **Impact:** 4.7/10
+- **Impact:** 4.4/10
 - **Difficulty:** **Easy** (2.0/5, 1–3 hours) — labelled for newcomers
 - **Priority:** Medium (5.0/10)
 - **Repo health:** 9.7/10
 - **Status:** open — nobody has claimed it
-- **Labels:** Bug, Good first issue, Monte Carlo
-- **Contributing guide:** https://github.com/RocketPy-Team/RocketPy/blob/master/.github/CONTRIBUTING.md
-- **Why it's a good pick:** 1,206★ project; fixes a real problem (bug); opened this week; labelled for newcomers; pushed to this week; has CONTRIBUTING guide
+- **Labels:** help wanted, good first issue, hacktoberfest, community, low hanging fruit, up-for-grabs, first-timers-only, good-first-issue
+- **Contributing guide:** https://github.com/lingdojo/kana-dojo/blob/main/.github/CONTRIBUTING.md
+- **Why it's a good pick:** 4,049★ project; 5 users upvoted it; on milestone “Community Contributions”; opened this week; labelled for newcomers; pushed to this week; has CONTRIBUTING guide
 
-## 4. Preserve Protobuf RPC package scope when the package declaration follows a service
+## 2. [UI migration] Map page leftovers: ButtonIcon, MemberBadge and UserBadge
 
-**study8677/repobrain** · 1,384★ · Python · score **64/100**  
-https://github.com/study8677/repobrain/issues/456
+**ONEARMY/community-platform** · 1,418★ · TypeScript · score **57/100**  
+https://github.com/ONEARMY/community-platform/issues/5203
 
-- **Impact:** 4.8/10
-- **Difficulty:** **Easy** (2.0/5, 1–3 hours) — labelled for newcomers
-- **Priority:** Medium (5.0/10)
-- **Repo health:** 8.4/10
-- **Status:** open — nobody has claimed it
-- **Labels:** bug, good first issue
-- **Contributing guide:** https://github.com/study8677/repobrain/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 1,384★ project; fixes a real problem (bug); opened this week; labelled for newcomers; pushed to this week; has CONTRIBUTING guide
-
-## 5. feat(i18n): extract text from Address, Attachment, Image and phone number inputs
-
-**opengovsg/FormSG** · 375★ · TypeScript · score **52/100**  
-https://github.com/opengovsg/FormSG/issues/10972
-
-- **Impact:** 1.1/10
-- **Difficulty:** **Easy** (2.0/5, 1–3 hours) — labelled for newcomers
-- **Priority:** Low (3.5/10)
-- **Repo health:** 9.7/10
-- **Status:** open — nobody has claimed it
-- **Labels:** good first issue
-- **Contributing guide:** https://github.com/opengovsg/FormSG/blob/develop/CONTRIBUTING.md
-- **Why it's a good pick:** 375★ project; opened this week; labelled for newcomers; pushed to this week; has CONTRIBUTING guide
-
-## 6. feat(i18n): extract text from Radio, Checkbox, Yes/No and Rating fields
-
-**opengovsg/FormSG** · 375★ · TypeScript · score **52/100**  
-https://github.com/opengovsg/FormSG/issues/10971
-
-- **Impact:** 1.1/10
-- **Difficulty:** **Easy** (2.0/5, 1–3 hours) — labelled for newcomers
-- **Priority:** Low (3.5/10)
-- **Repo health:** 9.7/10
-- **Status:** open — nobody has claimed it
-- **Labels:** good first issue
-- **Contributing guide:** https://github.com/opengovsg/FormSG/blob/develop/CONTRIBUTING.md
-- **Why it's a good pick:** 375★ project; opened this week; labelled for newcomers; pushed to this week; has CONTRIBUTING guide
-
-## 7. v2: independent adoption, multi-GPU DDP parity, and CUDA/AMP verification
-
-**HappyFox001/CleanJepa** · 808★ · Python · score **40/100**  
-https://github.com/HappyFox001/CleanJepa/issues/288
-
-- **Impact:** 1.8/10
-- **Difficulty:** **Hard** (4.5/5, about a week) — help wanted, but not marked as a beginner issue; performance / low-level work
+- **Impact:** 2.3/10
+- **Difficulty:** **Easy** (2/5, 1–3 hours) — labelled “difficulty: easy” by maintainers
 - **Priority:** Low (3.5/10)
 - **Repo health:** 10/10
 - **Status:** open — nobody has claimed it
-- **Labels:** help wanted, correctness, tooling
-- **Contributing guide:** https://github.com/HappyFox001/CleanJepa/blob/main/CONTRIBUTING.md
-- **Why it's a good pick:** 808★ project; opened this week; help wanted, but not marked as a beginner issue; performance / low-level work; pushed to this week; has CONTRIBUTING guide
+- **Labels:** Good first issue, Help wanted, Difficulty: Easy, UI Migration
+- **Contributing guide:** https://github.com/ONEARMY/community-platform/blob/main/CONTRIBUTING.md
+- **Why it's a good pick:** 1,418★ project; opened this week; labelled “difficulty: easy” by maintainers; pushed to this week; has CONTRIBUTING guide
+
+## 3. [UI migration] ImageInputV2 and MultipleImageInput
+
+**ONEARMY/community-platform** · 1,418★ · TypeScript · score **57/100**  
+https://github.com/ONEARMY/community-platform/issues/5201
+
+- **Impact:** 2.3/10
+- **Difficulty:** **Easy** (2/5, 1–3 hours) — labelled “difficulty: easy” by maintainers
+- **Priority:** Low (3.5/10)
+- **Repo health:** 10/10
+- **Status:** open — nobody has claimed it
+- **Labels:** Good first issue, Help wanted, Difficulty: Easy, UI Migration
+- **Contributing guide:** https://github.com/ONEARMY/community-platform/blob/main/CONTRIBUTING.md
+- **Why it's a good pick:** 1,418★ project; opened this week; labelled “difficulty: easy” by maintainers; pushed to this week; has CONTRIBUTING guide
+
+## 4. Settings: square corners in accounts, Discord, digest, leaderboard, notifications
+
+**Priyanshu-byte-coder/devtrack** · 453★ · TypeScript · score **54/100**  
+https://github.com/Priyanshu-byte-coder/devtrack/issues/5366
+
+- **Impact:** 1.3/10
+- **Difficulty:** **Easy** (2/5, 1–3 hours) — labelled “level:beginner” by maintainers
+- **Priority:** Low (3.5/10)
+- **Repo health:** 10/10
+- **Status:** open — nobody has claimed it
+- **Labels:** good first issue, level:beginner, type:design, level 1
+- **Contributing guide:** https://github.com/Priyanshu-byte-coder/devtrack/blob/main/CONTRIBUTING.md
+- **Why it's a good pick:** 453★ project; opened this week; labelled “level:beginner” by maintainers; pushed to this week; has CONTRIBUTING guide
+
+## 5. Settings: square corners in the profile, spotlight and organizations sections
+
+**Priyanshu-byte-coder/devtrack** · 453★ · TypeScript · score **54/100**  
+https://github.com/Priyanshu-byte-coder/devtrack/issues/5365
+
+- **Impact:** 1.3/10
+- **Difficulty:** **Easy** (2/5, 1–3 hours) — labelled “level:beginner” by maintainers
+- **Priority:** Low (3.5/10)
+- **Repo health:** 10/10
+- **Status:** open — nobody has claimed it
+- **Labels:** good first issue, level:beginner, type:design, level 1
+- **Contributing guide:** https://github.com/Priyanshu-byte-coder/devtrack/blob/main/CONTRIBUTING.md
+- **Why it's a good pick:** 453★ project; opened this week; labelled “level:beginner” by maintainers; pushed to this week; has CONTRIBUTING guide
 
 ---
 Next step: pick one and ask Claude _“help me contribute to #N”_ (with the oss-issue-scout skill), or follow `skills/oss-issue-scout/references/contribution-playbook.md`.
