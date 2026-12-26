@@ -1,0 +1,315 @@
+[
+  {
+    "score": 63,
+    "title": "Line up the results in the English \"Automated checks\" table",
+    "url": "https://github.com/shuxiachai/academic-commercialization-agent/issues/1388",
+    "repo": "shuxiachai/academic-commercialization-agent",
+    "repo_url": "https://github.com/shuxiachai/academic-commercialization-agent",
+    "repo_description": "AI multi-agent tool that turns research papers into cited commercialization and tech-transfer assessments: TRL, patent landscape, market and risks. CrewAI + FastAPI, with a reproducible benchmark.",
+    "stars": 715,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-26T15:35:54Z",
+    "comments": 0,
+    "impact": 4.2,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/shuxiachai/academic-commercialization-agent/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "715\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 63,
+    "title": "Warn that a run on a non-English topic will probably stop when the search preview found no search phrase",
+    "url": "https://github.com/shuxiachai/academic-commercialization-agent/issues/1383",
+    "repo": "shuxiachai/academic-commercialization-agent",
+    "repo_url": "https://github.com/shuxiachai/academic-commercialization-agent",
+    "repo_description": "AI multi-agent tool that turns research papers into cited commercialization and tech-transfer assessments: TRL, patent landscape, market and risks. CrewAI + FastAPI, with a reproducible benchmark.",
+    "stars": 715,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-26T15:35:26Z",
+    "comments": 0,
+    "impact": 4.2,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/shuxiachai/academic-commercialization-agent/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "715\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 63,
+    "title": "Docs: a Chinese version of the glossary",
+    "url": "https://github.com/mirabase/mirabase/issues/549",
+    "repo": "mirabase/mirabase",
+    "repo_url": "https://github.com/mirabase/mirabase",
+    "repo_description": "Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client.",
+    "stars": 1706,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue",
+      "area/docs",
+      "type/docs"
+    ],
+    "created_at": "2026-12-26T16:33:47Z",
+    "comments": 0,
+    "impact": 2.5,
+    "complexity": 1,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "under an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,706\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "small, well-defined change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 59,
+    "title": "Self-host: `self-host.sh backup --help` makes a backup, and a misspelt option is ignored",
+    "url": "https://github.com/mirabase/mirabase/issues/553",
+    "repo": "mirabase/mirabase",
+    "repo_url": "https://github.com/mirabase/mirabase",
+    "repo_description": "Open-source memory and context system for AI agents: files in, context out. Versioned files, searchable knowledge and long-term memory, compiled into one cited, token-budgeted context pack per task. One Space shared by Claude Code, Codex, Cursor and any MCP client.",
+    "stars": 1706,
+    "language": "TypeScript",
+    "labels": [
+      "good first issue",
+      "area/deploy",
+      "type/bug"
+    ],
+    "created_at": "2026-12-26T16:34:05Z",
+    "comments": 0,
+    "impact": 2.5,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mirabase/mirabase/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,706\u2605 project",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 59,
+    "title": "Test always-listening spoken requests through the real overlay",
+    "url": "https://github.com/EschatiaLabs/localdive/issues/410",
+    "repo": "EschatiaLabs/localdive",
+    "repo_url": "https://github.com/EschatiaLabs/localdive",
+    "repo_description": "The #1 fully local, free and open source alternative to OpenAI Skydive. Talk to your computer and it does the task: localdive listens, answers, points and clicks with local models on macOS, Windows and Linux. Install with npm, npx, Homebrew or Scoop.",
+    "stars": 681,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "good first issue",
+      "area: voice",
+      "platform"
+    ],
+    "created_at": "2026-12-26T15:20:09Z",
+    "comments": 0,
+    "impact": 3.2,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/localdive/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "681\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 59,
+    "title": "Return an answer for visual reading requests without clicking the text",
+    "url": "https://github.com/EschatiaLabs/localdive/issues/409",
+    "repo": "EschatiaLabs/localdive",
+    "repo_url": "https://github.com/EschatiaLabs/localdive",
+    "repo_description": "The #1 fully local, free and open source alternative to OpenAI Skydive. Talk to your computer and it does the task: localdive listens, answers, points and clicks with local models on macOS, Windows and Linux. Install with npm, npx, Homebrew or Scoop.",
+    "stars": 681,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "help wanted",
+      "area: agent"
+    ],
+    "created_at": "2026-12-26T15:20:08Z",
+    "comments": 0,
+    "impact": 4.2,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/localdive/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "681\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 57,
+    "title": "Use OpenCode MCP commands without rewriting its config",
+    "url": "https://github.com/EschatiaLabs/reevesagents/issues/750",
+    "repo": "EschatiaLabs/reevesagents",
+    "repo_url": "https://github.com/EschatiaLabs/reevesagents",
+    "repo_description": "#1 Free and open source project to run AI from other AI. Run Claude Code, Codex, Kimi, OpenCode, Hermes and 22 other coding agents from each other from MCP. Or side by side, from the CLI, TUI, Web UI or MCP.",
+    "stars": 415,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "help wanted",
+      "mcp",
+      "windows"
+    ],
+    "created_at": "2026-12-26T15:20:17Z",
+    "comments": 0,
+    "impact": 3.7,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/reevesagents/blob/master/.github/CONTRIBUTING.md",
+    "reasons": [
+      "415\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 51,
+    "title": "Add Gemini, Kiro, and Copilot to automatic MCP attachment",
+    "url": "https://github.com/EschatiaLabs/reevesagents/issues/751",
+    "repo": "EschatiaLabs/reevesagents",
+    "repo_url": "https://github.com/EschatiaLabs/reevesagents",
+    "repo_description": "#1 Free and open source project to run AI from other AI. Run Claude Code, Codex, Kimi, OpenCode, Hermes and 22 other coding agents from each other from MCP. Or side by side, from the CLI, TUI, Web UI or MCP.",
+    "stars": 415,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "cli",
+      "mcp"
+    ],
+    "created_at": "2026-12-26T15:20:18Z",
+    "comments": 0,
+    "impact": 2.7,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/reevesagents/blob/master/.github/CONTRIBUTING.md",
+    "reasons": [
+      "415\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
