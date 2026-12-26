@@ -1,0 +1,200 @@
+[
+  {
+    "score": 60,
+    "title": "docs: resync bilingual v2 HTTP routes and sandbox network environment reference",
+    "url": "https://github.com/ZHangZHengEric/Sage/issues/412",
+    "repo": "ZHangZHengEric/Sage",
+    "repo_url": "https://github.com/ZHangZHengEric/Sage",
+    "repo_description": "An RSI Agent Harness for running, evaluating, and evolving agents\u2014with tools, skills, MCP, stateful execution, and multi-agent workflows.",
+    "stars": 1219,
+    "language": "Python",
+    "labels": [
+      "documentation",
+      "good first issue"
+    ],
+    "created_at": "2026-12-26T09:15:14Z",
+    "comments": 0,
+    "impact": 2.7,
+    "complexity": 1,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "docs-only change",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "under an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.1,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/ZHangZHengEric/Sage/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,219\u2605 project",
+      "docs change \u2014 lower impact, great first step",
+      "opened this week",
+      "labelled for newcomers",
+      "docs-only change",
+      "small, well-defined change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 57,
+    "title": "Accessibility checks for desktop apps",
+    "url": "https://github.com/mozarkai/optics-framework/issues/2495",
+    "repo": "mozarkai/optics-framework",
+    "repo_url": "https://github.com/mozarkai/optics-framework",
+    "repo_description": "Open-source test automation for Android, iOS, web, smart TV (Android TV, Tizen, webOS) and Bluetooth (BLE) devices. Write tests as CSV/YAML, record them live, or let an AI agent build them over MCP. Self-healing locators: XPath, text, OCR, image.",
+    "stars": 608,
+    "language": "Python",
+    "labels": [
+      "help wanted",
+      "design-first",
+      "accessibility"
+    ],
+    "created_at": "2026-12-26T08:08:46Z",
+    "comments": 0,
+    "impact": 4.1,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mozarkai/optics-framework/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "608\u2605 project",
+      "fixes a real problem (accessibility)",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 57,
+    "title": "Accessibility checks for TV apps",
+    "url": "https://github.com/mozarkai/optics-framework/issues/2494",
+    "repo": "mozarkai/optics-framework",
+    "repo_url": "https://github.com/mozarkai/optics-framework",
+    "repo_description": "Open-source test automation for Android, iOS, web, smart TV (Android TV, Tizen, webOS) and Bluetooth (BLE) devices. Write tests as CSV/YAML, record them live, or let an AI agent build them over MCP. Self-healing locators: XPath, text, OCR, image.",
+    "stars": 608,
+    "language": "Python",
+    "labels": [
+      "help wanted",
+      "design-first",
+      "accessibility"
+    ],
+    "created_at": "2026-12-26T08:08:44Z",
+    "comments": 0,
+    "impact": 4.1,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/mozarkai/optics-framework/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "608\u2605 project",
+      "fixes a real problem (accessibility)",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 41,
+    "title": "[Website] PageSpeed: Improve Reduce unused JavaScript on layer5.io (desktop)",
+    "url": "https://github.com/layer5io/layer5/issues/9032",
+    "repo": "layer5io/layer5",
+    "repo_url": "https://github.com/layer5io/layer5",
+    "repo_description": "Layer5, expect more from your infrastructure",
+    "stars": 1159,
+    "language": "JavaScript",
+    "labels": [
+      "help wanted",
+      "kind/chore"
+    ],
+    "created_at": "2026-12-26T07:57:37Z",
+    "comments": 0,
+    "impact": 2.1,
+    "complexity": 4.5,
+    "difficulty": "hard",
+    "complexity_label": "Hard",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work"
+    ],
+    "effort_estimate": "about a week",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/layer5io/layer5/blob/master/CONTRIBUTING.md",
+    "reasons": [
+      "1,159\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 41,
+    "title": "[Website] PageSpeed: Improve Legacy JavaScript on layer5.io (desktop)",
+    "url": "https://github.com/layer5io/layer5/issues/9031",
+    "repo": "layer5io/layer5",
+    "repo_url": "https://github.com/layer5io/layer5",
+    "repo_description": "Layer5, expect more from your infrastructure",
+    "stars": 1159,
+    "language": "JavaScript",
+    "labels": [
+      "help wanted",
+      "kind/chore"
+    ],
+    "created_at": "2026-12-26T07:57:31Z",
+    "comments": 0,
+    "impact": 2.1,
+    "complexity": 4.5,
+    "difficulty": "hard",
+    "complexity_label": "Hard",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work"
+    ],
+    "effort_estimate": "about a week",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/layer5io/layer5/blob/master/CONTRIBUTING.md",
+    "reasons": [
+      "1,159\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
