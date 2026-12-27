@@ -1,0 +1,246 @@
+[
+  {
+    "score": 72,
+    "title": "Painel da plataforma em ingl\u00eas: os volumes na p\u00e1gina do tenant saem no formato brasileiro (1.234)",
+    "url": "https://github.com/melgarafael/DeskcommCRM/issues/7197",
+    "repo": "melgarafael/DeskcommCRM",
+    "repo_url": "https://github.com/melgarafael/DeskcommCRM",
+    "repo_description": "Open-source AI sales OS \u2014 self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk & Intercom for any business that sells by chat. MCP-ready, multi-tenant, LGPD.",
+    "stars": 5842,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "area/ui"
+    ],
+    "created_at": "2026-12-27T15:09:22Z",
+    "comments": 0,
+    "impact": 6.0,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/melgarafael/DeskcommCRM/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "5,842\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 72,
+    "title": "Painel da plataforma em ingl\u00eas: a tabela \"Uso por tenant\" mostra os n\u00fameros no formato brasileiro (1.234)",
+    "url": "https://github.com/melgarafael/DeskcommCRM/issues/7196",
+    "repo": "melgarafael/DeskcommCRM",
+    "repo_url": "https://github.com/melgarafael/DeskcommCRM",
+    "repo_description": "Open-source AI sales OS \u2014 self-hosted CRM with native AI agents + WhatsApp (WAHA). Open alternative to Kommo, Octadesk & Intercom for any business that sells by chat. MCP-ready, multi-tenant, LGPD.",
+    "stars": 5842,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "area/ui"
+    ],
+    "created_at": "2026-12-27T15:09:17Z",
+    "comments": 0,
+    "impact": 6.0,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/melgarafael/DeskcommCRM/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "5,842\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 69,
+    "title": "A graph scene works without a pointer",
+    "url": "https://github.com/neomjs/neo/issues/25168",
+    "repo": "neomjs/neo",
+    "repo_url": "https://github.com/neomjs/neo",
+    "repo_description": "Neo.mjs is a self-evolving software organism: a professional end-to-end AI engineering team whose cross-model swarm inhabits live apps via Neural Link, Active Hybrid GraphRAG, DreamService, and self-healing loops.",
+    "stars": 3364,
+    "language": "JavaScript",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue",
+      "ai",
+      "core",
+      "accessibility"
+    ],
+    "created_at": "2026-12-27T16:45:59Z",
+    "comments": 0,
+    "impact": 5.6,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md",
+    "reasons": [
+      "3,364\u2605 project",
+      "fixes a real problem (accessibility)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 68,
+    "title": "Keep Store Undo and Redo off replacement rows",
+    "url": "https://github.com/neomjs/neo/issues/25193",
+    "repo": "neomjs/neo",
+    "repo_url": "https://github.com/neomjs/neo",
+    "repo_description": "Neo.mjs is a self-evolving software organism: a professional end-to-end AI engineering team whose cross-model swarm inhabits live apps via Neural Link, Active Hybrid GraphRAG, DreamService, and self-healing loops.",
+    "stars": 3364,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "help wanted",
+      "good first issue",
+      "ai",
+      "regression",
+      "core"
+    ],
+    "created_at": "2026-12-27T16:50:41Z",
+    "comments": 0,
+    "impact": 5.6,
+    "complexity": 2.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "touches many files (8 mentioned)"
+    ],
+    "effort_estimate": "half a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/neomjs/neo/blob/dev/CONTRIBUTING.md",
+    "reasons": [
+      "3,364\u2605 project",
+      "fixes a real problem (bug, regression)",
+      "opened this week",
+      "labelled for newcomers",
+      "touches many files (8 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 67,
+    "title": "AZURE_DEVOPS_BOT_NAME is captured at module load instead of read per call",
+    "url": "https://github.com/desplega-ai/agent-swarm/issues/4625",
+    "repo": "desplega-ai/agent-swarm",
+    "repo_url": "https://github.com/desplega-ai/agent-swarm",
+    "repo_description": "Your Company Agentic Operating System",
+    "stars": 1281,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "prio:low",
+      "size:S"
+    ],
+    "created_at": "2026-12-27T16:56:39Z",
+    "comments": 0,
+    "impact": 4.7,
+    "complexity": 2,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled \u201csize:s\u201d by maintainers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/desplega-ai/agent-swarm/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,281\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled \u201csize:s\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 67,
+    "title": "Rocket.Chat incoming markdown converter rewrites * and ~ inside inline code, arithmetic and URLs",
+    "url": "https://github.com/desplega-ai/agent-swarm/issues/4624",
+    "repo": "desplega-ai/agent-swarm",
+    "repo_url": "https://github.com/desplega-ai/agent-swarm",
+    "repo_description": "Your Company Agentic Operating System",
+    "stars": 1281,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "prio:low",
+      "size:S"
+    ],
+    "created_at": "2026-12-27T16:56:38Z",
+    "comments": 0,
+    "impact": 4.7,
+    "complexity": 2,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled \u201csize:s\u201d by maintainers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/desplega-ai/agent-swarm/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,281\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled \u201csize:s\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
