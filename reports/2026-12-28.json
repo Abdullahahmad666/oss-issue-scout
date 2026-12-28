@@ -1,0 +1,197 @@
+[
+  {
+    "score": 60,
+    "title": "Take a patent's publication year from its number or a labelled date, never from its filing date",
+    "url": "https://github.com/shuxiachai/academic-commercialization-agent/issues/1536",
+    "repo": "shuxiachai/academic-commercialization-agent",
+    "repo_url": "https://github.com/shuxiachai/academic-commercialization-agent",
+    "repo_description": "AI multi-agent tool that turns research papers into cited commercialization and tech-transfer assessments: TRL, patent landscape, market and risks. CrewAI + FastAPI, with a reproducible benchmark.",
+    "stars": 751,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-28T11:20:45Z",
+    "comments": 0,
+    "impact": 4.3,
+    "complexity": 2.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "touches many files (8 mentioned)"
+    ],
+    "effort_estimate": "half a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/shuxiachai/academic-commercialization-agent/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "751\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "touches many files (8 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 59,
+    "title": "Check the wake word phrase in doctor --voice and the settings check",
+    "url": "https://github.com/EschatiaLabs/localdive/issues/495",
+    "repo": "EschatiaLabs/localdive",
+    "repo_url": "https://github.com/EschatiaLabs/localdive",
+    "repo_description": "The #1 fully local, free and open source alternative to OpenAI Skydive. Talk to your computer and it does the task: localdive listens, answers, points and clicks with local models on macOS, Windows and Linux. Install with npm, npx, Homebrew or Scoop.",
+    "stars": 697,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "good first issue",
+      "area: voice"
+    ],
+    "created_at": "2026-12-28T09:20:16Z",
+    "comments": 0,
+    "impact": 3.2,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/localdive/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "697\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 56,
+    "title": "Website: connect to the GitHub API early so the star count loads sooner",
+    "url": "https://github.com/KalarisLabs/research-agent-skills/issues/2145",
+    "repo": "KalarisLabs/research-agent-skills",
+    "repo_url": "https://github.com/KalarisLabs/research-agent-skills",
+    "repo_description": "Turn your AI agents into academic researchers and co-scientists with 250 skills solving the biggest problems in agent assisted research",
+    "stars": 343,
+    "language": "Python",
+    "labels": [
+      "good first issue",
+      "size:XS",
+      "website"
+    ],
+    "created_at": "2026-12-28T10:35:42Z",
+    "comments": 0,
+    "impact": 1.1,
+    "complexity": 1.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled \u201csize:xs\u201d by maintainers"
+    ],
+    "effort_estimate": "about an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/KalarisLabs/research-agent-skills/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "343\u2605 project",
+      "opened this week",
+      "labelled \u201csize:xs\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 56,
+    "title": "Website: two links have a hidden name that doesn't match their text",
+    "url": "https://github.com/KalarisLabs/research-agent-skills/issues/2143",
+    "repo": "KalarisLabs/research-agent-skills",
+    "repo_url": "https://github.com/KalarisLabs/research-agent-skills",
+    "repo_description": "Turn your AI agents into academic researchers and co-scientists with 250 skills solving the biggest problems in agent assisted research",
+    "stars": 343,
+    "language": "Python",
+    "labels": [
+      "good first issue",
+      "size:XS",
+      "website"
+    ],
+    "created_at": "2026-12-28T10:35:38Z",
+    "comments": 0,
+    "impact": 1.1,
+    "complexity": 1.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled \u201csize:xs\u201d by maintainers"
+    ],
+    "effort_estimate": "about an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/KalarisLabs/research-agent-skills/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "343\u2605 project",
+      "opened this week",
+      "labelled \u201csize:xs\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 53,
+    "title": "Add instant desktop commands in Hindi, Bengali and Kiswahili",
+    "url": "https://github.com/EschatiaLabs/localdive/issues/494",
+    "repo": "EschatiaLabs/localdive",
+    "repo_url": "https://github.com/EschatiaLabs/localdive",
+    "repo_description": "The #1 fully local, free and open source alternative to OpenAI Skydive. Talk to your computer and it does the task: localdive listens, answers, points and clicks with local models on macOS, Windows and Linux. Install with npm, npx, Homebrew or Scoop.",
+    "stars": 697,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "area: agent",
+      "translation"
+    ],
+    "created_at": "2026-12-28T09:20:14Z",
+    "comments": 0,
+    "impact": 3.2,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/EschatiaLabs/localdive/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "697\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
