@@ -1,0 +1,79 @@
+[
+  {
+    "score": 49,
+    "title": "Data: synthetic membership fixture pack with a simulated delisting",
+    "url": "https://github.com/DresdenGman/EPSILON-trading-simulator/issues/111",
+    "repo": "DresdenGman/EPSILON-trading-simulator",
+    "repo_url": "https://github.com/DresdenGman/EPSILON-trading-simulator",
+    "repo_description": "Open-source quantitative decision lab: test market assumptions, preserve negative results, and reproduce evidence.",
+    "stars": 301,
+    "language": "TypeScript",
+    "labels": [
+      "documentation",
+      "help wanted",
+      "good first issue",
+      "difficulty: easy"
+    ],
+    "created_at": "2026-12-28T21:34:01Z",
+    "comments": 0,
+    "impact": 1.5,
+    "complexity": 2,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled \u201cdifficulty: easy\u201d by maintainers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.1,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/DresdenGman/EPSILON-trading-simulator/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "301\u2605 project",
+      "docs change \u2014 lower impact, great first step",
+      "opened this week",
+      "labelled \u201cdifficulty: easy\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 48,
+    "title": "Lab: provider runs never join the trial ledger",
+    "url": "https://github.com/DresdenGman/EPSILON-trading-simulator/issues/112",
+    "repo": "DresdenGman/EPSILON-trading-simulator",
+    "repo_url": "https://github.com/DresdenGman/EPSILON-trading-simulator",
+    "repo_description": "Open-source quantitative decision lab: test market assumptions, preserve negative results, and reproduce evidence.",
+    "stars": 301,
+    "language": "TypeScript",
+    "labels": [
+      "help wanted",
+      "difficulty: easy"
+    ],
+    "created_at": "2026-12-28T21:37:03Z",
+    "comments": 0,
+    "impact": 1.0,
+    "complexity": 2,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled \u201cdifficulty: easy\u201d by maintainers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.1,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/DresdenGman/EPSILON-trading-simulator/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "301\u2605 project",
+      "opened this week",
+      "labelled \u201cdifficulty: easy\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
