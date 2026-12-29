@@ -1,0 +1,313 @@
+[
+  {
+    "score": 66,
+    "title": "[Bug] Add explicit type=\"button\" to interactive buttons in HTML reports",
+    "url": "https://github.com/OWASP/cve-lite-cli/issues/2627",
+    "repo": "OWASP/cve-lite-cli",
+    "repo_url": "https://github.com/OWASP/cve-lite-cli",
+    "repo_description": "Fast, developer-friendly dependency vulnerability scanner for JavaScript, TypeScript and Python: local lockfile and requirements scanning, OSV matching, direct vs transitive visibility, --fix, SBOMs, and practical remediation guidance.",
+    "stars": 849,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-29T18:15:41Z",
+    "comments": 0,
+    "impact": 4.4,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/OWASP/cve-lite-cli/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "849\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 66,
+    "title": "[Bug] Hide decorative arrow (aria-hidden=\"true\") inside HTML report Scan notes toggle",
+    "url": "https://github.com/OWASP/cve-lite-cli/issues/2626",
+    "repo": "OWASP/cve-lite-cli",
+    "repo_url": "https://github.com/OWASP/cve-lite-cli",
+    "repo_description": "Fast, developer-friendly dependency vulnerability scanner for JavaScript, TypeScript and Python: local lockfile and requirements scanning, OSV matching, direct vs transitive visibility, --fix, SBOMs, and practical remediation guidance.",
+    "stars": 849,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-29T18:13:57Z",
+    "comments": 1,
+    "impact": 4.4,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/OWASP/cve-lite-cli/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "849\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 64,
+    "title": "Count case-insensitive symbol matches only once per distinct query symbol",
+    "url": "https://github.com/study8677/repobrain/issues/508",
+    "repo": "study8677/repobrain",
+    "repo_url": "https://github.com/study8677/repobrain",
+    "repo_description": "Local code context for AI coding agents. Trace HTTP, gRPC and event dependencies across Git repos in one query. Works with Codex, Claude Code and MCP.",
+    "stars": 1394,
+    "language": "Python",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-29T18:48:10Z",
+    "comments": 0,
+    "impact": 4.8,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/study8677/repobrain/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,394\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 59,
+    "title": "CLI: run prints a raw TypeError when a claim file is missing config or claim",
+    "url": "https://github.com/DresdenGman/EPSILON-trading-simulator/issues/149",
+    "repo": "DresdenGman/EPSILON-trading-simulator",
+    "repo_url": "https://github.com/DresdenGman/EPSILON-trading-simulator",
+    "repo_description": "Open-source quantitative decision lab: test market assumptions, preserve negative results, and reproduce evidence.",
+    "stars": 302,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "difficulty: easy"
+    ],
+    "created_at": "2026-12-29T18:43:16Z",
+    "comments": 0,
+    "impact": 3.5,
+    "complexity": 2,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled \u201cdifficulty: easy\u201d by maintainers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.1,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/DresdenGman/EPSILON-trading-simulator/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "302\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled \u201cdifficulty: easy\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 59,
+    "title": "Python csp_history returns different bars for the same arguments depending on call order",
+    "url": "https://github.com/DresdenGman/EPSILON-trading-simulator/issues/148",
+    "repo": "DresdenGman/EPSILON-trading-simulator",
+    "repo_url": "https://github.com/DresdenGman/EPSILON-trading-simulator",
+    "repo_description": "Open-source quantitative decision lab: test market assumptions, preserve negative results, and reproduce evidence.",
+    "stars": 302,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "difficulty: easy"
+    ],
+    "created_at": "2026-12-29T18:42:28Z",
+    "comments": 0,
+    "impact": 3.5,
+    "complexity": 2,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled \u201cdifficulty: easy\u201d by maintainers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.1,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/DresdenGman/EPSILON-trading-simulator/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "302\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled \u201cdifficulty: easy\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 57,
+    "title": "[bug] Line up the library cards, and add all our content cards to Storybook",
+    "url": "https://github.com/ONEARMY/community-platform/issues/5274",
+    "repo": "ONEARMY/community-platform",
+    "repo_url": "https://github.com/ONEARMY/community-platform",
+    "repo_description": "A platform to build useful communities that aim to tackle global problems",
+    "stars": 1420,
+    "language": "TypeScript",
+    "labels": [
+      "Priority: Low",
+      "Good first issue",
+      "Help wanted",
+      "UI/UX",
+      "Difficulty: Easy",
+      "Research \ud83e\uddea",
+      "Library \ud83d\udcd6"
+    ],
+    "created_at": "2026-12-29T17:34:19Z",
+    "comments": 0,
+    "impact": 2.3,
+    "complexity": 2,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled \u201cdifficulty: easy\u201d by maintainers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/ONEARMY/community-platform/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,420\u2605 project",
+      "opened this week",
+      "labelled \u201cdifficulty: easy\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 57,
+    "title": "[Design] Give the supporter boxes some love",
+    "url": "https://github.com/ONEARMY/community-platform/issues/5277",
+    "repo": "ONEARMY/community-platform",
+    "repo_url": "https://github.com/ONEARMY/community-platform",
+    "repo_description": "A platform to build useful communities that aim to tackle global problems",
+    "stars": 1420,
+    "language": "TypeScript",
+    "labels": [
+      "Task: Design",
+      "Help wanted",
+      "UI/UX",
+      "Difficulty: Easy"
+    ],
+    "created_at": "2026-12-29T17:59:25Z",
+    "comments": 1,
+    "impact": 2.3,
+    "complexity": 2,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled \u201cdifficulty: easy\u201d by maintainers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/ONEARMY/community-platform/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,420\u2605 project",
+      "opened this week",
+      "labelled \u201cdifficulty: easy\u201d by maintainers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 52,
+    "title": "Discussion: distinguish exact file anchors from dotted module prefixes in Living Knowledge retrieval",
+    "url": "https://github.com/study8677/repobrain/issues/506",
+    "repo": "study8677/repobrain",
+    "repo_url": "https://github.com/study8677/repobrain",
+    "repo_description": "Local code context for AI coding agents. Trace HTTP, gRPC and event dependencies across Git repos in one query. Works with Codex, Claude Code and MCP.",
+    "stars": 1394,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ],
+    "created_at": "2026-12-29T18:35:17Z",
+    "comments": 0,
+    "impact": 3.8,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/study8677/repobrain/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,394\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
