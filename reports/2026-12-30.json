@@ -1,0 +1,40 @@
+[
+  {
+    "score": 42,
+    "title": "[Performance] Unavoidable CUDA host-device syncs in Multiclass metrics (`torch.bincount` and `ignore_index` boolean indexing) even with `validate_args=False`",
+    "url": "https://github.com/Lightning-AI/torchmetrics/issues/3885",
+    "repo": "Lightning-AI/torchmetrics",
+    "repo_url": "https://github.com/Lightning-AI/torchmetrics",
+    "repo_description": "Machine learning metrics for distributed, scalable PyTorch applications.",
+    "stars": 2499,
+    "language": "Python",
+    "labels": [
+      "bug / fix",
+      "help wanted"
+    ],
+    "created_at": "2026-12-30T10:21:21Z",
+    "comments": 1,
+    "impact": 2.8,
+    "complexity": 4.5,
+    "difficulty": "hard",
+    "complexity_label": "Hard",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work"
+    ],
+    "effort_estimate": "about a week",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.5,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/Lightning-AI/torchmetrics/blob/master/.github/CONTRIBUTING.md",
+    "reasons": [
+      "2,499\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "performance / low-level work",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
