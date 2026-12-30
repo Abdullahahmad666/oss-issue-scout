@@ -1,0 +1,192 @@
+[
+  {
+    "score": 66,
+    "title": "Open a shared film in Arabic (\u0627\u0644\u0639\u0631\u0628\u064a\u0629)",
+    "url": "https://github.com/fournarin/claymation/issues/289",
+    "repo": "fournarin/claymation",
+    "repo_url": "https://github.com/fournarin/claymation",
+    "repo_description": "Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent.",
+    "stars": 2076,
+    "language": "JavaScript",
+    "labels": [
+      "accessibility",
+      "enhancement",
+      "good first issue"
+    ],
+    "created_at": "2026-12-30T18:19:31Z",
+    "comments": 0,
+    "impact": 5.1,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/fournarin/claymation/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,076\u2605 project",
+      "fixes a real problem (accessibility)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 63,
+    "title": "A dusk light",
+    "url": "https://github.com/fournarin/claymation/issues/287",
+    "repo": "fournarin/claymation",
+    "repo_url": "https://github.com/fournarin/claymation",
+    "repo_description": "Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent.",
+    "stars": 2076,
+    "language": "JavaScript",
+    "labels": [
+      "enhancement",
+      "good first issue"
+    ],
+    "created_at": "2026-12-30T18:19:28Z",
+    "comments": 0,
+    "impact": 4.1,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 9.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/fournarin/claymation/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,076\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 56,
+    "title": "feat(cli): add --summary-only flag and repo health score (0-100) for quick triage",
+    "url": "https://github.com/brunnojob/reporelief/issues/132",
+    "repo": "brunnojob/reporelief",
+    "repo_url": "https://github.com/brunnojob/reporelief",
+    "repo_description": "Turn repository maintenance into an actionable plan. Local-first CLI + browser workbench for docs, testing gaps, change impact and CI readiness. Zero dependencies.",
+    "stars": 496,
+    "language": "JavaScript",
+    "labels": [
+      "enhancement",
+      "good first issue"
+    ],
+    "created_at": "2026-12-30T15:49:44Z",
+    "comments": 0,
+    "impact": 2.9,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/brunnojob/reporelief/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "496\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 56,
+    "title": "feat(cli): add --ignore <glob> flag and .reporeliefignore file support",
+    "url": "https://github.com/brunnojob/reporelief/issues/131",
+    "repo": "brunnojob/reporelief",
+    "repo_url": "https://github.com/brunnojob/reporelief",
+    "repo_description": "Turn repository maintenance into an actionable plan. Local-first CLI + browser workbench for docs, testing gaps, change impact and CI readiness. Zero dependencies.",
+    "stars": 496,
+    "language": "JavaScript",
+    "labels": [
+      "enhancement",
+      "good first issue"
+    ],
+    "created_at": "2026-12-30T15:49:41Z",
+    "comments": 0,
+    "impact": 2.9,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.7,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/brunnojob/reporelief/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "496\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 30,
+    "title": "Help wanted: redesign and polish the Preferences window",
+    "url": "https://github.com/Andbal23/dynamic-music-pill/issues/231",
+    "repo": "Andbal23/dynamic-music-pill",
+    "repo_url": "https://github.com/Andbal23/dynamic-music-pill",
+    "repo_description": "A dynamic, elegant, and highly customizable music widget for GNOME Shell. It brings a pill-shaped media controller with a live waveform visualizer directly to your Dash or Panel. ",
+    "stars": 405,
+    "language": "JavaScript",
+    "labels": [
+      "help wanted"
+    ],
+    "created_at": "2026-12-30T16:41:52Z",
+    "comments": 0,
+    "impact": 1.2,
+    "complexity": 4.0,
+    "difficulty": "hard",
+    "complexity_label": "Hard",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "a refactor"
+    ],
+    "effort_estimate": "2\u20134 days",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 5.8,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": null,
+    "reasons": [
+      "405\u2605 project",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "a refactor",
+      "pushed to this week"
+    ]
+  }
+]
