@@ -1,0 +1,161 @@
+[
+  {
+    "score": 72,
+    "title": "Warn when camera override mode has no width or height",
+    "url": "https://github.com/IsmaelMartinez/teams-for-linux/issues/3477",
+    "repo": "IsmaelMartinez/teams-for-linux",
+    "repo_url": "https://github.com/IsmaelMartinez/teams-for-linux",
+    "repo_description": "Unofficial Microsoft Teams for Linux client",
+    "stars": 5330,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "good first issue",
+      "media"
+    ],
+    "created_at": "2026-12-31T10:13:05Z",
+    "comments": 0,
+    "impact": 6.0,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/IsmaelMartinez/teams-for-linux/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "5,330\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 66,
+    "title": "Replace the Reset Teams Cache step with Quit (Clear Storage) in the docs",
+    "url": "https://github.com/IsmaelMartinez/teams-for-linux/issues/3476",
+    "repo": "IsmaelMartinez/teams-for-linux",
+    "repo_url": "https://github.com/IsmaelMartinez/teams-for-linux",
+    "repo_description": "Unofficial Microsoft Teams for Linux client",
+    "stars": 5330,
+    "language": "JavaScript",
+    "labels": [
+      "good first issue",
+      "documentation"
+    ],
+    "created_at": "2026-12-31T10:13:03Z",
+    "comments": 0,
+    "impact": 4.0,
+    "complexity": 1.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "docs-only change"
+    ],
+    "effort_estimate": "about an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/IsmaelMartinez/teams-for-linux/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "5,330\u2605 project",
+      "docs change \u2014 lower impact, great first step",
+      "opened this week",
+      "labelled for newcomers",
+      "docs-only change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 62,
+    "title": "[Bug] Antigravity \u7b49\u5f02\u6b65\u4efb\u52a1\u56de\u5408\u6536\u8d77\u540e\uff0c\u4e2d\u95f4\u8fc7\u6e21\u56de\u590d\u4ecd\u6f0f\u5728\u6b63\u6587\u533a\u4e14\u4f1a\u88ab\u5386\u53f2\u6d88\u606f\u8bfb\u51fa",
+    "url": "https://github.com/BytePioneer-AI/codex-host/issues/3646",
+    "repo": "BytePioneer-AI/codex-host",
+    "repo_url": "https://github.com/BytePioneer-AI/codex-host",
+    "repo_description": "Codex-grade GUI for multi-agent coding \u2014 seamless cross-harness delegation, multi-agent group chats, and cross-machine agent collaboration. Codex \u7ea7\u7b80\u6d01\u4f53\u9a8c\uff1a\u8de8 Harness \u59d4\u6d3e \u00b7 \u591a Agent \u7fa4\u804a \u00b7 \u8de8\u673a\u5668\u534f\u4f5c\u3002",
+    "stars": 4744,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "help wanted",
+      "\u72b6\u6001:\u6b22\u8fce\u8ba4\u9886"
+    ],
+    "created_at": "2026-12-31T10:15:57Z",
+    "comments": 0,
+    "impact": 5.9,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/BytePioneer-AI/codex-host/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "4,744\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 50,
+    "title": "[Feature] \u63d2\u4ef6\u4e2d\u5fc3\u65b0\u589e\u300c\u8ba9 Agent \u63a8\u8350\u300d\u6309\u94ae\uff0c\u4e00\u952e\u5e26\u5165\u53ea\u8bfb\u63d2\u4ef6\u6e05\u5355\u63d0\u793a\u8bcd",
+    "url": "https://github.com/BytePioneer-AI/codex-host/issues/3652",
+    "repo": "BytePioneer-AI/codex-host",
+    "repo_url": "https://github.com/BytePioneer-AI/codex-host",
+    "repo_description": "Codex-grade GUI for multi-agent coding \u2014 seamless cross-harness delegation, multi-agent group chats, and cross-machine agent collaboration. Codex \u7ea7\u7b80\u6d01\u4f53\u9a8c\uff1a\u8de8 Harness \u59d4\u6d3e \u00b7 \u591a Agent \u7fa4\u804a \u00b7 \u8de8\u673a\u5668\u534f\u4f5c\u3002",
+    "stars": 4744,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "\u72b6\u6001:\u6b22\u8fce\u8ba4\u9886"
+    ],
+    "created_at": "2026-12-31T10:45:42Z",
+    "comments": 0,
+    "impact": 4.9,
+    "complexity": 4.0,
+    "difficulty": "hard",
+    "complexity_label": "Hard",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "a new feature or integration"
+    ],
+    "effort_estimate": "2\u20134 days",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/BytePioneer-AI/codex-host/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "4,744\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "a new feature or integration",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
