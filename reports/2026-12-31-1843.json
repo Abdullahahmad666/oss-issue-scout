@@ -1,0 +1,241 @@
+[
+  {
+    "score": 65,
+    "title": "OCR misses many short texts at 100 % and 125 % display scaling",
+    "url": "https://github.com/CursorTouch/Windows-MCP/issues/928",
+    "repo": "CursorTouch/Windows-MCP",
+    "repo_url": "https://github.com/CursorTouch/Windows-MCP",
+    "repo_description": "MCP Server for Computer Use in Windows",
+    "stars": 13375,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+    ],
+    "created_at": "2026-12-31T16:45:20Z",
+    "comments": 1,
+    "impact": 5.8,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.2,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/CursorTouch/Windows-MCP/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "13,375\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 63,
+    "title": "${configDir} in a shared tsconfig is taken for a folder of that name",
+    "url": "https://github.com/LeoBernazzoli/co-op/issues/677",
+    "repo": "LeoBernazzoli/co-op",
+    "repo_url": "https://github.com/LeoBernazzoli/co-op",
+    "repo_description": "Catch the merge conflict before your coding agent writes it. Plugin for teams on Claude Code, Codex and other coding agents, with a small relay your team runs.",
+    "stars": 973,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2026-12-31T17:57:26Z",
+    "comments": 0,
+    "impact": 4.5,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/LeoBernazzoli/co-op/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "973\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 62,
+    "title": "[Bug] \u624b\u673a\u7aef\u6253\u5f00\u56fe\u7247\u4ea7\u7269\u7f29\u653e\u4e3a 0% \u7a7a\u767d\uff0c\u53ca\u4ea7\u7269\u52a0\u8f7d\u5931\u8d25\u7f3a\u5c11\u5177\u4f53\u539f\u56e0\u4e0e\u5173\u95ed\u5165\u53e3",
+    "url": "https://github.com/BytePioneer-AI/codex-host/issues/3679",
+    "repo": "BytePioneer-AI/codex-host",
+    "repo_url": "https://github.com/BytePioneer-AI/codex-host",
+    "repo_description": "Codex-grade GUI for multi-agent coding \u2014 seamless cross-harness delegation, multi-agent group chats, and cross-machine agent collaboration. Codex \u7ea7\u7b80\u6d01\u4f53\u9a8c\uff1a\u8de8 Harness \u59d4\u6d3e \u00b7 \u591a Agent \u7fa4\u804a \u00b7 \u8de8\u673a\u5668\u534f\u4f5c\u3002",
+    "stars": 4759,
+    "language": "TypeScript",
+    "labels": [
+      "bug",
+      "help wanted",
+      "\u72b6\u6001:\u6b22\u8fce\u8ba4\u9886"
+    ],
+    "created_at": "2026-12-31T16:10:24Z",
+    "comments": 0,
+    "impact": 5.9,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/BytePioneer-AI/codex-host/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "4,759\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 59,
+    "title": "A React component typed as React.FC<Props>: a prop that is now required is not told",
+    "url": "https://github.com/LeoBernazzoli/co-op/issues/674",
+    "repo": "LeoBernazzoli/co-op",
+    "repo_url": "https://github.com/LeoBernazzoli/co-op",
+    "repo_description": "Catch the merge conflict before your coding agent writes it. Plugin for teams on Claude Code, Codex and other coding agents, with a small relay your team runs.",
+    "stars": 973,
+    "language": "JavaScript",
+    "labels": [
+      "enhancement",
+      "good first issue"
+    ],
+    "created_at": "2026-12-31T16:40:08Z",
+    "comments": 0,
+    "impact": 3.5,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/LeoBernazzoli/co-op/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "973\u2605 project",
+      "improves features/tests/DX",
+      "on milestone \u201c2.0\u201d",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 59,
+    "title": "The window list misses windows of Windows itself (Start, \"Open with\", firewall question)",
+    "url": "https://github.com/CursorTouch/Windows-MCP/issues/929",
+    "repo": "CursorTouch/Windows-MCP",
+    "repo_url": "https://github.com/CursorTouch/Windows-MCP",
+    "repo_description": "MCP Server for Computer Use in Windows",
+    "stars": 13375,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+    ],
+    "created_at": "2026-12-31T17:11:14Z",
+    "comments": 3,
+    "impact": 5.8,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "windows-specific",
+      "touches many files (12 mentioned)"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.2,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/CursorTouch/Windows-MCP/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "13,375\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "windows-specific",
+      "touches many files (12 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 50,
+    "title": "[Feature] \u4f18\u5316\u624b\u673a\u7aef\u4ea7\u7269\u5e93\u4e0e\u4ea7\u7269\u67e5\u770b\u5668\u7684\u539f\u751f\u6837\u5f0f\u53ca\u4ea4\u4e92\u4f53\u9a8c",
+    "url": "https://github.com/BytePioneer-AI/codex-host/issues/3680",
+    "repo": "BytePioneer-AI/codex-host",
+    "repo_url": "https://github.com/BytePioneer-AI/codex-host",
+    "repo_description": "Codex-grade GUI for multi-agent coding \u2014 seamless cross-harness delegation, multi-agent group chats, and cross-machine agent collaboration. Codex \u7ea7\u7b80\u6d01\u4f53\u9a8c\uff1a\u8de8 Harness \u59d4\u6d3e \u00b7 \u591a Agent \u7fa4\u804a \u00b7 \u8de8\u673a\u5668\u534f\u4f5c\u3002",
+    "stars": 4759,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "\u72b6\u6001:\u6b22\u8fce\u8ba4\u9886"
+    ],
+    "created_at": "2026-12-31T16:10:27Z",
+    "comments": 0,
+    "impact": 4.9,
+    "complexity": 4.0,
+    "difficulty": "hard",
+    "complexity_label": "Hard",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue",
+      "a new feature or integration"
+    ],
+    "effort_estimate": "2\u20134 days",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/BytePioneer-AI/codex-host/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "4,759\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "a new feature or integration",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
