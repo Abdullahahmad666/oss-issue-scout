@@ -1,0 +1,171 @@
+[
+  {
+    "score": 66,
+    "title": "Docs: an Angular example",
+    "url": "https://github.com/fournarin/claymation/issues/391",
+    "repo": "fournarin/claymation",
+    "repo_url": "https://github.com/fournarin/claymation",
+    "repo_description": "Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent.",
+    "stars": 2266,
+    "language": "JavaScript",
+    "labels": [
+      "documentation",
+      "good first issue"
+    ],
+    "created_at": "2027-01-01T15:42:11Z",
+    "comments": 0,
+    "impact": 3.2,
+    "complexity": 1,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "docs-only change",
+      "small, well-defined change"
+    ],
+    "effort_estimate": "under an hour",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/fournarin/claymation/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,266\u2605 project",
+      "docs change \u2014 lower impact, great first step",
+      "opened this week",
+      "labelled for newcomers",
+      "docs-only change",
+      "small, well-defined change",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 64,
+    "title": "\"Draw one for me\" should know how to draw a hedgehog",
+    "url": "https://github.com/fournarin/claymation/issues/398",
+    "repo": "fournarin/claymation",
+    "repo_url": "https://github.com/fournarin/claymation",
+    "repo_description": "Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent.",
+    "stars": 2266,
+    "language": "JavaScript",
+    "labels": [
+      "enhancement",
+      "good first issue"
+    ],
+    "created_at": "2027-01-01T15:43:28Z",
+    "comments": 0,
+    "impact": 4.2,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/fournarin/claymation/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,266\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 58,
+    "title": "Order form: set the size as a percentage of the balance",
+    "url": "https://github.com/suenot/profitmaker/issues/536",
+    "repo": "suenot/profitmaker",
+    "repo_url": "https://github.com/suenot/profitmaker",
+    "repo_description": "Crypto trading terminal on SolidJS 2: 100+ exchanges, your own widgets and modules, HTTP API, CLI and an MCP server for AI agents. Hosted or self-hosted.",
+    "stars": 374,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue",
+      "ai-ready",
+      "agent-friendly",
+      "well-specified",
+      "sonnet-ready",
+      "ai-friendly",
+      "agent-ready"
+    ],
+    "created_at": "2027-01-01T18:41:22Z",
+    "comments": 0,
+    "impact": 2.6,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/suenot/profitmaker/blob/master/CONTRIBUTING.md",
+    "reasons": [
+      "374\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 52,
+    "title": "Open a pair on chosen exchanges from a link (?pair=ETH/BTC&exchanges=binance,kucoin)",
+    "url": "https://github.com/suenot/profitmaker/issues/539",
+    "repo": "suenot/profitmaker",
+    "repo_url": "https://github.com/suenot/profitmaker",
+    "repo_description": "Crypto trading terminal on SolidJS 2: 100+ exchanges, your own widgets and modules, HTTP API, CLI and an MCP server for AI agents. Hosted or self-hosted.",
+    "stars": 374,
+    "language": "TypeScript",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "ai-ready",
+      "agent-friendly",
+      "well-specified",
+      "sonnet-ready",
+      "ai-friendly",
+      "agent-ready"
+    ],
+    "created_at": "2027-01-01T18:41:28Z",
+    "comments": 0,
+    "impact": 2.6,
+    "complexity": 3.0,
+    "difficulty": "medium",
+    "complexity_label": "Medium",
+    "difficulty_reasons": [
+      "help wanted, but not marked as a beginner issue"
+    ],
+    "effort_estimate": "about a day",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/suenot/profitmaker/blob/master/CONTRIBUTING.md",
+    "reasons": [
+      "374\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "help wanted, but not marked as a beginner issue",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
