@@ -1,0 +1,80 @@
+[
+  {
+    "score": 63,
+    "title": "In a subfolder, coop merge-check Dockerfile says \"nothing to try\" for a file that has a conflict",
+    "url": "https://github.com/LeoBernazzoli/co-op/issues/866",
+    "repo": "LeoBernazzoli/co-op",
+    "repo_url": "https://github.com/LeoBernazzoli/co-op",
+    "repo_description": "Catch the merge conflict before your coding agent writes it. Plugin for teams on Claude Code, Codex and other coding agents, with a small relay your team runs.",
+    "stars": 1014,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2027-01-01T10:44:41Z",
+    "comments": 0,
+    "impact": 4.5,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/LeoBernazzoli/co-op/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,014\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 60,
+    "title": "A TypeScript file without semicolons is not read when an overload starts with <T>, so nothing is told about it",
+    "url": "https://github.com/LeoBernazzoli/co-op/issues/867",
+    "repo": "LeoBernazzoli/co-op",
+    "repo_url": "https://github.com/LeoBernazzoli/co-op",
+    "repo_description": "Catch the merge conflict before your coding agent writes it. Plugin for teams on Claude Code, Codex and other coding agents, with a small relay your team runs.",
+    "stars": 1014,
+    "language": "JavaScript",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "created_at": "2027-01-01T10:44:44Z",
+    "comments": 0,
+    "impact": 4.5,
+    "complexity": 2.5,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers",
+      "touches many files (9 mentioned)"
+    ],
+    "effort_estimate": "half a day",
+    "priority": 5.0,
+    "priority_label": "Medium",
+    "repo_health": 8.4,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/LeoBernazzoli/co-op/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "1,014\u2605 project",
+      "fixes a real problem (bug)",
+      "opened this week",
+      "labelled for newcomers",
+      "touches many files (9 mentioned)",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
