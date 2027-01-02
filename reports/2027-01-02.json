@@ -1,0 +1,121 @@
+[
+  {
+    "score": 64,
+    "title": "Teach the creatures to sing",
+    "url": "https://github.com/fournarin/claymation/issues/457",
+    "repo": "fournarin/claymation",
+    "repo_url": "https://github.com/fournarin/claymation",
+    "repo_description": "Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent.",
+    "stars": 2367,
+    "language": "JavaScript",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue",
+      "characters"
+    ],
+    "created_at": "2027-01-02T08:18:35Z",
+    "comments": 0,
+    "impact": 4.2,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/fournarin/claymation/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,367\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 64,
+    "title": "Teach the creatures to get dizzy",
+    "url": "https://github.com/fournarin/claymation/issues/456",
+    "repo": "fournarin/claymation",
+    "repo_url": "https://github.com/fournarin/claymation",
+    "repo_description": "Draw something and it comes alive in clay. A stop-motion clay kit for three.js, with a skill for your coding agent.",
+    "stars": 2367,
+    "language": "JavaScript",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue",
+      "characters"
+    ],
+    "created_at": "2027-01-02T08:18:30Z",
+    "comments": 0,
+    "impact": 4.2,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/fournarin/claymation/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,367\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  },
+  {
+    "score": 64,
+    "title": "Dashboard: match the Ask tab to Search and Documents and name the browser model",
+    "url": "https://github.com/doobidoo/mcp-memory-service/issues/2621",
+    "repo": "doobidoo/mcp-memory-service",
+    "repo_url": "https://github.com/doobidoo/mcp-memory-service",
+    "repo_description": "Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.",
+    "stars": 2258,
+    "language": "Python",
+    "labels": [
+      "enhancement",
+      "help wanted",
+      "good first issue"
+    ],
+    "created_at": "2027-01-02T10:06:34Z",
+    "comments": 0,
+    "impact": 4.2,
+    "complexity": 2.0,
+    "difficulty": "easy",
+    "complexity_label": "Easy",
+    "difficulty_reasons": [
+      "labelled for newcomers"
+    ],
+    "effort_estimate": "1\u20133 hours",
+    "priority": 3.5,
+    "priority_label": "Low",
+    "repo_health": 10,
+    "status": "open",
+    "status_note": "nobody has claimed it",
+    "contributing_url": "https://github.com/doobidoo/mcp-memory-service/blob/main/CONTRIBUTING.md",
+    "reasons": [
+      "2,258\u2605 project",
+      "improves features/tests/DX",
+      "opened this week",
+      "labelled for newcomers",
+      "pushed to this week",
+      "has CONTRIBUTING guide"
+    ]
+  }
+]
